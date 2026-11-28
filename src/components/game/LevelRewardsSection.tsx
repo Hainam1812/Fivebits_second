@@ -47,26 +47,29 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
   return (
     <div className="lr-section space-y-6">
       {/* Banner Tiêu đề & Cấp độ hiện tại */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#131D38] via-[#1B274B] to-[#131D38] border border-amber-400/30 shadow-xl">
+      <div className="pixel-frame flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 bg-[#161B33] border-[#E8C27A]">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-xl sm:text-2xl">🎁</span>
-            <h2 className="text-xl sm:text-2xl font-black font-heading text-slate-100 flex items-center gap-2">
-              <span>Thưởng Cấp (Level Rewards)</span>
+            <h2 className="text-xl sm:text-2xl font-black font-heading text-[#F3EFE6] flex items-center gap-2">
+              <span>Thưởng Cấp (<span className="font-display">Level Rewards</span>)</span>
             </h2>
           </div>
-          <p className="text-caption sm:text-body text-slate-400">
+          <p className="text-caption sm:text-body text-[#9AA0BD]">
             Đạt cấp độ yêu cầu để nhận giftcode game miễn phí
           </p>
         </div>
 
         {/* Cấp độ người chơi hiện tại */}
-        <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#0D152C]/90 border border-amber-400/50 shadow-md">
-          <Award className="w-5 h-5 text-amber-400 shrink-0" />
-          <div className="text-left font-pixel">
-            <div className="text-caption uppercase text-slate-400">Cấp hiện tại</div>
-            <div className="text-body sm:text-base font-bold text-amber-300">
-              LV.{safeLevel} <span className="text-caption text-slate-400 font-sans font-normal">({unlockedRewardsCount}/{LEVEL_REWARDS.length} đã mở)</span>
+        <div className="flex items-center gap-3 px-4 py-2.5 rounded-[8px] bg-[#070A15] border-2 border-[#E8C27A]">
+          <Award className="w-5 h-5 text-[#E8C27A] shrink-0" />
+          <div className="text-left">
+            <div className="text-caption uppercase font-bold text-[#9AA0BD]">Cấp hiện tại</div>
+            <div className="text-body sm:text-base font-bold text-[#E8C27A]">
+              <span className="font-num">LV.{safeLevel}</span>{' '}
+              <span className="text-caption text-[#9AA0BD] font-body font-normal">
+                (<span className="font-num">{unlockedRewardsCount}/{LEVEL_REWARDS.length}</span> đã mở)
+              </span>
             </div>
           </div>
         </div>
@@ -87,42 +90,41 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
             <Card
               key={reward.id}
               variant={isUnlocked ? 'gold' : 'surface'}
-              className={`lr-reward-card p-4 sm:p-5 flex flex-col justify-between space-y-4 transition-all duration-200 hover:-translate-y-0.5 ${
-                !isUnlocked ? 'opacity-85' : 'shadow-amber-950/20'
+              className={`lr-reward-card p-4 sm:p-5 flex flex-col justify-between space-y-4 transition-transform duration-150 hover:-translate-y-0.5 ${
+                !isUnlocked ? 'opacity-85' : ''
               }`}
             >
               <div className="space-y-3">
-                {/* Ảnh Game 16:9 bo góc với Fallback */}
-                <div className="lr-card-thumb relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#0B1124] border border-indigo-200/18 shadow-sm">
+                {/* Ảnh Game 16:9 với Fallback */}
+                <div className="lr-card-thumb relative aspect-[16/9] w-full rounded-[8px] overflow-hidden bg-[#1F2650] border-2 border-[#070A15]">
                   <img
                     src={imageUrl}
                     alt={`${reward.gameName} - ${reward.rewardName}`}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                    className="w-full h-full object-cover"
                     onError={(e) => {
-                      // Fallback nếu ảnh bị lỗi tải
                       const target = e.currentTarget;
                       target.style.display = 'none';
                       const parent = target.parentElement;
                       if (parent) {
                         const fallbackDiv = document.createElement('div');
-                        fallbackDiv.className = 'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-indigo-950 via-[#131D38] to-[#0B1124] text-center p-3';
-                        fallbackDiv.innerHTML = `<span class="text-caption font-bold text-slate-200">${reward.gameName}</span><span class="text-caption text-slate-400">${reward.rewardName}</span>`;
+                        fallbackDiv.className = 'w-full h-full flex flex-col items-center justify-center bg-[#1F2650] text-center p-3';
+                        fallbackDiv.innerHTML = `<span class="text-caption font-bold text-[#F3EFE6]">${reward.gameName}</span><span class="text-caption text-[#9AA0BD]">${reward.rewardName}</span>`;
                         parent.appendChild(fallbackDiv);
                       }
                     }}
                   />
 
-                  {/* Badge Cấp độ yêu cầu ở góc trên - Điều chỉnh bằng 4/5 (scale 1.2) */}
-                  <div className="absolute top-2.5 left-2.5 scale-[1.2] origin-top-left z-10">
-                    <span className="px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-amber-400 text-amber-300 text-caption font-bold font-pixel shadow-lg shadow-amber-950/40 inline-block">
+                  {/* Badge Cấp độ yêu cầu */}
+                  <div className="absolute top-2 left-2 z-10">
+                    <span className="px-2 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#E8C27A] text-[#E8C27A] text-caption font-bold font-num inline-block">
                       LV.{reward.requiredLevel}
                     </span>
                   </div>
 
                   {/* Tên game ở góc dưới */}
                   <div className="absolute bottom-2 right-2">
-                    <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md border border-slate-700 text-slate-200 text-caption font-medium flex items-center gap-1">
-                      <Gamepad2 className="w-3 h-3 text-cyan-400" />
+                    <span className="px-2 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#070A15] text-[#F3EFE6] text-caption font-bold flex items-center gap-1">
+                      <Gamepad2 className="w-3 h-3 text-[#62B6F7]" />
                       <span>{reward.gameName}</span>
                     </span>
                   </div>
@@ -131,18 +133,18 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
                 {/* Tên & Trạng thái */}
                 <div>
                   <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-caption font-bold text-cyan-400 uppercase font-pixel tracking-wider">
+                    <span className="text-caption font-bold text-[#62B6F7] uppercase font-display tracking-wider">
                       {reward.gameName}
                     </span>
                     {/* Badge trạng thái */}
                     {isUnlocked ? (
-                      <span className="text-caption font-bold text-amber-300 flex items-center gap-1 font-pixel">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-caption font-bold text-[#E8C27A] flex items-center gap-1 font-body">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#34D3A0]" />
                         <span>{isClaimed ? 'Đã nhận mã' : 'Đã mở khóa'}</span>
                       </span>
                     ) : (
-                      <span className="text-caption font-semibold text-slate-400 flex items-center gap-1">
-                        <Lock className="w-3.5 h-3.5 text-slate-500" />
+                      <span className="text-caption font-semibold text-[#9AA0BD] flex items-center gap-1">
+                        <Lock className="w-3.5 h-3.5 text-[#8E93AD]" />
                         <span>Còn {remainingLevels} cấp nữa</span>
                       </span>
                     )}
@@ -150,27 +152,27 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
 
                   <h3
                     className={`font-bold font-heading text-base ${
-                      isUnlocked ? 'text-amber-300' : 'text-slate-200'
+                      isUnlocked ? 'text-[#E8C27A]' : 'text-[#F3EFE6]'
                     }`}
                   >
                     {reward.rewardName}
                   </h3>
 
-                  <p className="text-caption text-slate-400 mt-1 break-normal leading-relaxed">
+                  <p className="text-caption text-[#9AA0BD] mt-1 break-normal leading-relaxed">
                     {reward.description}
                   </p>
                 </div>
               </div>
 
-              {/* Khung hành động chia hai phần: Bên trái là Chi tiết, Bên phải là Nhận thưởng có chữ vàng */}
-              <div className="pt-3 border-t border-indigo-200/15 grid grid-cols-2 gap-2">
+              {/* Khung hành động */}
+              <div className="pt-3 border-t-2 border-[#070A15] grid grid-cols-2 gap-2">
                 <Button
                   variant="secondary"
                   size="sm"
                   onClick={() => setSelectedReward(reward)}
-                  className="font-pixel text-caption sm:text-caption flex items-center justify-center cursor-pointer min-h-[38px] px-1.5 sm:px-2.5 whitespace-normal"
+                  className="font-body font-bold text-caption flex items-center justify-center cursor-pointer min-h-[38px] px-2"
                 >
-                  <span className="whitespace-normal">chi tiết &gt;</span>
+                  <span>chi tiết &gt;</span>
                 </Button>
 
                 {isUnlocked ? (
@@ -178,20 +180,20 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
                     variant="gold"
                     size="sm"
                     onClick={() => setSelectedReward(reward)}
-                    className="font-pixel text-caption sm:text-caption flex items-center justify-center gap-1 cursor-pointer min-h-[38px] px-1.5 sm:px-2.5 shadow-amber-950/40 whitespace-normal"
+                    className="font-body font-bold text-caption flex items-center justify-center gap-1 cursor-pointer min-h-[38px] px-2"
                     icon={<Gift className="w-3.5 h-3.5 shrink-0" />}
                   >
-                    <span className="whitespace-normal">{isClaimed ? 'Xem Mã' : 'Nhận Thưởng'}</span>
+                    <span>{isClaimed ? 'Xem Mã' : 'Nhận Thưởng'}</span>
                   </Button>
                 ) : (
                   <button
                     type="button"
                     disabled
                     aria-disabled="true"
-                    className="inline-flex items-center justify-center font-semibold rounded-xl text-caption sm:text-caption px-1.5 sm:px-2.5 py-2 min-h-[38px] bg-slate-900/90 text-slate-500 border border-slate-800 opacity-50 cursor-not-allowed select-none gap-1 font-pixel pointer-events-none whitespace-normal"
+                    className="inline-flex items-center justify-center font-bold rounded-[8px] text-caption px-2 py-2 min-h-[38px] bg-[#1F2650] text-[#8E93AD] border-2 border-[#070A15] opacity-60 cursor-not-allowed select-none gap-1 font-body pointer-events-none"
                   >
-                    <Lock className="w-3 h-3 text-slate-500 shrink-0" />
-                    <span className="whitespace-normal">Nhận Thưởng</span>
+                    <Lock className="w-3 h-3 text-[#8E93AD] shrink-0" />
+                    <span>Nhận Thưởng</span>
                   </button>
                 )}
               </div>
@@ -212,3 +214,4 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
     </div>
   );
 };
+

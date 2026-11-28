@@ -75,17 +75,17 @@ export const ProfilePage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Top Profile Card */}
-      <Card variant="surface" className="p-6 relative overflow-hidden border-violet-500/40">
+      <Card variant="surface" className="p-6 relative">
         <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
           <CharacterStage size="md" showNameplate={false} />
 
           <div className="flex-1 space-y-3">
             <div className="flex flex-col items-center sm:items-start gap-3">
               <div>
-                <span className="text-caption font-semibold text-violet-300 uppercase tracking-wider">
+                <span className="text-caption font-bold font-body text-[#E8C27A] uppercase tracking-wider">
                   {levelProg.title}
                 </span>
-                <h1 className="text-2xl sm:text-3xl font-black font-heading text-slate-100">
+                <h1 className="text-2xl sm:text-3xl font-black font-heading text-[#F3EFE6]">
                   {state.profile.nickname || 'Tân Binh'}
                 </h1>
                 {(() => {
@@ -94,9 +94,9 @@ export const ProfilePage: React.FC = () => {
                     charactersData.find((c: any) => c.id === activeCharId);
                   const desc = charObj?.description || charObj?.tagline;
                   return (
-                    <p className="text-caption text-slate-400 mt-1 break-normal max-w-md">
-                      <span className="text-cyan-300 font-semibold">{charObj?.displayName || 'Sinh Viên'}</span>
-                      {desc && <span className="text-slate-400"> — {desc}</span>}
+                    <p className="text-caption font-body text-[#9AA0BD] mt-1 break-normal max-w-md">
+                      <span className="text-[#2DD4E6] font-semibold">{charObj?.displayName || 'Sinh Viên'}</span>
+                      {desc && <span className="text-[#9AA0BD]"> — {desc}</span>}
                     </p>
                   );
                 })()}
@@ -123,20 +123,20 @@ export const ProfilePage: React.FC = () => {
 
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-1 min-[400px]:grid-cols-3 gap-3 pt-2">
-              <div className="p-3 rounded-xl bg-[#0D152C] border border-indigo-200/15 text-center">
-                <div className="text-caption text-slate-400 font-pixel uppercase">Cấp Độ</div>
-                <div className="text-xl font-black text-amber-400 font-pixel">LV.{levelProg.level}</div>
+              <div className="p-3 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-center">
+                <div className="text-[12px] text-[#9AA0BD] font-body font-bold uppercase">Cấp Độ</div>
+                <div className="text-xl font-black text-[#E8C27A] font-num mt-0.5">LV.{levelProg.level}</div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#0D152C] border border-indigo-200/15 text-center">
-                <div className="text-caption text-slate-400 font-pixel uppercase">Tổng XP</div>
-                <div className="text-xl font-black text-indigo-300 font-pixel">{totalXp.toLocaleString()}</div>
+              <div className="p-3 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-center">
+                <div className="text-[12px] text-[#9AA0BD] font-body font-bold uppercase">Tổng XP</div>
+                <div className="text-xl font-black text-[#62B6F7] font-num mt-0.5">{totalXp.toLocaleString()}</div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#0D152C] border border-indigo-200/15 text-center">
-                <div className="text-caption text-slate-400 font-pixel uppercase">Streak</div>
-                <div className="text-xl font-black text-amber-300 font-pixel flex items-center justify-center gap-1">
-                  <Flame className="w-4 h-4 fill-amber-400" />
+              <div className="p-3 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-center">
+                <div className="text-[12px] text-[#9AA0BD] font-display font-bold uppercase tracking-wider">Streak</div>
+                <div className="text-xl font-black text-[#E8C27A] font-num flex items-center justify-center gap-1 mt-0.5">
+                  <Flame className="w-4 h-4 fill-[#FF8C6B] text-[#FF8C6B]" />
                   <span>{streak.currentStreak}d</span>
                 </div>
               </div>
@@ -148,11 +148,11 @@ export const ProfilePage: React.FC = () => {
       {/* 7-Day Activity Chart (Pure CSS) */}
       <Card variant="surface" className="p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold font-heading text-slate-100 flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-violet-400" />
+          <h2 className="text-base font-bold font-heading text-[#F3EFE6] flex items-center gap-2">
+            <Trophy className="w-4 h-4 text-[#E8C27A]" />
             <span>Hoạt Động Hoàn Thành 7 Ngày Gần Nhất</span>
           </h2>
-          <span className="text-caption text-slate-400 font-pixel shrink-0 whitespace-nowrap">
+          <span className="text-caption text-[#9AA0BD] font-body shrink-0 whitespace-nowrap">
             Hôm nay: {formatVietnameseDate(getDateKey(now))}
           </span>
         </div>
@@ -164,22 +164,22 @@ export const ProfilePage: React.FC = () => {
 
             return (
               <div key={d.dateKey} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                <span className="text-caption font-pixel text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="text-caption font-num text-[#E8C27A] opacity-0 group-hover:opacity-100 transition-opacity">
                   +{d.dayXp}
                 </span>
                 <div
-                  className={`w-full max-w-[36px] rounded-t-lg transition-all duration-300 ${
+                  className={`w-full max-w-[36px] rounded-t-[4px] border-2 border-[#070A15] transition-all duration-200 ${
                     isToday
-                      ? 'bg-gradient-to-t from-violet-600 to-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
+                      ? 'bg-[#E8C27A]'
                       : d.count > 0
-                      ? 'bg-gradient-to-t from-slate-700 to-violet-500'
-                      : 'bg-slate-800/60'
+                      ? 'bg-[#34D3A0]'
+                      : 'bg-[#1F2650]'
                   }`}
                   style={{ height: `${heightPercent}%` }}
                 />
                 <span
-                  className={`text-caption font-semibold ${
-                    isToday ? 'text-cyan-400 font-bold' : 'text-slate-400'
+                  className={`text-caption font-body font-semibold ${
+                    isToday ? 'text-[#E8C27A] font-bold' : 'text-[#9AA0BD]'
                   }`}
                 >
                   {d.dayName}
@@ -192,18 +192,18 @@ export const ProfilePage: React.FC = () => {
 
       {/* Settings & Customization */}
       <Card variant="surface" className="p-5 space-y-4">
-        <h2 className="text-base font-bold font-heading text-slate-100 flex items-center gap-2">
-          <Settings className="w-4 h-4 text-cyan-400" />
+        <h2 className="text-base font-bold font-heading text-[#F3EFE6] flex items-center gap-2">
+          <Settings className="w-4 h-4 text-[#E8C27A]" />
           <span>Cài Đặt Cá Nhân</span>
         </h2>
 
         {/* Change Nickname form */}
         <form onSubmit={handleSaveNickname} className="space-y-2">
           <div className="flex items-start justify-between gap-3">
-            <label className="text-caption font-bold text-slate-300">
+            <label className="text-caption font-bold font-body text-[#F3EFE6]">
               Đổi tên nhân vật / biệt danh (2 - 20 ký tự):
             </label>
-            <span className="text-caption text-slate-400 font-pixel shrink-0 whitespace-nowrap">
+            <span className="text-caption text-[#9AA0BD] font-num shrink-0 whitespace-nowrap">
               {editingNick.trim().length}/20
             </span>
           </div>
@@ -222,10 +222,10 @@ export const ProfilePage: React.FC = () => {
               }}
               maxLength={20}
               placeholder="Nhập tên nhân vật mới..."
-              className={`flex-1 px-3.5 py-2 rounded-xl bg-[#0D152C] border text-caption text-slate-100 focus:outline-none transition-colors ${
+              className={`flex-1 h-[44px] px-3.5 rounded-[6px] bg-[#161B33] border-2 text-caption sm:text-body font-body text-[#F3EFE6] placeholder:text-[#9AA0BD] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] focus:outline-none transition-colors ${
                 nickError
-                  ? 'border-rose-500 focus:border-rose-400'
-                  : 'border-indigo-200/20 focus:border-teal-400'
+                  ? 'border-[#FF8C6B] focus:border-[#FF8C6B]'
+                  : 'border-[#070A15] focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]'
               }`}
             />
             <Button
@@ -239,28 +239,28 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           {nickError && (
-            <p className="text-caption text-rose-400 font-medium">
+            <p className="text-caption text-[#FF8C6B] font-body font-medium">
               ⚠️ {nickError}
             </p>
           )}
 
           {nickSuccess && (
-            <p className="text-caption text-emerald-400 flex items-center gap-1 font-medium">
+            <p className="text-caption text-[#34D3A0] font-body flex items-center gap-1 font-medium">
               <Check className="w-3.5 h-3.5" />
               <span>Đã cập nhật tên nhân vật mới: "{editingNick.trim()}"!</span>
             </p>
           )}
 
           {!nickError && !nickSuccess && (
-            <p className="text-caption text-slate-400">
+            <p className="text-caption text-[#9AA0BD] font-body">
               * Tên không được để trống, khoảng trắng dư ở đầu & cuối sẽ tự động bị bỏ.
             </p>
           )}
         </form>
 
         {/* Motion Preference */}
-        <div className="space-y-2 pt-2 border-t border-slate-700/60">
-          <label className="text-caption font-bold text-slate-300">Tùy chỉnh chuyển động & hoạt họa:</label>
+        <div className="space-y-2 pt-3 border-t-2 border-[#070A15]">
+          <label className="text-caption font-bold font-body text-[#F3EFE6]">Tùy chỉnh chuyển động & hoạt họa:</label>
           <div className="flex gap-2">
             {(['system', 'reduced', 'full'] as const).map(pref => (
               <button
@@ -269,10 +269,10 @@ export const ProfilePage: React.FC = () => {
                 onClick={() =>
                   dispatch({ type: 'SET_PROFILE', payload: { motionPreference: pref } })
                 }
-                className={`flex-1 py-2 px-3 rounded-xl text-caption font-semibold border transition-all cursor-pointer ${
+                className={`flex-1 min-h-[40px] py-2 px-3 rounded-[6px] text-caption font-body font-bold border-2 transition-colors cursor-pointer ${
                   state.profile.motionPreference === pref
-                    ? 'bg-indigo-500 border-indigo-400 text-white'
-                    : 'bg-[#0D152C] border-indigo-200/20 text-slate-400 hover:text-white'
+                    ? 'bg-[#E8C27A] border-[#070A15] text-[#070A15]'
+                    : 'bg-[#0A0E1B] border-[#070A15] text-[#9AA0BD] hover:text-[#F3EFE6] hover:bg-[#1F2650]'
                 }`}
               >
                 {pref === 'system' ? 'Theo hệ thống' : pref === 'reduced' ? 'Giảm tối đa' : 'Đầy đủ'}
@@ -283,10 +283,12 @@ export const ProfilePage: React.FC = () => {
 
         {/* DEV Time Travel & Testing Tool */}
         {import.meta.env.DEV && advanceDateByDays && (
-          <div className="p-3 rounded-xl bg-violet-950/40 border border-violet-500/40 space-y-2">
+          <div className="p-3 rounded-[8px] bg-[#1F2650] border-2 border-[#A99BFF] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-caption font-bold text-violet-300 font-pixel">DEV Test: Time Travel (Nhảy ngày)</span>
-              <span className="text-caption text-slate-400">{getDateKey(now)}</span>
+              <span className="text-caption font-bold text-[#A99BFF] font-body">
+                <span className="font-display">DEV Test: Time Travel</span> (Nhảy ngày)
+              </span>
+              <span className="text-caption text-[#9AA0BD] font-num">{getDateKey(now)}</span>
             </div>
             <div className="flex gap-2">
               <Button
@@ -302,16 +304,16 @@ export const ProfilePage: React.FC = () => {
         )}
 
         {/* Danger zone: Reset Data */}
-        <div className="pt-3 border-t border-rose-900/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-rose-950/20 p-3.5 rounded-2xl border">
+        <div className="p-3.5 rounded-[10px] bg-[#0A0E1B] border-2 border-[#FF8C6B] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <div className="text-caption font-bold text-rose-400 flex items-center gap-1.5">
+            <div className="text-caption font-bold font-body text-[#FF8C6B] flex items-center gap-1.5">
               <span>Đặt lại toàn bộ dữ liệu (Reset Data)</span>
             </div>
-            <div className="text-caption text-slate-400 mt-0.5">
+            <div className="text-caption text-[#9AA0BD] font-body mt-0.5">
               Xóa sạch tiến trình, level, streak, bộ đếm giờ và chơi lại từ đầu
             </div>
           </div>
-          <Button variant="danger" size="sm" onClick={handleOpenResetModal}>
+          <Button variant="danger" size="sm" onClick={handleOpenResetModal} className="whitespace-nowrap">
             Reset Data
           </Button>
         </div>
@@ -319,13 +321,13 @@ export const ProfilePage: React.FC = () => {
 
       {/* Demo Order History */}
       <Card variant="surface" className="p-5 space-y-3">
-        <h2 className="text-base font-bold font-heading text-slate-100 flex items-center gap-2">
-          <History className="w-4 h-4 text-amber-400" />
-          <span>Lịch Sử Đơn Hàng Mở Khóa Demo ({state.orders.length})</span>
+        <h2 className="text-base font-bold font-heading text-[#F3EFE6] flex items-center gap-2">
+          <History className="w-4 h-4 text-[#E8C27A]" />
+          <span>Lịch Sử Đơn Hàng Mở Khóa Demo (<span className="font-num">{state.orders.length}</span>)</span>
         </h2>
 
         {state.orders.length === 0 ? (
-          <p className="text-caption text-slate-500 italic">
+          <p className="text-caption text-[#9AA0BD] font-body italic">
             Chưa có đơn hàng nào. Các gói bạn mở khóa tại Giỏ hàng demo sẽ xuất hiện tại đây.
           </p>
         ) : (
@@ -333,17 +335,20 @@ export const ProfilePage: React.FC = () => {
             {state.orders.map(order => (
               <div
                 key={order.id}
-                className="p-3 rounded-xl bg-[#0D152C] border border-indigo-200/15 text-caption flex items-center justify-between gap-3"
+                className="p-3 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] text-caption font-body flex items-center justify-between gap-3"
               >
                 <div>
-                  <div className="font-bold text-slate-200 font-pixel">{order.id}</div>
-                  <div className="text-slate-400 text-caption">
+                  <div className="font-bold text-[#F3EFE6] font-num">{order.id}</div>
+                  <div className="text-[#9AA0BD] text-caption">
                     {order.items.map(i => i.title).join(', ')} • {new Date(order.createdAt).toLocaleDateString('vi-VN')}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="font-bold text-amber-300 font-pixel">{order.total.toLocaleString()} ₫</div>
-                  <span className="text-caption text-emerald-400 font-semibold">Đã xác nhận Demo</span>
+                  <div className="font-bold text-[#E8C27A]">
+                    <span className="font-num">{order.total.toLocaleString()}</span>
+                    <span className="font-body font-extrabold ml-1">₫</span>
+                  </div>
+                  <span className="text-caption text-[#34D3A0] font-semibold">Đã xác nhận Demo</span>
                 </div>
               </div>
             ))}

@@ -4,7 +4,8 @@ import { DifficultyBadge, StatusBadge } from '../ui/Badge.js';
 import { Button } from '../ui/Button.js';
 import { DifficultyLevel } from '../../config/progression.js';
 import { ActiveTaskState } from '../../store/types.js';
-import { Check, Clock, Play, Pause, Lock, Sparkles, ChevronRight, RotateCcw, Flag } from 'lucide-react';
+import { CATEGORY_HEX, getCategorySlug, isAsciiDisplay } from '../../domain/themeColors.js';
+import { Check, Clock, Play, Pause, Lock, ChevronRight, RotateCcw, Flag } from 'lucide-react';
 
 export interface QuestCardProps {
   id: string;
@@ -34,7 +35,7 @@ export interface QuestCardProps {
 }
 
 export const QuestCard: React.FC<QuestCardProps> = ({
-  id,
+  id: _id,
   name,
   description,
   category,
@@ -42,13 +43,10 @@ export const QuestCard: React.FC<QuestCardProps> = ({
   xp,
   status,
   startedAt,
-  dueAt,
   activeTaskState,
   isBoss = false,
   lockReason,
-  themeColor,
   themeAccentColor,
-  themeRgb,
   sourceLabel,
   onStart,
   onReplay,
@@ -114,71 +112,47 @@ export const QuestCard: React.FC<QuestCardProps> = ({
 
   const isCompleted = status === 'completed';
   const isLocked = status === 'locked';
-  const hasThemedBorder = Boolean(themeColor && themeAccentColor);
-  const badgeAccent = themeAccentColor || '#34D399';
-  const badgeRgb = themeRgb || '52, 211, 153';
+  const catSlug = getCategorySlug(category);
+  const catHex = CATEGORY_HEX[catSlug];
+  const badgeAccent = themeAccentColor || catHex;
+  const titleFontClass = isAsciiDisplay(name) ? 'font-display' : 'font-heading';
+  const sourceFontClass = sourceLabel && isAsciiDisplay(sourceLabel) ? 'font-display' : 'font-body';
 
   return (
     <Card
       variant={isCompleted ? 'surface' : isBoss ? 'gold' : 'interactive'}
+      category={category}
       data-status={status}
-      className={`quest-card overflow-hidden p-5 transition-all duration-200 ${
-        hasThemedBorder
-          ? 'themed-gradient-card'
-          : `border-l-4 ${
-              isCompleted
-                ? 'border-l-slate-500/40'
-                : isBoss
-                ? 'border-l-amber-400'
-                : status === 'in_progress'
-                ? 'border-l-amber-500'
-                : 'border-l-violet-500'
-            }`
+      className={`quest-card overflow-hidden p-5 transition-transform duration-150 ${
+        isCompleted ? 'opacity-80' : ''
       }`}
-      style={
-        hasThemedBorder
-          ? ({
-              '--card-color': themeColor,
-              '--card-accent': themeAccentColor,
-              '--card-rgb': themeRgb || '99, 102, 241',
-            } as React.CSSProperties)
-          : undefined
-      }
     >
-      {hasThemedBorder && <span aria-hidden="true" className="quest-card-accent-strip" />}
-      <div className="flex flex-col gap-4 min-w-0">
+      <div className="flex flex-col gap-4 min-w-0 relative z-[2]">
         {/* Header row: Source Label, Category & Difficulty & XP Badge */}
         <div className="flex items-center justify-between gap-2 flex-wrap min-w-0">
           <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
             {sourceLabel && (
               <span
-                className="quest-source-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-caption font-semibold max-w-full min-w-0 transition-colors"
-                style={
-                  isCompleted
-                    ? {
-                        color: '#94A3B8',
-                        backgroundColor: 'rgba(148, 163, 184, 0.08)',
-                        border: '1px solid rgba(148, 163, 184, 0.22)',
-                      }
-                    : {
-                        color: badgeAccent,
-                        backgroundColor: `rgba(${badgeRgb}, 0.12)`,
-                        border: `1px solid rgba(${badgeRgb}, 0.35)`,
-                      }
-                }
+                className={`quest-source-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] border-2 text-caption font-bold max-w-full min-w-0 bg-[#1F2650] ${sourceFontClass}`}
+                style={{
+                  color: isCompleted ? '#9AA0BD' : '#F3EFE6',
+                  borderColor: isCompleted ? '#8E93AD' : badgeAccent,
+                }}
               >
                 <span
                   aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full shrink-0"
-                  style={{ backgroundColor: isCompleted ? '#64748B' : badgeAccent }}
+                  className="w-1.5 h-1.5 rounded-[2px] shrink-0"
+                  style={{ backgroundColor: isCompleted ? '#8E93AD' : badgeAccent }}
                 />
                 <span className="truncate">{sourceLabel}</span>
               </span>
             )}
             <span
-              className={`text-caption font-semibold uppercase tracking-wider ${
-                isCompleted ? 'text-slate-400/80' : 'text-violet-300'
-              }`}
+              className="text-caption font-bold uppercase tracking-wider px-2 py-0.5 rounded-[4px] border-2 bg-[#070A15]"
+              style={{
+                color: isCompleted ? '#9AA0BD' : badgeAccent,
+                borderColor: isCompleted ? '#8E93AD' : badgeAccent,
+              }}
             >
               {category}
             </span>
@@ -190,15 +164,15 @@ export const QuestCard: React.FC<QuestCardProps> = ({
 
           <div className="flex flex-wrap items-center gap-2">
             {activeTaskState?.isReplay ? (
-              <span className="px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-200 text-caption font-bold font-pixel">
-                Làm lại (0 XP)
+              <span className="px-2 py-0.5 rounded-[4px] bg-[#1F2650] border-2 border-[#62B6F7] text-[#62B6F7] text-caption font-bold font-body">
+                Làm lại (<span className="font-num">0 XP</span>)
               </span>
             ) : (
               <span
-                className={`px-2 py-0.5 rounded-full border text-caption font-bold font-pixel ${
+                className={`px-2 py-0.5 rounded-[4px] border-2 text-caption font-bold font-num ${
                   isCompleted
-                    ? 'bg-slate-800/70 border-slate-600/40 text-slate-400'
-                    : 'bg-violet-950/80 border-violet-500/40 text-violet-200'
+                    ? 'bg-[#1F2650] border-[#8E93AD] text-[#9AA0BD]'
+                    : 'bg-[#070A15] border-[#8F6F2C] text-[#E8C27A]'
                 }`}
               >
                 +{xp} XP
@@ -218,24 +192,24 @@ export const QuestCard: React.FC<QuestCardProps> = ({
         >
           <div className="flex items-center justify-between">
             <h4
-              className={`font-bold font-heading text-lg transition-colors flex items-center gap-1.5 ${
+              className={`font-bold ${titleFontClass} text-lg transition-colors flex items-center gap-1.5 ${
                 isCompleted
-                  ? 'line-through text-slate-400 group-hover:text-slate-300'
-                  : 'text-slate-100 group-hover:text-violet-300'
+                  ? 'line-through text-[#9AA0BD] group-hover:text-[#F3EFE6]'
+                  : 'text-[#F3EFE6] group-hover:text-[#E8C27A]'
               }`}
             >
               {isBoss && (
-                <span className={isCompleted ? 'text-slate-400 grayscale' : 'text-amber-400'}>👑</span>
+                <span className={isCompleted ? 'text-[#9AA0BD] grayscale' : 'text-[#E8C27A]'}>👑</span>
               )}
               <span>{name}</span>
             </h4>
             <ChevronRight
-              className={`w-4 h-4 text-slate-500 transition-transform group-hover:translate-x-0.5 shrink-0 ${
-                isCompleted ? 'group-hover:text-slate-300' : 'group-hover:text-violet-300'
+              className={`w-4 h-4 text-[#9AA0BD] transition-transform group-hover:translate-x-0.5 shrink-0 ${
+                isCompleted ? 'group-hover:text-[#F3EFE6]' : 'group-hover:text-[#E8C27A]'
               }`}
             />
           </div>
-          <p className={`text-body mt-2 leading-relaxed ${isCompleted ? 'text-slate-400/75' : 'text-slate-400'}`}>
+          <p className={`text-body mt-2 leading-relaxed ${isCompleted ? 'text-[#9AA0BD]/80' : 'text-[#9AA0BD]'}`}>
             {description}
           </p>
         </div>
@@ -243,26 +217,29 @@ export const QuestCard: React.FC<QuestCardProps> = ({
         {/* Real-time individual quest timer */}
         {status === 'in_progress' && (
           <div className="flex items-center justify-between flex-wrap gap-2 pt-1">
-            <div className={`flex items-center gap-1.5 text-caption font-pixel px-3 py-1.5 rounded-xl border transition-all ${
+            <div className={`flex items-center gap-1.5 text-caption font-body font-bold px-3 py-1.5 rounded-[6px] border-2 ${
               isPaused
-                ? 'bg-amber-950/60 border-amber-500/50 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
-                : 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
+                ? 'bg-[#1F2650] border-[#E8C27A] text-[#E8C27A]'
+                : 'bg-[#1F2650] border-[#34D3A0] text-[#34D3A0]'
             }`}>
               {isPaused ? (
-                <Pause className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <Pause className="w-3.5 h-3.5 text-[#E8C27A] shrink-0" />
               ) : (
-                <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#34D3A0] shrink-0" />
               )}
               <span>
-                {isPaused ? 'Đang tạm dừng:' : 'Đang thực hiện:'} <strong className="task-timer-digits text-white font-mono text-body tracking-wider">{formatTimer(elapsedSec)}</strong>
+                {isPaused ? 'Đang tạm dừng:' : 'Đang thực hiện:'}{' '}
+                <strong className="task-timer-digits text-[#F3EFE6] font-num text-caption tracking-wider">
+                  {formatTimer(elapsedSec)}
+                </strong>
               </span>
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className={`px-2 py-0.5 rounded text-caption font-bold uppercase font-pixel tracking-wider border ${
+              <span className={`px-2 py-0.5 rounded-[4px] text-caption font-bold uppercase font-body tracking-wider border-2 ${
                 isPaused
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                  : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                  ? 'bg-[#070A15] text-[#E8C27A] border-[#E8C27A]'
+                  : 'bg-[#070A15] text-[#34D3A0] border-[#34D3A0]'
               }`}>
                 {isPaused ? 'Tạm dừng' : 'Đang tính giờ'}
               </span>
@@ -272,7 +249,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
                   type="button"
                   onClick={onResetTimer}
                   title="Đặt lại bộ đếm về 0"
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1 rounded-[6px] border-2 border-[#070A15] bg-[#1F2650] text-[#9AA0BD] hover:text-[#F3EFE6] hover:border-[#E8C27A] transition-colors cursor-pointer"
                   aria-label="Đặt lại bộ đếm giờ về 0"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -283,7 +260,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
         )}
 
         {isLocked && lockReason && (
-          <div className="flex items-center gap-1.5 text-caption text-rose-300 bg-rose-950/40 px-2.5 py-1.5 rounded-lg border border-rose-800/60">
+          <div className="flex items-center gap-1.5 text-caption text-[#FF8C6B] bg-[#070A15] px-2.5 py-1.5 rounded-[6px] border-2 border-[#FF8C6B]">
             <Lock className="w-3.5 h-3.5 shrink-0" />
             <span>{lockReason}</span>
           </div>
@@ -291,16 +268,16 @@ export const QuestCard: React.FC<QuestCardProps> = ({
 
         {/* Action Button Row */}
         <div
-          className={`quest-actions flex items-center justify-end gap-2 pt-2 border-t flex-wrap ${
-            isCompleted ? 'border-slate-500/15' : 'border-indigo-200/15'
+          className={`quest-actions flex items-center justify-end gap-2 pt-3 border-t-2 flex-wrap ${
+            isCompleted ? 'border-[#070A15]/70' : 'border-[#070A15]'
           }`}
         >
           {onClickDetail && (
             <Button
-              variant="ghost"
+              variant="secondary"
               size="sm"
               onClick={onClickDetail}
-              className="text-caption text-slate-400 hover:text-slate-200"
+              className="whitespace-nowrap"
             >
               Chi tiết
             </Button>
@@ -308,9 +285,9 @@ export const QuestCard: React.FC<QuestCardProps> = ({
 
           {status === 'todo' && onStart && (
             <Button
-              variant="cyan"
+              variant="primary"
               size="sm"
-              icon={<Play className="w-3.5 h-3.5 fill-current text-white" />}
+              icon={<Play className="w-3.5 h-3.5 fill-current" />}
               onClick={onStart}
             >
               Bắt đầu
@@ -322,9 +299,9 @@ export const QuestCard: React.FC<QuestCardProps> = ({
               {isPaused ? (
                 onResume && (
                   <Button
-                    variant="cyan"
+                    variant="primary"
                     size="sm"
-                    icon={<Play className="w-3.5 h-3.5" />}
+                    icon={<Play className="w-3.5 h-3.5 fill-current" />}
                     onClick={onResume}
                   >
                     Tiếp tục
@@ -335,7 +312,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
                   <Button
                     variant="secondary"
                     size="sm"
-                    icon={<Pause className="w-3.5 h-3.5 text-amber-400" />}
+                    icon={<Pause className="w-3.5 h-3.5 text-[#E8C27A]" />}
                     onClick={() => onPause(elapsedSec)}
                   >
                     Tạm dừng
@@ -361,7 +338,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
                       variant="ghost"
                       size="sm"
                       onClick={() => setConfirmAbandon(false)}
-                      className="px-2 text-caption text-slate-400"
+                      className="px-2 text-caption"
                     >
                       Hủy
                     </Button>
@@ -370,9 +347,9 @@ export const QuestCard: React.FC<QuestCardProps> = ({
                   <Button
                     variant="secondary"
                     size="sm"
-                    icon={<Flag className="w-3.5 h-3.5 text-rose-400" />}
+                    icon={<Flag className="w-3.5 h-3.5 text-[#FF8C6B]" />}
                     onClick={() => setConfirmAbandon(true)}
-                    className="text-rose-300 border-rose-500/40 hover:bg-rose-950/40 hover:text-white"
+                    className="text-[#FF8C6B] border-[#FF8C6B] hover:bg-[#1F2650] hover:text-[#F3EFE6]"
                     title="Bỏ cuộc nhiệm vụ này và đặt lại từ đầu"
                   >
                     Bỏ cuộc
@@ -394,16 +371,16 @@ export const QuestCard: React.FC<QuestCardProps> = ({
           )}
 
           {isCompleted && (
-            <div className="flex flex-wrap items-center gap-2 flex-wrap">
-              <div className="inline-flex items-center gap-1 text-caption font-semibold text-emerald-400 py-1 px-2 rounded-lg bg-emerald-950/40">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1 text-caption font-bold text-[#34D3A0] py-1 px-2 rounded-[4px] border-2 border-[#34D3A0] bg-[#070A15]">
                 <Check className="w-4 h-4" />
-                <span>Đã nhận +{xp} XP</span>
+                <span>Đã nhận <span className="font-num">+{xp} XP</span></span>
               </div>
               {(onReplay || onStart) && (
                 <Button
                   variant="secondary"
                   size="sm"
-                  icon={<RotateCcw className="w-3.5 h-3.5 text-cyan-400" />}
+                  icon={<RotateCcw className="w-3.5 h-3.5 text-[#62B6F7]" />}
                   onClick={onReplay || onStart}
                   title="Làm lại nhiệm vụ này (rèn luyện, 0 XP)"
                 >
@@ -417,3 +394,4 @@ export const QuestCard: React.FC<QuestCardProps> = ({
     </Card>
   );
 };
+

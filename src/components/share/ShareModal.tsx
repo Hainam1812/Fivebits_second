@@ -30,8 +30,8 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
         width: 260,
         margin: 2,
         color: {
-          dark: '#818CF8',
-          light: '#0D152C',
+          dark: '#E8C27A',
+          light: '#0C1020',
         },
       })
         .then(url => setQrDataUrl(url))
@@ -67,23 +67,23 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
     <Modal isOpen={isOpen} onClose={onClose} title="Mời Bạn Bè & Chia Sẻ" maxWidth="sm">
       <div className="flex flex-col items-center text-center space-y-4">
         {/* QR Code Canvas */}
-        <div className="p-3 bg-[#0D152C] border-2 border-indigo-400/35 rounded-2xl shadow-xl flex items-center justify-center">
+        <div className="p-3 bg-[#0C1020] border-[3px] border-[#E8C27A] rounded-[10px] shadow-[4px_6px_0_0_rgba(0,0,0,0.35)] flex items-center justify-center">
           {qrDataUrl ? (
-            <img src={qrDataUrl} alt="QR Code ứng dụng SOLO LEVELING" className="w-48 h-48 rounded-lg" />
+            <img src={qrDataUrl} alt="QR Code ứng dụng SOLO LEVELING" className="w-48 h-48 rounded-[6px]" />
           ) : (
-            <div className="w-48 h-48 flex items-center justify-center text-caption text-slate-500 font-pixel">
+            <div className="w-48 h-48 flex items-center justify-center text-caption text-[#9AA0BD]">
               Đang tạo mã QR...
             </div>
           )}
         </div>
 
         {/* Share Status Snippet */}
-        <div className="p-3 bg-[#0D152C]/85 border border-indigo-200/18 rounded-xl text-caption text-slate-300 text-left w-full space-y-1">
-          <div className="font-bold text-indigo-300 flex items-center gap-1">
+        <div className="p-3 bg-[#1F2650] border-2 border-[#070A15] rounded-[8px] text-caption text-[#9AA0BD] text-left w-full space-y-1">
+          <div className="font-bold text-[#E8C27A] flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Thành tích của bạn:</span>
           </div>
-          <p className="italic text-slate-200 text-caption">
+          <p className="italic text-[#F3EFE6] text-caption">
             "{shareText}"
           </p>
         </div>
@@ -105,7 +105,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
             <Button
               variant="secondary"
               className="flex-1 text-caption"
-              icon={copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              icon={copiedLink ? <Check className="w-3.5 h-3.5 text-[#34D3A0]" /> : <Copy className="w-3.5 h-3.5" />}
               onClick={handleCopyLink}
             >
               {copiedLink ? 'Đã sao chép Link' : 'Sao chép Link'}
@@ -114,7 +114,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
             <Button
               variant="secondary"
               className="flex-1 text-caption"
-              icon={copiedText ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              icon={copiedText ? <Check className="w-3.5 h-3.5 text-[#34D3A0]" /> : <Copy className="w-3.5 h-3.5" />}
               onClick={handleCopyText}
             >
               {copiedText ? 'Đã sao chép Lời mời' : 'Sao chép Lời mời'}

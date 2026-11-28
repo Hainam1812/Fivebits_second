@@ -27,7 +27,6 @@ export const Modal: React.FC<ModalProps> = ({
     if (isOpen) {
       previouslyFocusedRef.current = document.activeElement as HTMLElement;
 
-      // Only set focus to modal container on initial open if nothing inside has focus yet
       const timer = setTimeout(() => {
         if (modalRef.current && !modalRef.current.contains(document.activeElement)) {
           modalRef.current.focus();
@@ -64,7 +63,7 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#070A15]/85"
       role="dialog"
       aria-modal="true"
       onClick={e => {
@@ -74,13 +73,13 @@ export const Modal: React.FC<ModalProps> = ({
       <div
         ref={modalRef}
         tabIndex={-1}
-        className={`w-full ${maxWidthStyles[maxWidth]} bg-[#131D38] border border-indigo-200/20 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden focus:outline-none max-h-[92dvh] min-w-0 flex flex-col animate-slide-up sm:animate-scale-in`}
+        className={`w-full ${maxWidthStyles[maxWidth]} bg-[#161B33] border-[3px] border-[#070A15] rounded-t-[10px] sm:rounded-[10px] shadow-[4px_6px_0_0_rgba(0,0,0,0.35)] overflow-hidden focus:outline-none max-h-[92dvh] min-w-0 flex flex-col`}
       >
         {/* Header */}
         {(title || showCloseButton) && (
-          <div className="flex items-start gap-3 justify-between px-5 py-4 border-b border-indigo-200/12 shrink-0 bg-[#0D152C]/75">
+          <div className="flex items-start gap-3 justify-between px-5 py-4 border-b-2 border-[#070A15] shrink-0 bg-[#0A0E1B]">
             {title && (
-              <h3 className="min-w-0 break-normal text-lg font-bold font-heading text-slate-100 flex items-center gap-2">
+              <h3 className="min-w-0 break-normal text-lg font-extrabold font-heading text-[#F3EFE6] flex items-center gap-2">
                 {title}
               </h3>
             )}
@@ -89,7 +88,7 @@ export const Modal: React.FC<ModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Đóng hộp thoại"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-auto min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                className="p-1.5 rounded-[8px] border-2 border-[#070A15] bg-[#161B33] text-[#9AA0BD] hover:text-[#F3EFE6] hover:border-[#E8C27A] transition-colors ml-auto min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

@@ -281,26 +281,27 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
         <Button variant="primary" fullWidth className="add-personal-task" icon={<Plus className="w-4 h-4" />} onClick={() => handleOpenCreateModal()}>Thêm nhiệm vụ mới</Button>
       ) : <Card
       variant="surface"
-      className="p-4 sm:p-6 space-y-5 border-2 border-teal-400/25 rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden min-w-0 max-w-full"
+      category="University & AI"
+      className="p-4 sm:p-6 space-y-5 overflow-hidden min-w-0 max-w-full"
     >
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-indigo-200/15">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#070A15]">
         <div className="min-w-0 max-w-full">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40 text-caption font-bold font-pixel tracking-wider flex items-center gap-1.5">
-              <ClipboardList className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="px-2.5 py-0.5 rounded-[4px] bg-[#070A15] text-[#2DD4E6] border-2 border-[#2DD4E6] text-caption font-bold font-body tracking-wider flex items-center gap-1.5">
+              <ClipboardList className="w-3.5 h-3.5 text-[#2DD4E6]" />
               <span>MODULE QUẢN LÝ BÀI TẬP</span>
             </span>
-            <span className="text-caption text-slate-400 font-medium">
+            <span className="text-caption text-[#9AA0BD] font-medium">
               Sắp xếp theo hạn chót (Deadline từ sớm đến muộn)
             </span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-black font-heading text-slate-100 mt-1 flex items-center gap-2">
-            <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400 shrink-0" />
-            <span>Nhiệm Vụ Học Tập & Deadline Đại Học</span>
+          <h2 className="text-xl sm:text-2xl font-black font-heading text-[#F3EFE6] mt-1 flex items-center gap-2">
+            <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-[#2DD4E6] shrink-0" />
+            <span>Nhiệm Vụ Học Tập &amp; Deadline Đại Học</span>
           </h2>
-          <p className="text-caption sm:text-body text-slate-300 mt-0.5 leading-relaxed">
+          <p className="text-caption sm:text-body text-[#9AA0BD] mt-0.5 leading-relaxed">
             Theo dõi, thêm mới, chỉnh sửa và hoàn thành từng bài tập môn học. Dữ liệu tự động lưu trữ an toàn vào máy của bạn.
           </p>
         </div>
@@ -311,7 +312,7 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
             variant="primary"
             size="sm"
             onClick={() => handleOpenCreateModal()}
-            className="flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 text-caption sm:text-body"
+            className="flex items-center gap-1.5 text-caption sm:text-body"
           >
             <Plus className="w-4 h-4" />
             <span>Thêm Bài Tập Mới</span>
@@ -322,9 +323,9 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
               variant="secondary"
               size="sm"
               onClick={onGoToTimetable}
-              className="flex items-center gap-1.5 text-caption text-cyan-300 border-cyan-500/40 hover:bg-cyan-950/40"
+              className="flex items-center gap-1.5 text-caption"
             >
-              <CalendarDays className="w-3.5 h-3.5 text-cyan-400" />
+              <CalendarDays className="w-3.5 h-3.5 text-[#2DD4E6]" />
               <span>Xem Thời Khóa Biểu</span>
             </Button>
           )}
@@ -334,9 +335,9 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
               variant="secondary"
               size="sm"
               onClick={handleLoadSamples}
-              className="flex items-center gap-1.5 text-caption text-amber-300 border-amber-500/40 hover:bg-amber-950/40"
+              className="flex items-center gap-1.5 text-caption text-[#E8C27A] border-[#E8C27A]"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Sparkles className="w-3.5 h-3.5 text-[#E8C27A]" />
               <span>Nạp Bài Mẫu</span>
             </Button>
           )}
@@ -345,36 +346,36 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
 
       {/* KPI Stats Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0D152C] border border-indigo-200/18 flex items-center justify-between">
+        <div className="p-3 sm:p-3.5 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] flex items-center justify-between">
           <div>
-            <div className="text-caption text-slate-400 font-pixel">TỔNG BÀI TẬP</div>
-            <div className="text-xl sm:text-2xl font-bold font-heading text-slate-100">{totalCount}</div>
+            <div className="text-caption text-[#9AA0BD] font-bold">TỔNG BÀI TẬP</div>
+            <div className="text-lg sm:text-xl font-bold font-num text-[#F3EFE6] mt-1">{totalCount}</div>
           </div>
-          <BookOpen className="w-6 h-6 text-teal-400/70" />
+          <BookOpen className="w-6 h-6 text-[#2DD4E6]" />
         </div>
 
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0D152C] border border-indigo-200/18 flex items-center justify-between">
+        <div className="p-3 sm:p-3.5 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] flex items-center justify-between">
           <div>
-            <div className="text-caption text-slate-400 font-pixel">CHƯA LÀM</div>
-            <div className="text-xl sm:text-2xl font-bold font-heading text-amber-300">{pendingCount}</div>
+            <div className="text-caption text-[#9AA0BD] font-bold">CHƯA LÀM</div>
+            <div className="text-lg sm:text-xl font-bold font-num text-[#E8C27A] mt-1">{pendingCount}</div>
           </div>
-          <Clock className="w-6 h-6 text-amber-400/70" />
+          <Clock className="w-6 h-6 text-[#E8C27A]" />
         </div>
 
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0D152C] border border-indigo-200/18 flex items-center justify-between">
+        <div className="p-3 sm:p-3.5 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] flex items-center justify-between">
           <div>
-            <div className="text-caption text-slate-400 font-pixel">GẤP / HÔM NAY</div>
-            <div className="text-xl sm:text-2xl font-bold font-heading text-rose-400">{urgentCount}</div>
+            <div className="text-caption text-[#9AA0BD] font-bold">GẤP / HÔM NAY</div>
+            <div className="text-lg sm:text-xl font-bold font-num text-[#FF8C6B] mt-1">{urgentCount}</div>
           </div>
-          <Flame className="w-6 h-6 text-rose-400/70" />
+          <Flame className="w-6 h-6 text-[#FF8C6B]" />
         </div>
 
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0D152C] border border-indigo-200/18 flex items-center justify-between">
+        <div className="p-3 sm:p-3.5 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] flex items-center justify-between">
           <div>
-            <div className="text-caption text-slate-400 font-pixel">ĐÃ HOÀN THÀNH</div>
-            <div className="text-xl sm:text-2xl font-bold font-heading text-emerald-400">{completedCount}</div>
+            <div className="text-caption text-[#9AA0BD] font-bold">ĐÃ HOÀN THÀNH</div>
+            <div className="text-lg sm:text-xl font-bold font-num text-[#34D3A0] mt-1">{completedCount}</div>
           </div>
-          <CheckCircle2 className="w-6 h-6 text-emerald-400/70" />
+          <CheckCircle2 className="w-6 h-6 text-[#34D3A0]" />
         </div>
       </div>
 
@@ -382,27 +383,27 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 pt-1">
         {/* Search input */}
         <div className="relative min-w-0">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#9AA0BD] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Tìm theo tên bài tập, môn học, mã môn..."
-            className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-teal-400 transition-colors"
+            className="w-full min-h-[44px] pl-9 pr-3.5 py-2 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] transition-colors"
           />
         </div>
 
-        {/* Filter buttons & Subject dropdown for mobile & tablet */}
+        {/* Filter buttons & Subject dropdown */}
         <div className="grid grid-cols-1 gap-3">
           {/* Status filter tabs */}
-          <div className="assignment-tabs grid grid-cols-2 min-[420px]:grid-cols-4 gap-1 bg-[#0D152C] p-1 rounded-xl border border-indigo-200/18 min-w-0">
+          <div className="assignment-tabs grid grid-cols-2 min-[420px]:grid-cols-4 gap-1.5 bg-[#0A0E1B] p-1.5 rounded-[8px] border-2 border-[#070A15] min-w-0">
             <button
               type="button"
               onClick={() => setStatusFilter('all')}
-              className={`px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer whitespace-normal ${
+              className={`px-3 py-1.5 rounded-[6px] border-2 text-caption font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 statusFilter === 'all'
-                  ? 'bg-gradient-to-r from-indigo-500 to-teal-500 text-white shadow'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#E8C27A] text-[#070A15] border-[#070A15]'
+                  : 'bg-[#161B33] text-[#F3EFE6] border-[#070A15] hover:bg-[#1F2650]'
               }`}
             >
               Tất cả ({totalCount})
@@ -410,10 +411,10 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
             <button
               type="button"
               onClick={() => setStatusFilter('pending')}
-              className={`px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer whitespace-normal ${
+              className={`px-3 py-1.5 rounded-[6px] border-2 text-caption font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 statusFilter === 'pending'
-                  ? 'bg-gradient-to-r from-indigo-500 to-teal-500 text-white shadow'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#E8C27A] text-[#070A15] border-[#070A15]'
+                  : 'bg-[#161B33] text-[#F3EFE6] border-[#070A15] hover:bg-[#1F2650]'
               }`}
             >
               Chưa làm ({pendingCount})
@@ -421,10 +422,10 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
             <button
               type="button"
               onClick={() => setStatusFilter('due_soon')}
-              className={`px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer whitespace-normal flex items-center gap-1 ${
+              className={`px-3 py-1.5 rounded-[6px] border-2 text-caption font-bold transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center gap-1 ${
                 statusFilter === 'due_soon'
-                  ? 'bg-rose-600 text-white shadow'
-                  : 'text-rose-400 hover:text-rose-200'
+                  ? 'bg-[#E8C27A] text-[#070A15] border-[#070A15]'
+                  : 'bg-[#161B33] text-[#FF8C6B] border-[#070A15] hover:bg-[#1F2650]'
               }`}
             >
               <Flame className="w-3 h-3" />
@@ -433,22 +434,22 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
             <button
               type="button"
               onClick={() => setStatusFilter('completed')}
-              className={`px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer whitespace-normal ${
+              className={`px-3 py-1.5 rounded-[6px] border-2 text-caption font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 statusFilter === 'completed'
-                  ? 'bg-emerald-600 text-white shadow'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#E8C27A] text-[#070A15] border-[#070A15]'
+                  : 'bg-[#161B33] text-[#F3EFE6] border-[#070A15] hover:bg-[#1F2650]'
               }`}
             >
               Đã xong ({completedCount})
             </button>
           </div>
 
-          {/* Subject dropdown if available */}
+          {/* Subject dropdown */}
           {availableSubjects.length > 0 && (
             <select
               value={selectedSubjectFilter}
               onChange={e => setSelectedSubjectFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption text-slate-200 focus:outline-none focus:border-teal-400 cursor-pointer max-w-full min-w-0 break-normal"
+              className="w-full min-h-[44px] px-3 py-2 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] cursor-pointer max-w-full min-w-0 break-normal"
             >
               <option value="all">Tất cả môn học</option>
               {availableSubjects.map(subj => (
@@ -461,18 +462,18 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
         </div>
       </div>
 
-      {/* Assignment List - Sorted by Deadline from Earliest to Latest */}
+      {/* Assignment List */}
       <div className="space-y-3 pt-1 min-w-0 max-w-full overflow-x-hidden">
         {filteredAssignments.length === 0 ? (
-          <div className="text-center py-10 px-4 rounded-2xl bg-[#0D152C]/65 border border-dashed border-indigo-200/20 space-y-3">
-            <ClipboardList className="w-10 h-10 mx-auto text-slate-600" />
+          <div className="text-center py-10 px-4 rounded-[8px] bg-[#1F2650] border-2 border-dashed border-[#8E93AD] space-y-3">
+            <ClipboardList className="w-10 h-10 mx-auto text-[#8E93AD]" />
             <div className="space-y-1">
-              <h4 className="font-bold text-slate-300 text-body">
+              <h4 className="font-bold text-[#F3EFE6] text-body">
                 {searchQuery || statusFilter !== 'all' || selectedSubjectFilter !== 'all'
                   ? 'Không tìm thấy bài tập nào khớp với bộ lọc'
                   : 'Chưa có bài tập nào trong danh sách'}
               </h4>
-              <p className="text-caption text-slate-500 max-w-sm mx-auto">
+              <p className="text-caption text-[#9AA0BD] max-w-sm mx-auto">
                 {searchQuery || statusFilter !== 'all' || selectedSubjectFilter !== 'all'
                   ? 'Hãy thử xóa từ khóa tìm kiếm hoặc đổi tab bộ lọc để xem các bài tập khác.'
                   : 'Bấm "Thêm Bài Tập Mới" hoặc "Nạp Bài Mẫu" để bắt đầu theo dõi các deadline môn học của bạn!'}
@@ -490,7 +491,7 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-2.5 min-w-0 max-w-full">
+          <div className="grid grid-cols-1 gap-3 min-w-0 max-w-full">
             {filteredAssignments.map((assignment, index) => {
               const deadlineInfo = formatDeadlineDisplay(assignment.deadline, now);
               const isExpanded = Boolean(expandedIds[assignment.id]);
@@ -498,70 +499,72 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
               const { name: subjectName, code: subjectCode } = parseSubjectInfo(assignment.subject);
 
               // Status badge styling
-              let badgeColor = 'bg-cyan-950/80 text-cyan-300 border-cyan-500/40';
+              let badgeColor = 'bg-[#070A15] text-[#2DD4E6] border-[#2DD4E6]';
               if (assignment.completed) {
-                badgeColor = 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40';
-              } else if (deadlineInfo.status === 'overdue') {
-                badgeColor = 'bg-rose-950/90 text-rose-300 border-rose-500/50';
-              } else if (deadlineInfo.status === 'today') {
-                badgeColor = 'bg-rose-900/80 text-rose-200 border-rose-400/50';
+                badgeColor = 'bg-[#070A15] text-[#34D3A0] border-[#34D3A0]';
+              } else if (deadlineInfo.status === 'overdue' || deadlineInfo.status === 'today') {
+                badgeColor = 'bg-[#070A15] text-[#FF8C6B] border-[#FF8C6B]';
               } else if (deadlineInfo.status === 'soon') {
-                badgeColor = 'bg-amber-950/80 text-amber-300 border-amber-500/40';
+                badgeColor = 'bg-[#070A15] text-[#E8C27A] border-[#E8C27A]';
               }
 
               return (
                 <div
                   key={assignment.id}
-                  className={`assignment-task-card p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 flex flex-col gap-2.5 min-w-0 max-w-full overflow-hidden ${
+                  className={`assignment-task-card p-3.5 sm:p-4 rounded-[8px] border-[3px] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] transition-transform duration-150 flex flex-col gap-2.5 min-w-0 max-w-full overflow-hidden ${
                     assignment.completed
-                      ? 'bg-[#0D152C]/80 border-indigo-200/12 opacity-80'
-                      : isUrgent
-                      ? 'bg-gradient-to-r from-rose-950/35 via-[#182246] to-[#0D152C] border-rose-500/60 hover:border-rose-400 shadow-lg shadow-rose-950/30'
-                      : deadlineInfo.status === 'overdue'
-                      ? 'bg-gradient-to-r from-rose-950/20 via-[#151F42] to-[#0D152C] border-rose-900/60 hover:border-rose-700/80 shadow-md'
+                      ? 'bg-[#161B33] border-[#8E93AD] opacity-80'
+                      : isUrgent || deadlineInfo.status === 'overdue'
+                      ? 'bg-[#1F2650] border-[#FF8C6B] hover:-translate-y-0.5'
                       : deadlineInfo.status === 'today'
-                      ? 'bg-gradient-to-r from-amber-950/20 via-[#151F42] to-[#0D152C] border-amber-900/60 hover:border-amber-600/80 shadow-md'
-                      : 'bg-[#131D38]/85 border-indigo-200/18 hover:border-teal-400/50 hover:shadow-lg'
+                      ? 'bg-[#1F2650] border-[#E8C27A] hover:-translate-y-0.5'
+                      : 'bg-[#1F2650] border-[#070A15] hover:border-[#2DD4E6] hover:-translate-y-0.5'
                   }`}
                 >
-                  {/* Top Row: Checkbox, Course Code, Subject Name, Urgent Badge, Index, and Actions */}
+                  {/* Top Row */}
                   <div className="flex items-start justify-between gap-2 min-w-0 max-w-full">
                     <div className="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
-                      <span className="task-state-icon shrink-0" aria-hidden="true">{assignment.completed ? <CheckCircle2 className="w-5 h-5" /> : <Clock className="w-5 h-5" />}</span>
-                      {/* Badges Flow: Course code badge + Subject badge + Urgent badge + Index */}
+                      <span className="task-state-icon shrink-0" aria-hidden="true">
+                        {assignment.completed ? (
+                          <CheckCircle2 className="w-5 h-5 text-[#34D3A0]" />
+                        ) : (
+                          <Clock className="w-5 h-5 text-[#E8C27A]" />
+                        )}
+                      </span>
+                      {/* Badges Flow */}
                       <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
                         {subjectCode && (
                           <span
                             title={subjectCode}
-                            className="assignment-code-badge font-pixel text-caption font-bold px-2 py-0.5 rounded-md bg-teal-900/60 text-teal-200 border border-teal-400/45 shrink-0 shadow-xs"
+                            className="assignment-code-badge font-num text-[11px] font-bold px-2 py-0.5 rounded-[4px] bg-[#070A15] text-[#2DD4E6] border-2 border-[#2DD4E6] shrink-0"
                           >
                             {subjectCode}
                           </span>
                         )}
                         <span
                           title={subjectName}
-                          className="assignment-subject-badge text-caption font-semibold px-2.5 py-0.5 rounded-md bg-teal-950/80 text-teal-300 border border-teal-400/30 leading-normal max-w-full"
+                          className="assignment-subject-badge text-caption font-bold px-2.5 py-0.5 rounded-[4px] bg-[#070A15] text-[#F3EFE6] border-2 border-[#070A15] leading-normal max-w-full"
                         >
                           {subjectName}
                         </span>
                         {isUrgent && (
-                          <span className="px-2 py-0.5 rounded-md bg-rose-950/90 border border-rose-500/70 text-rose-300 text-caption font-bold font-pixel inline-flex items-center gap-1 shadow-sm shrink-0">
-                            <Flame className="w-3 h-3 text-rose-400 fill-rose-500 shrink-0" />
+                          <span className="px-2 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#FF8C6B] text-[#FF8C6B] text-caption font-bold inline-flex items-center gap-1 shrink-0">
+                            <Flame className="w-3 h-3 text-[#FF8C6B] fill-[#FF8C6B] shrink-0" />
                             <span>GẤP</span>
                           </span>
                         )}
-                        <span className="text-caption font-pixel text-slate-500 shrink-0">
+                        <span className="text-caption font-num text-[#9AA0BD] shrink-0">
                           #{index + 1}
                         </span>
                       </div>
                     </div>
 
                     {/* Action buttons: Edit, Delete */}
-                    <div className="flex items-center gap-1 shrink-0 ml-1">
+                    <div className="flex items-center gap-1.5 shrink-0 ml-1">
                       <button
                         type="button"
                         onClick={() => handleOpenEditModal(assignment)}
-                        className="p-1.5 rounded-lg bg-[#0D152C] hover:bg-teal-500/25 text-slate-300 hover:text-teal-200 border border-indigo-200/18 transition-colors cursor-pointer"
+                        className="p-2 rounded-[6px] bg-[#161B33] hover:bg-[#0A0E1B] text-[#9AA0BD] hover:text-[#E8C27A] border-2 border-[#070A15] transition-colors cursor-pointer"
                         title="Sửa bài tập"
                         aria-label="Sửa bài tập"
                       >
@@ -570,7 +573,7 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => setAssignmentToDelete(assignment)}
-                        className="p-1.5 rounded-lg bg-[#0D152C] hover:bg-rose-600/30 text-slate-300 hover:text-rose-300 border border-indigo-200/18 transition-colors cursor-pointer"
+                        className="p-2 rounded-[6px] bg-[#161B33] hover:bg-[#0A0E1B] text-[#9AA0BD] hover:text-[#FF8C6B] border-2 border-[#070A15] transition-colors cursor-pointer"
                         title="Xóa bài tập"
                         aria-label="Xóa bài tập"
                       >
@@ -579,40 +582,37 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
                     </div>
                   </div>
 
-                  {/* Assignment Title: Clean and prominent, full width under badges */}
+                  {/* Assignment Title */}
                   <div className="pl-[38px] sm:pl-10 min-w-0 max-w-full">
                     <h3
                       title={assignment.title}
-                      className={`font-bold font-heading text-body sm:text-base text-slate-100 leading-snug min-w-0 max-w-full line-clamp-2 [overflow-wrap:anywhere] ${
-                        assignment.completed ? 'line-through text-slate-400' : ''
+                      className={`font-bold font-heading text-body sm:text-base text-[#F3EFE6] leading-snug min-w-0 max-w-full line-clamp-2 [overflow-wrap:anywhere] ${
+                        assignment.completed ? 'line-through text-[#9AA0BD]' : ''
                       }`}
                     >
                       {assignment.title}
                     </h3>
                   </div>
 
-                  {/* Meta Bar: Deadline Pill, Exact Date/Time, and Expandable Toggle */}
-                  <div className="pl-[38px] sm:pl-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-indigo-200/12 min-w-0 max-w-full">
+                  {/* Meta Bar */}
+                  <div className="pl-[38px] sm:pl-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-[#070A15] min-w-0 max-w-full">
                     <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
-                      {/* Deadline relative badge */}
-                      <div className={`px-2.5 py-1 rounded-xl border text-caption font-medium flex items-center gap-1.5 max-w-full ${badgeColor}`}>
+                      <div className={`px-2.5 py-1 rounded-[4px] border-2 text-caption font-bold flex items-center gap-1.5 max-w-full ${badgeColor}`}>
                         <Clock className="w-3.5 h-3.5 shrink-0" />
-                        <span className="font-pixel font-bold">{deadlineInfo.relative}</span>
+                        <span className="font-body font-bold">{deadlineInfo.relative}</span>
                       </div>
 
-                      {/* Formatted full date & time */}
-                      <div className="text-caption text-slate-300 flex items-center gap-1.5 bg-[#0B1124]/75 px-2.5 py-1 rounded-xl border border-indigo-200/18 font-sans max-w-full">
-                        <Calendar className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                        <span>Hạn nộp: <strong className="text-slate-100 font-semibold">{deadlineInfo.formatted}</strong></span>
+                      <div className="text-caption text-[#9AA0BD] flex items-center gap-1.5 bg-[#161B33] px-2.5 py-1 rounded-[4px] border-2 border-[#070A15] font-body max-w-full">
+                        <Calendar className="w-3.5 h-3.5 text-[#2DD4E6] shrink-0" />
+                        <span>Hạn nộp: <strong className="text-[#F3EFE6] font-bold">{deadlineInfo.formatted}</strong></span>
                       </div>
                     </div>
 
-                    {/* Toggle description button */}
                     {assignment.description && assignment.description.length > 70 && (
                       <button
                         type="button"
                         onClick={() => toggleExpand(assignment.id)}
-                        className="text-caption text-teal-400 hover:text-teal-300 font-medium inline-flex items-center gap-0.5 cursor-pointer ml-auto"
+                        className="text-caption text-[#E8C27A] hover:underline font-bold inline-flex items-center gap-0.5 cursor-pointer ml-auto"
                       >
                         <span>{isExpanded ? 'Thu gọn' : 'Xem mô tả'}</span>
                         {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -624,7 +624,7 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
                   {assignment.description && (
                     <div className="pl-[38px] sm:pl-10 min-w-0 max-w-full">
                       <p
-                        className={`text-caption text-slate-300 leading-relaxed bg-[#0B1124]/60 p-2.5 rounded-xl border border-indigo-200/15 min-w-0 max-w-full [overflow-wrap:anywhere] ${
+                        className={`text-caption text-[#9AA0BD] leading-relaxed bg-[#161B33] p-2.5 rounded-[6px] border-2 border-[#070A15] min-w-0 max-w-full [overflow-wrap:anywhere] ${
                           isExpanded ? '' : 'line-clamp-2'
                         }`}
                       >
@@ -653,8 +653,8 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
           <div className="space-y-3.5">
             {/* Tên bài tập */}
             <div className="space-y-1.5">
-              <label className="text-caption font-bold text-slate-200">
-                {createOnly ? 'Tên nhiệm vụ' : 'Tên bài tập'} <span className="text-rose-400">*</span>
+              <label className="text-caption font-bold text-[#F3EFE6]">
+                {createOnly ? 'Tên nhiệm vụ' : 'Tên bài tập'} <span className="text-[#FF8C6B]">*</span>
               </label>
               <input
                 type="text"
@@ -662,14 +662,14 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
                 onChange={e => setFormTitle(e.target.value)}
                 placeholder={createOnly ? "Bạn muốn hoàn thành việc gì?" : "Tên bài tập..."}
                 maxLength={100}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-teal-400 transition-colors"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] transition-colors"
               />
             </div>
 
             {/* Môn học */}
             <div className="space-y-1.5">
-              <label className="text-caption font-bold text-slate-200">
-                {createOnly ? 'Nhóm công việc (tùy chọn)' : 'Môn học'} <span className="text-rose-400">{!createOnly && '*'}</span>
+              <label className="text-caption font-bold text-[#F3EFE6]">
+                {createOnly ? 'Nhóm công việc (tùy chọn)' : 'Môn học'} <span className="text-[#FF8C6B]">{!createOnly && '*'}</span>
               </label>
               <div className="space-y-1.5">
                 <input
@@ -678,7 +678,7 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
                   onChange={e => setFormSubject(e.target.value)}
                   placeholder={createOnly ? "Cá nhân, học tập, sức khỏe..." : "Môn học..."}
                   maxLength={60}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-teal-400 transition-colors"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] transition-colors"
                 />
 
                 {/* Quick suggestions from timetable */}
@@ -689,10 +689,10 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
                         key={subj}
                         type="button"
                         onClick={() => setFormSubject(subj)}
-                        className={`text-caption font-sans font-medium px-2.5 py-1 rounded-lg border transition-colors cursor-pointer max-w-[220px] min-w-0 break-normal ${
+                        className={`text-caption font-body font-bold px-2.5 py-1 rounded-[6px] border-2 transition-colors cursor-pointer max-w-[220px] min-w-0 break-normal ${
                           formSubject === subj
-                            ? 'bg-gradient-to-r from-indigo-500 to-teal-500 text-white border-teal-400 shadow-xs'
-                            : 'bg-[#131D38] text-slate-300 border-indigo-200/18 hover:border-teal-400/50'
+                            ? 'bg-[#E8C27A] text-[#070A15] border-[#070A15]'
+                            : 'bg-[#1F2650] text-[#F3EFE6] border-[#070A15] hover:border-[#E8C27A]'
                         }`}
                         title={subj}
                       >
@@ -706,20 +706,20 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
 
             {/* Thời gian / Deadline */}
             <div className="space-y-1.5">
-              <label className="text-caption font-bold text-slate-200">
-                Hạn chót (Deadline) <span className="text-rose-400">*</span>
+              <label className="text-caption font-bold text-[#F3EFE6]">
+                Hạn chót (Deadline) <span className="text-[#FF8C6B]">*</span>
               </label>
               <input
                 type="datetime-local"
                 value={formDeadline}
                 onChange={e => setFormDeadline(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 focus:outline-none focus:border-teal-400 transition-colors cursor-pointer"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] transition-colors cursor-pointer"
               />
             </div>
 
             {/* Mô tả bài tập */}
             <div className="space-y-1.5">
-              <label className="text-caption font-bold text-slate-200">
+              <label className="text-caption font-bold text-[#F3EFE6]">
                 Mô tả bài tập
               </label>
               <textarea
@@ -727,35 +727,35 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
                 onChange={e => setFormDescription(e.target.value)}
                 placeholder="Ghi chú thêm về yêu cầu nộp bài (tùy chọn)..."
                 rows={3}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-teal-400 resize-none transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] resize-none transition-colors"
               />
             </div>
 
-            {/* Tuỳ chọn Gấp / Quan trọng (Optional) */}
+            {/* Tuỳ chọn Gấp */}
             <label className="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={formIsUrgent}
                 onChange={e => setFormIsUrgent(e.target.checked)}
-                className="w-4 h-4 rounded text-rose-500 bg-[#0D152C] border-indigo-200/20 focus:ring-rose-500 focus:ring-offset-0 cursor-pointer"
+                className="w-4 h-4 rounded-[4px] accent-[#FF8C6B] bg-[#161B33] border-2 border-[#070A15] cursor-pointer"
               />
-              <span className="text-caption text-rose-300 font-semibold flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-rose-400" />
+              <span className="text-caption text-[#FF8C6B] font-bold flex items-center gap-1.5">
+                <Flame className="w-3.5 h-3.5 text-[#FF8C6B]" />
                 <span>Quan trọng / Gấp</span>
               </span>
             </label>
 
-            <p className="text-caption text-slate-400 leading-relaxed">Chỉ ghi nhận hoàn thành sau khi bạn bắt đầu nhiệm vụ và bấm Hoàn thành.</p>
+            <p className="text-caption text-[#9AA0BD] leading-relaxed">Chỉ ghi nhận hoàn thành sau khi bạn bắt đầu nhiệm vụ và bấm Hoàn thành.</p>
           </div>
 
           {formError && (
-            <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-800 text-rose-300 text-caption flex items-center gap-2">
+            <div className="p-3 rounded-[6px] bg-[#070A15] border-2 border-[#FF8C6B] text-[#FF8C6B] text-caption flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{formError}</span>
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-indigo-200/15">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-[#070A15]">
             <Button
               variant="secondary"
               size="sm"
@@ -779,24 +779,24 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
         maxWidth="sm"
       >
         <div className="space-y-4">
-          <p className="text-body text-slate-200 leading-relaxed">
+          <p className="text-body text-[#F3EFE6] leading-relaxed">
             Bạn có chắc chắn muốn xóa bài tập{' '}
-            <strong className="text-rose-400">{assignmentToDelete?.title}</strong> khỏi danh sách?
+            <strong className="text-[#FF8C6B]">{assignmentToDelete?.title}</strong> khỏi danh sách?
           </p>
 
-          <div className="p-3 rounded-xl bg-[#0D152C] border border-indigo-200/18 text-caption text-slate-300 space-y-1">
+          <div className="p-3 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] text-caption text-[#9AA0BD] space-y-1">
             <div>
-              Môn học: <strong className="text-teal-300">{assignmentToDelete?.subject}</strong>
+              Môn học: <strong className="text-[#2DD4E6]">{assignmentToDelete?.subject}</strong>
             </div>
             <div>
-              Hạn chót: <strong className="text-amber-300">{assignmentToDelete?.deadline}</strong>
+              Hạn chót: <strong className="text-[#E8C27A]">{assignmentToDelete?.deadline}</strong>
             </div>
-            <div className="text-caption text-rose-400 pt-1">
+            <div className="text-caption text-[#FF8C6B] pt-1">
               * Dữ liệu bài tập sẽ được xóa vĩnh viễn khỏi thiết bị của bạn.
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-indigo-200/15">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-[#070A15]">
             <Button variant="secondary" size="sm" onClick={() => setAssignmentToDelete(null)}>
               Hủy
             </Button>
@@ -809,3 +809,4 @@ export const AssignmentManager: React.FC<AssignmentManagerProps> = ({
     </>
   );
 };
+

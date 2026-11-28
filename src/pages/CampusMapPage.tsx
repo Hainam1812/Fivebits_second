@@ -7,12 +7,13 @@ import { Card } from '../components/ui/Card.js';
 import { Button } from '../components/ui/Button.js';
 import { QuestCard } from '../components/game/QuestCard.js';
 import { QuestDetailModal } from '../components/game/QuestDetailModal.js';
+import { CharacterSprite } from '../components/game/CharacterSprite.js';
 import { DAILY_QUESTS } from '../data/dailyQuests.js';
 import { QUEST_PACKAGES } from '../data/questPackages.js';
 import { isDailyQuestCompleted, sortQuestsByCompletionStatus } from '../domain/quests.js';
 import { isTaskCompleted, canAttemptTask } from '../domain/packages.js';
 import { getDateKey } from '../domain/dates.js';
-import { getQuestThemeColors, getQuestSourceLabel } from '../domain/themeColors.js';
+import { getQuestThemeColors, getQuestSourceLabel, getCategorySlug, CATEGORY_HEX } from '../domain/themeColors.js';
 import {
   Map as MapIcon,
   List,
@@ -45,7 +46,6 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
   const svgUid = useId().replace(/:/g, '');
   const grassPatternId = `campusGrass-${svgUid}`;
   const pathGradientId = `pathGradient-${svgUid}`;
-  const playerPinFilterId = `playerPinTransparency-${svgUid}`;
   const buildingPinClipId = `buildingPinClip-${svgUid}`;
   const [searchParams, setSearchParams] = useSearchParams();
   const { state, dispatch, now } = useGame();
@@ -442,25 +442,25 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
       {/* Top Header & Toggle */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black font-heading text-slate-100 flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-black font-heading text-[#F3EFE6] flex items-center gap-2">
             {viewMode === 'timetable' ? (
               <>
-                <Calendar className="w-6 h-6 text-cyan-400" />
+                <Calendar className="w-6 h-6 text-[#E8C27A]" />
                 <span>Thời Khóa Biểu Campus (TimeTable Builder)</span>
               </>
             ) : viewMode === 'assignments' ? (
               <>
-                <ClipboardList className="w-6 h-6 text-cyan-400" />
+                <ClipboardList className="w-6 h-6 text-[#E8C27A]" />
                 <span>Quản Lý Bài Tập & Deadline (Assignments)</span>
               </>
             ) : (
               <>
-                <MapIcon className="w-6 h-6 text-cyan-400" />
+                <MapIcon className="w-6 h-6 text-[#E8C27A]" />
                 <span>Bản Đồ Campus (Campus Map)</span>
               </>
             )}
           </h1>
-          <p className="text-caption sm:text-body text-slate-400 mt-1">
+          <p className="text-caption sm:text-body font-body text-[#9AA0BD] mt-1">
             {viewMode === 'timetable'
               ? 'Lập kế hoạch lịch học 12 tiết trong tuần, tự động gộp khối tiết và lưu trữ an toàn'
               : viewMode === 'assignments'
@@ -470,12 +470,14 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
         </div>
 
         {/* View Mode Toggle: Map / List / Quản Lý Bài Tập / Timetable */}
-        <div className="campus-tabs flex flex-nowrap items-center gap-1.5 p-1 rounded-xl bg-[#131D38] border border-indigo-200/18 w-full min-w-0 overflow-x-auto">
+        <div className="campus-tabs flex flex-nowrap items-center gap-1.5 p-1.5 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] w-full min-w-0 overflow-x-auto">
           <button
             type="button"
             onClick={() => handleSetViewMode('map')}
-            className={`shrink-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer whitespace-nowrap ${
-              viewMode === 'map' ? 'bg-cyan-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
+            className={`shrink-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] border-2 text-caption font-body font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[38px] ${
+              viewMode === 'map'
+                ? 'bg-cyan-600 text-[#070A15] border-[#070A15]'
+                : 'border-transparent text-[#9AA0BD] hover:text-[#F3EFE6] hover:bg-[#1F2650]'
             }`}
           >
             <MapIcon className="w-3.5 h-3.5" />
@@ -484,8 +486,10 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
           <button
             type="button"
             onClick={() => handleSetViewMode('list')}
-            className={`shrink-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer whitespace-nowrap ${
-              viewMode === 'list' ? 'bg-cyan-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
+            className={`shrink-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] border-2 text-caption font-body font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[38px] ${
+              viewMode === 'list'
+                ? 'bg-cyan-600 text-[#070A15] border-[#070A15]'
+                : 'border-transparent text-[#9AA0BD] hover:text-[#F3EFE6] hover:bg-[#1F2650]'
             }`}
           >
             <List className="w-3.5 h-3.5" />
@@ -494,8 +498,10 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
           <button
             type="button"
             onClick={() => handleSetViewMode('assignments')}
-            className={`shrink-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer whitespace-nowrap ${
-              viewMode === 'assignments' ? 'bg-cyan-600 text-white shadow' : 'text-cyan-400 hover:text-cyan-200 hover:bg-cyan-950/30'
+            className={`shrink-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] border-2 text-caption font-body font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[38px] ${
+              viewMode === 'assignments'
+                ? 'bg-cyan-600 text-[#070A15] border-[#070A15]'
+                : 'border-transparent text-[#9AA0BD] hover:text-[#F3EFE6] hover:bg-[#1F2650]'
             }`}
           >
             <ClipboardList className="w-3.5 h-3.5" />
@@ -504,8 +510,10 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
           <button
             type="button"
             onClick={() => handleSetViewMode('timetable')}
-            className={`shrink-0 flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer whitespace-nowrap ${
-              viewMode === 'timetable' ? 'bg-cyan-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
+            className={`shrink-0 flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-[6px] border-2 text-caption font-body font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[38px] ${
+              viewMode === 'timetable'
+                ? 'bg-cyan-600 text-[#070A15] border-[#070A15]'
+                : 'border-transparent text-[#9AA0BD] hover:text-[#F3EFE6] hover:bg-[#1F2650]'
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -525,7 +533,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
           {/* Main View Area */}
           {viewMode === 'map' ? (
 
-        <div className="relative rounded-3xl bg-[#0B1124] border border-indigo-200/20 shadow-2xl overflow-hidden">
+        <div className="relative rounded-[10px] bg-[#0A0E1B] border-[3px] border-[#070A15] shadow-[4px_6px_0_0_rgba(0,0,0,0.35)] overflow-hidden">
           <div
             ref={mapContainerRef}
             onMouseDown={handleMouseDown}
@@ -542,8 +550,8 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
           >
             {/* Bottom Hint (Desktop only; deleted on mobile) */}
             <div className="hidden sm:block absolute bottom-4 left-4 z-20 pointer-events-none">
-              <div className="px-3 py-1.5 rounded-xl bg-[#0D152C]/85 backdrop-blur-md border border-indigo-200/15 text-caption font-medium text-slate-300 flex items-center gap-1.5 shadow-lg">
-                <Compass className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="px-3 py-1.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption font-body font-medium text-[#F3EFE6] flex items-center gap-1.5 shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]">
+                <Compass className="w-3.5 h-3.5 text-[#E8C27A]" />
                 <span>Kéo chuột để di chuyển • Cuộn để thu phóng</span>
               </div>
             </div>
@@ -574,10 +582,6 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
                   <stop offset="0%" stopColor="#1D2B57" />
                   <stop offset="100%" stopColor="#131D38" />
                 </linearGradient>
-                {/* Remove the black background of the provided red pin while retaining its red pixels. */}
-                <filter id={playerPinFilterId} colorInterpolationFilters="sRGB">
-                  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1 0 0 0 0" />
-                </filter>
                 {/* Clip path for building pin avatar - fills frame with subtle rounded corners */}
                 <clipPath id={buildingPinClipId}>
                   <rect x="-26" y="-26" width="52" height="52" rx="15" />
@@ -746,35 +750,35 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
               {/* Character Sprite & ground shadow in SVG coordinate space */}
               <g
                 className="pointer-events-none"
-                transform={`translate(${charPos.x}, ${charPos.y})`}
+                transform={`translate(${charPos.x + 9}, ${charPos.y - 17})`}
               >
-                {/* Ground shadow beneath character with physics-based scaling */}
+                {/* Steady ground shadow beneath character */}
                 <ellipse
                   cx="0"
                   cy="16"
-                  rx="32"
-                  ry="9"
+                  rx="24"
+                  ry="7"
                   fill="#000000"
-                  className={charPos.isMoving ? '' : 'animate-physics-shadow'}
-                  opacity={0.6}
+                  opacity={0.55}
                 />
 
-                {/* Embedded HTML character sprite with doubled size and physics jump */}
+                {/* Embedded HTML character sprite grounded on the map */}
                 <foreignObject
-                  x="-64"
-                  y="-74"
-                  width="128"
-                  height="128"
+                  x="-48"
+                  y="-72"
+                  width="96"
+                  height="96"
                   className="overflow-visible pointer-events-none"
                 >
                   <div
-                    className={`w-full h-full flex items-center justify-center filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.8)] ${
-                      charPos.isMoving ? '' : 'animate-gentle-bob'
-                    }`}
+                    className="w-full h-full flex items-center justify-center filter drop-shadow-[0_6px_12px_rgba(0,0,0,0.75)]"
+                    aria-label="Vị trí của bạn"
                   >
-                    <svg className="map-player-pin" viewBox="190 250 1040 1470" aria-label="Vị trí của bạn">
-                      <image href={`${baseUrl}/assets/map/player-pin.png`} x="0" y="0" width="1414" height="2000" filter={`url(#${playerPinFilterId})`} preserveAspectRatio="none" />
-                    </svg>
+                    <CharacterSprite
+                      characterId={state.profile.characterId || 'hero'}
+                      isCelebrating={false}
+                      scale={1}
+                    />
                   </div>
                 </foreignObject>
               </g>
@@ -786,7 +790,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
           <div
             onMouseDown={e => e.stopPropagation()}
             onTouchStart={e => e.stopPropagation()}
-            className="relative sm:absolute sm:top-3.5 sm:right-3.5 z-30 flex items-center justify-between sm:justify-center gap-1.5 sm:gap-2 bg-[#131D38]/95 backdrop-blur-md px-2.5 py-2 sm:p-1.5 border-t sm:border border-indigo-300/25 sm:rounded-2xl shadow-[0_8px_28px_rgba(4,9,24,0.65)]"
+            className="relative sm:absolute sm:top-3.5 sm:right-3.5 z-30 flex items-center justify-between sm:justify-center gap-1.5 sm:gap-2 bg-[#161B33] px-2.5 py-2 sm:p-1.5 border-t-2 sm:border-2 border-[#070A15] sm:rounded-[10px] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]"
             role="toolbar"
             aria-label="Điều khiển thu phóng bản đồ"
           >
@@ -795,7 +799,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
                 type="button"
                 onClick={handleZoomOut}
                 disabled={zoom <= MIN_ZOOM}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#1B274B] hover:bg-indigo-500 active:bg-teal-500 active:scale-95 text-white border border-indigo-300/40 hover:border-teal-300/70 shadow-sm disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[#1B274B] disabled:hover:border-indigo-300/40 transition-all cursor-pointer touch-manipulation"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[8px] bg-[#1F2650] hover:bg-[#E8C27A] hover:text-[#070A15] text-[#F3EFE6] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] disabled:bg-[#1F2650] disabled:text-[#9AA0BD] disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-colors cursor-pointer touch-manipulation"
                 title="Thu nhỏ (-)"
                 aria-label="Thu nhỏ bản đồ"
               >
@@ -803,7 +807,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
               </button>
 
               <div
-                className="min-w-[54px] text-center text-caption font-pixel font-bold text-teal-300 bg-[#0D152C] border border-indigo-200/20 rounded-xl py-2 px-2 select-none"
+                className="min-w-[54px] text-center text-caption font-num font-bold text-[#E8C27A] bg-[#070A15] border-2 border-[#070A15] rounded-[6px] py-2 px-2 select-none"
                 aria-live="polite"
               >
                 {Math.round(zoom * 100)}%
@@ -813,7 +817,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
                 type="button"
                 onClick={handleZoomIn}
                 disabled={zoom >= MAX_ZOOM}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#1B274B] hover:bg-indigo-500 active:bg-teal-500 active:scale-95 text-white border border-indigo-300/40 hover:border-teal-300/70 shadow-sm disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[#1B274B] disabled:hover:border-indigo-300/40 transition-all cursor-pointer touch-manipulation"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[8px] bg-[#1F2650] hover:bg-[#E8C27A] hover:text-[#070A15] text-[#F3EFE6] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] disabled:bg-[#1F2650] disabled:text-[#9AA0BD] disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-colors cursor-pointer touch-manipulation"
                 title="Phóng to (+)"
                 aria-label="Phóng to bản đồ"
               >
@@ -821,13 +825,13 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
               </button>
             </div>
 
-            <div className="hidden sm:block w-px h-7 bg-indigo-200/20 mx-0.5" />
+            <div className="hidden sm:block w-0.5 h-7 bg-[#070A15] mx-0.5" />
 
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={handleFocusCharacter}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#1B274B]/90 hover:bg-teal-500/35 active:bg-teal-500 active:scale-95 text-teal-300 hover:text-white border border-teal-400/35 transition-all cursor-pointer touch-manipulation"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[8px] bg-[#1F2650] hover:bg-[#E8C27A] hover:text-[#070A15] text-[#E8C27A] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] transition-colors cursor-pointer touch-manipulation"
                 title="Định vị nhân vật"
                 aria-label="Định vị nhân vật"
               >
@@ -837,7 +841,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
               <button
                 type="button"
                 onClick={handleResetMap}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#1B274B]/90 hover:bg-indigo-500/35 active:bg-indigo-500 active:scale-95 text-slate-200 hover:text-white border border-indigo-200/25 transition-all cursor-pointer touch-manipulation"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[8px] bg-[#1F2650] hover:bg-[#E8C27A] hover:text-[#070A15] text-[#F3EFE6] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] transition-colors cursor-pointer touch-manipulation"
                 title="Đặt lại góc nhìn"
                 aria-label="Đặt lại góc nhìn"
               >
@@ -849,22 +853,23 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
       ) : (
         /* Accessible List View */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {locationsMastery.map(({ location: loc, level, xpEarned, dailyQuestsToday, dailyQuestsDoneToday }) => {
+          {locationsMastery.map(({ location: loc, level, dailyQuestsToday, dailyQuestsDoneToday }) => {
             const isSelected = selectedLocId === loc.id;
             const unfinished = dailyQuestsToday - dailyQuestsDoneToday;
+            const catColor = CATEGORY_HEX[getCategorySlug(loc.category)];
 
             return (
               <Card
                 key={loc.id}
-                variant={isSelected ? 'glow' : 'interactive'}
+                variant={isSelected ? 'gold' : 'interactive'}
+                category={isSelected ? undefined : loc.category}
                 onClick={() => selectLocation(loc.id)}
-                className={`p-4 border-l-4 cursor-pointer`}
-                style={{ borderLeftColor: loc.accentColor }}
+                className="p-4 cursor-pointer"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                   <div className="flex flex-1 basis-[180px] items-start gap-2.5 min-w-0">
                     {loc.avatarFile && (
-                      <div className="w-10 h-10 rounded-lg bg-[#0D152C] border border-indigo-200/18 overflow-hidden shrink-0 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] overflow-hidden shrink-0 flex items-center justify-center">
                         <img
                           src={getAvatarUrl(loc.avatarFile)}
                           alt={loc.name}
@@ -872,23 +877,23 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
                         />
                       </div>
                     )}
-                    <h3 className="font-bold font-heading text-body text-slate-100 flex items-center gap-1.5 min-w-0 break-normal">
-                      <MapPin className="w-4 h-4 shrink-0" style={{ color: loc.accentColor }} />
+                    <h3 className="font-bold font-heading text-body text-[#F3EFE6] flex items-center gap-1.5 min-w-0 break-normal">
+                      <MapPin className="w-4 h-4 shrink-0" style={{ color: catColor }} />
                       <span className="min-w-0 break-normal">{loc.name}</span>
                     </h3>
                   </div>
-                  <span className="text-caption font-bold text-cyan-400 font-pixel shrink-0">
-                    Cấp {level}
+                  <span className="text-caption font-bold text-[#E8C27A] font-body shrink-0">
+                    Cấp <span className="font-num">{level}</span>
                   </span>
                 </div>
 
-                <p className="text-caption text-slate-400 break-normal leading-relaxed">
+                <p className="text-caption text-[#9AA0BD] font-body break-normal leading-relaxed">
                   {loc.lore}
                 </p>
 
-                <div className="flex flex-wrap items-start justify-between gap-2 text-caption text-slate-400 pt-3 border-t border-slate-700/60 mt-2">
+                <div className="flex flex-wrap items-start justify-between gap-2 text-caption text-[#9AA0BD] font-body pt-3 border-t-2 border-[#070A15] mt-2">
                   <span>{loc.recommendedTime}</span>
-                  <span className="font-semibold text-violet-300">
+                  <span className="font-semibold text-[#E8C27A]">
                     {unfinished > 0 ? `${unfinished} nhiệm vụ chưa làm` : 'Đã xong hôm nay'}
                   </span>
                 </div>
@@ -899,11 +904,11 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
       )}
 
       {/* Location Details Sheet / Card */}
-      <Card variant="surface" className="p-5 sm:p-6 space-y-4 border-t-4 border-t-teal-400">
-        <div className="flex flex-col items-stretch gap-4 pb-3 border-b border-indigo-200/15">
+      <Card variant="surface" category={selectedLocation.category} className="p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col items-stretch gap-4 pb-3 border-b-2 border-[#070A15]">
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3.5">
             {selectedLocation.avatarFile && (
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#0D152C] border-2 border-indigo-200/18 overflow-hidden shrink-0 shadow-lg flex items-center justify-center">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] overflow-hidden shrink-0 shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] flex items-center justify-center">
                 <img
                   src={getAvatarUrl(selectedLocation.avatarFile)}
                   alt={selectedLocation.name}
@@ -913,40 +918,43 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
             )}
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-caption font-bold text-cyan-400 uppercase font-pixel tracking-wider">
+                <span
+                  className="px-2 py-0.5 rounded-[4px] border-2 bg-[#1F2650] text-[12px] font-bold text-[#F3EFE6] uppercase font-display tracking-wider"
+                  style={{ borderColor: CATEGORY_HEX[getCategorySlug(selectedLocation.category)] }}
+                >
                   {selectedLocation.category}
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-caption font-bold font-pixel">
-                  Độ Thân Quen: Cấp {selectedMastery?.level || 1}/5 ({selectedMastery?.xpEarned || 0} XP)
+                <span className="px-2.5 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#070A15] text-[#F3EFE6] text-[12px] font-bold font-body">
+                  Độ Thân Quen: Cấp <span className="font-num text-[#E8C27A]">{selectedMastery?.level || 1}/5</span> (<span className="font-num text-[#E8C27A]">{selectedMastery?.xpEarned || 0} XP</span>)
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black font-heading text-slate-100 mt-1">
+              <h2 className="text-xl sm:text-2xl font-black font-heading text-[#F3EFE6] mt-1">
                 {selectedLocation.name}
               </h2>
 
             </div>
           </div>
 
-              <p className="text-caption sm:text-body text-slate-300 mt-3 leading-relaxed ">
+              <p className="text-caption sm:text-body font-body text-[#F3EFE6]/90 mt-3 leading-relaxed">
                 {selectedLocation.lore}
               </p>
           <div className="text-left min-w-0">
-            <span className="text-caption text-slate-400 flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-slate-500" />
-              <span>Khung giờ gợi ý: <strong>{selectedLocation.recommendedTime}</strong></span>
+            <span className="text-caption font-body text-[#9AA0BD] flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5 text-[#9AA0BD]" />
+              <span>Khung giờ gợi ý: <strong className="text-[#F3EFE6]">{selectedLocation.recommendedTime}</strong></span>
             </span>
           </div>
         </div>
 
         {/* Quests Available at this Location */}
         <div className="space-y-3">
-          <h3 className="text-body font-bold font-heading text-slate-200 flex items-center gap-2">
-            <Compass className="w-4 h-4 text-violet-400" />
-            <span>Nhiệm Vụ Có Mặt Tại Địa Điểm Này ({allLocationQuests.length})</span>
+          <h3 className="text-body font-bold font-heading text-[#F3EFE6] flex items-center gap-2">
+            <Compass className="w-4 h-4 text-[#E8C27A]" />
+            <span>Nhiệm Vụ Có Mặt Tại Địa Điểm Này (<span className="font-num">{allLocationQuests.length}</span>)</span>
           </h3>
 
           {allLocationQuests.length === 0 ? (
-            <p className="text-caption text-slate-400 italic">
+            <p className="text-caption text-[#9AA0BD] italic font-body">
               Hiện chưa có nhiệm vụ nào gắn riêng với khu vực này.
             </p>
           ) : (

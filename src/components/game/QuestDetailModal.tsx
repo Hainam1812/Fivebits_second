@@ -4,6 +4,7 @@ import { DifficultyBadge, StatusBadge } from '../ui/Badge.js';
 import { Button } from '../ui/Button.js';
 import { DifficultyLevel } from '../../config/progression.js';
 import { ActiveTaskState } from '../../store/types.js';
+import { CATEGORY_HEX, getCategorySlug } from '../../domain/themeColors.js';
 import { Check, Play, Pause, MapPin, AlertCircle, Sparkles, Clock, Flag, RotateCcw } from 'lucide-react';
 import { getLocationById } from '../../data/locations.js';
 
@@ -82,6 +83,7 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
   const loc = quest.locationId ? getLocationById(quest.locationId) : undefined;
   const isCompleted = quest.status === 'completed';
   const isLocked = quest.status === 'locked';
+  const catColor = CATEGORY_HEX[getCategorySlug(quest.category)];
 
   const formatTimer = (totalSec: number) => {
     const hours = Math.floor(totalSec / 3600);
@@ -97,16 +99,19 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
     <Modal isOpen={isOpen} onClose={onClose} title={quest.name} maxWidth="md">
       <div className="space-y-5">
         {/* Badges & Meta */}
-        <div className="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-indigo-200/15">
-          <div className="flex items-center gap-2">
-            <span className="text-caption font-semibold text-violet-300 uppercase tracking-wider">
+        <div className="flex items-center justify-between gap-2 flex-wrap pb-3 border-b-2 border-[#070A15]">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              className="text-caption font-bold uppercase tracking-wider px-2 py-0.5 rounded-[4px] border-2 bg-[#070A15]"
+              style={{ color: catColor, borderColor: catColor }}
+            >
               {quest.category}
             </span>
             <DifficultyBadge difficulty={quest.difficulty} />
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full bg-violet-950 border border-violet-500/50 text-violet-200 text-caption font-bold font-pixel">
+            <span className="px-2.5 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#8F6F2C] text-[#E8C27A] text-caption font-bold font-num">
               +{quest.xp} XP
             </span>
             <StatusBadge status={quest.status} />
@@ -115,60 +120,60 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
 
         {/* Quest Description */}
         <div className="space-y-1.5">
-          <h5 className="text-caption font-bold uppercase tracking-wider text-slate-400">
+          <h5 className="text-caption font-bold uppercase tracking-wider text-[#9AA0BD]">
             Nội dung nhiệm vụ:
           </h5>
-          <p className="text-body text-slate-200 leading-relaxed bg-[#0D152C]/80 p-3 rounded-xl border border-indigo-200/15">
+          <p className="text-body text-[#F3EFE6] leading-relaxed bg-[#1F2650] p-3.5 rounded-[8px] border-2 border-[#070A15]">
             {quest.description}
           </p>
         </div>
 
         {/* Specific Completion Condition */}
         <div className="space-y-1.5">
-          <h5 className="text-caption font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+          <h5 className="text-caption font-bold uppercase tracking-wider text-[#E8C27A] flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Điều kiện hoàn thành xác thực:</span>
           </h5>
-          <div className="p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/40 text-caption sm:text-body text-amber-200 leading-relaxed font-medium">
+          <div className="p-3.5 rounded-[8px] bg-[#0A0E1B] border-2 border-[#E8C27A] text-caption sm:text-body text-[#F3EFE6] leading-relaxed font-medium">
             {quest.condition}
           </div>
         </div>
 
         {/* Location Lore info */}
         {loc && (
-          <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#131D38] border border-indigo-200/18 text-caption text-slate-300">
-            <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 p-3 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] text-caption text-[#9AA0BD]">
+            <MapPin className="w-4 h-4 text-[#2DD4E6] shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold text-slate-100">{loc.name}</span>: {loc.lore}
+              <span className="font-bold text-[#F3EFE6]">{loc.name}</span>: {loc.lore}
             </div>
           </div>
         )}
 
         {/* In-progress timer status */}
         {quest.status === 'in_progress' && (
-          <div className={`p-3.5 rounded-xl border flex items-center justify-between flex-wrap gap-2 ${
+          <div className={`p-3.5 rounded-[8px] border-2 flex items-center justify-between flex-wrap gap-2 bg-[#1F2650] ${
             isPaused
-              ? 'bg-amber-950/40 border-amber-500/50 text-amber-200'
-              : 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
+              ? 'border-[#E8C27A] text-[#E8C27A]'
+              : 'border-[#34D3A0] text-[#34D3A0]'
           }`}>
             <div className="flex items-center gap-2">
               {isPaused ? (
-                <Pause className="w-4 h-4 text-amber-400" />
+                <Pause className="w-4 h-4 text-[#E8C27A]" />
               ) : (
-                <Clock className="w-4 h-4 text-emerald-400 animate-spin" />
+                <Clock className="w-4 h-4 text-[#34D3A0]" />
               )}
-              <span className="text-caption font-semibold">
+              <span className="text-caption font-bold text-[#F3EFE6]">
                 {isPaused ? 'Nhiệm vụ đang tạm dừng:' : 'Nhiệm vụ đang đếm giờ:'}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="task-timer-digits font-mono text-body font-bold text-white px-2 py-0.5 rounded bg-black/40">
+              <span className="task-timer-digits font-num text-caption font-bold text-[#E8C27A] px-2.5 py-1 rounded-[4px] bg-[#070A15] border-2 border-[#070A15]">
                 {formatTimer(elapsedSec)}
               </span>
-              <span className={`text-caption font-pixel px-2 py-0.5 rounded border uppercase ${
+              <span className={`text-caption font-body font-bold px-2 py-0.5 rounded-[4px] border-2 uppercase bg-[#070A15] ${
                 isPaused
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                  : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                  ? 'text-[#E8C27A] border-[#E8C27A]'
+                  : 'text-[#34D3A0] border-[#34D3A0]'
               }`}>
                 {isPaused ? 'Tạm dừng' : 'Đang làm'}
               </span>
@@ -178,22 +183,22 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
 
         {/* Lock warning */}
         {isLocked && quest.lockReason && (
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-950/40 border border-rose-800/80 text-caption text-rose-300">
+          <div className="flex items-center gap-2 p-3 rounded-[8px] bg-[#070A15] border-2 border-[#FF8C6B] text-caption text-[#FF8C6B]">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{quest.lockReason}</span>
           </div>
         )}
 
         {/* Footer Actions */}
-        <div className="pt-2 flex items-center justify-end gap-2.5 border-t border-indigo-200/15 flex-wrap">
+        <div className="pt-3 flex items-center justify-end gap-2.5 border-t-2 border-[#070A15] flex-wrap">
           <Button variant="secondary" onClick={onClose}>
             Đóng
           </Button>
 
           {quest.status === 'todo' && onStart && (
             <Button
-              variant="cyan"
-              icon={<Play className="w-4 h-4 fill-current text-white" />}
+              variant="primary"
+              icon={<Play className="w-4 h-4 fill-current" />}
               onClick={() => {
                 onStart();
                 onClose();
@@ -208,8 +213,8 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
               {isPaused ? (
                 onResume && (
                   <Button
-                    variant="cyan"
-                    icon={<Play className="w-4 h-4" />}
+                    variant="primary"
+                    icon={<Play className="w-4 h-4 fill-current" />}
                     onClick={onResume}
                   >
                     Tiếp tục làm
@@ -219,7 +224,7 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
                 onPause && (
                   <Button
                     variant="secondary"
-                    icon={<Pause className="w-4 h-4 text-amber-400" />}
+                    icon={<Pause className="w-4 h-4 text-[#E8C27A]" />}
                     onClick={() => onPause(elapsedSec)}
                   >
                     Tạm dừng
@@ -243,7 +248,7 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
                     <Button
                       variant="ghost"
                       onClick={() => setConfirmAbandon(false)}
-                      className="text-caption text-slate-400"
+                      className="text-caption"
                     >
                       Hủy
                     </Button>
@@ -251,9 +256,9 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
                 ) : (
                   <Button
                     variant="secondary"
-                    icon={<Flag className="w-4 h-4 text-rose-400" />}
+                    icon={<Flag className="w-4 h-4 text-[#FF8C6B]" />}
                     onClick={() => setConfirmAbandon(true)}
-                    className="text-rose-300 border-rose-500/40 hover:bg-rose-950/40 hover:text-white"
+                    className="text-[#FF8C6B] border-[#FF8C6B] hover:bg-[#1F2650] hover:text-[#F3EFE6]"
                   >
                     Bỏ cuộc
                   </Button>
@@ -279,14 +284,14 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
 
           {isCompleted && (
             <div className="flex items-center gap-2 flex-wrap">
-              <div className="text-caption font-semibold text-emerald-400 flex items-center gap-1">
+              <div className="text-caption font-bold text-[#34D3A0] flex items-center gap-1">
                 <Check className="w-4 h-4" />
                 <span>Đã hoàn thành</span>
               </div>
               {onStart && (
                 <Button
                   variant="secondary"
-                  icon={<RotateCcw className="w-4 h-4 text-cyan-400" />}
+                  icon={<RotateCcw className="w-4 h-4 text-[#62B6F7]" />}
                   onClick={() => {
                     onStart();
                     onClose();
@@ -302,3 +307,4 @@ export const QuestDetailModal: React.FC<QuestDetailModalProps> = ({
     </Modal>
   );
 };
+

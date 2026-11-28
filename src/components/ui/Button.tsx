@@ -19,29 +19,29 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-[#0B1124] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 min-h-[44px] min-w-0 max-w-full whitespace-normal';
+  const baseStyles =
+    'inline-flex items-center justify-center font-bold rounded-[8px] select-none cursor-pointer focus-visible:outline-3 focus-visible:outline-[#62B6F7] focus-visible:outline-offset-2 disabled:opacity-100 disabled:bg-[#1F2650] disabled:text-[#9AA0BD] disabled:border-[#070A15] disabled:shadow-none disabled:cursor-not-allowed disabled:transform-none min-h-[44px] min-w-0 max-w-full whitespace-normal';
 
   const sizeStyles = {
     sm: 'text-caption px-3 py-1.5 gap-1.5',
-    md: 'text-caption px-3.5 py-2 gap-1.5',
+    md: 'text-caption px-4 py-2 gap-1.5',
     lg: 'text-body px-5 py-2.5 gap-2',
   };
 
+  const primaryGold =
+    'bg-[#E8C27A] hover:bg-[#f0cf8e] text-[#070A15] border-[3px] border-[#070A15] shadow-[0_4px_0_0_#8F6F2C] font-extrabold';
+
   const variantStyles = {
-    primary:
-      'bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 hover:from-indigo-400 hover:via-violet-400 hover:to-purple-400 text-white shadow-[0_6px_20px_rgba(99,102,241,0.32)] border border-indigo-300/35',
-    cyan:
-      'bg-gradient-to-r from-teal-500 to-sky-500 hover:from-teal-400 hover:to-sky-400 text-slate-950 font-bold shadow-[0_6px_20px_rgba(45,212,191,0.28)] border border-teal-200/50',
-    gold:
-      'bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-bold shadow-[0_6px_20px_rgba(251,191,36,0.3)] border border-amber-200/70',
-    rose:
-      'bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-bold shadow-[0_6px_20px_rgba(244,63,94,0.32)] border border-rose-200/50',
+    primary: primaryGold,
+    cyan: primaryGold,
+    gold: primaryGold,
+    rose: primaryGold,
     secondary:
-      'bg-[#172242]/90 hover:bg-[#1E2C54] text-slate-100 border border-indigo-200/20 hover:border-cyan-300/45 shadow-sm',
+      'bg-transparent hover:bg-[#1F2650] text-[#F3EFE6] border-2 border-[#9AA0BD] hover:border-[#F3EFE6] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]',
     danger:
-      'bg-rose-600/90 hover:bg-rose-500 text-white border border-rose-300/35 shadow-md shadow-rose-950/40',
+      'bg-[#FF8C6B] hover:bg-[#ffa085] text-[#070A15] border-[3px] border-[#070A15] shadow-[0_4px_0_0_#9F3E26] font-extrabold',
     ghost:
-      'bg-transparent hover:bg-indigo-300/10 text-slate-200 hover:text-white',
+      'bg-transparent hover:bg-[#1F2650] text-[#F3EFE6] border-2 border-transparent hover:border-[#070A15]',
   };
 
   return (

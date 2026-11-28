@@ -27,25 +27,90 @@ export function hexToRgbString(hex: string): string {
 }
 
 export const DAILY_QUEST_THEME: ThemeColors = {
-  color: '#059669',
-  accentColor: '#34D399',
-  rgb: '52, 211, 153',
+  color: '#E8C27A',
+  accentColor: '#E8C27A',
+  rgb: '232, 194, 122',
 };
 
 const EVENT_THEME_PAIRS: Record<string, { color: string; accentColor: string }> = {
-  '#38BDF8': { color: '#0284C7', accentColor: '#38BDF8' },
-  '#F59E0B': { color: '#D97706', accentColor: '#FBBF24' },
-  '#8B5CF6': { color: '#7C3AED', accentColor: '#C4B5FD' },
-  '#EF4444': { color: '#DC2626', accentColor: '#FB7185' },
-  '#10B981': { color: '#059669', accentColor: '#34D399' },
-  '#EC4899': { color: '#DB2777', accentColor: '#F472B6' },
+  '#38BDF8': { color: '#62B6F7', accentColor: '#62B6F7' },
+  '#F59E0B': { color: '#E8C27A', accentColor: '#E8C27A' },
+  '#8B5CF6': { color: '#A99BFF', accentColor: '#A99BFF' },
+  '#EF4444': { color: '#FF6B81', accentColor: '#FF6B81' },
+  '#10B981': { color: '#34D3A0', accentColor: '#34D3A0' },
+  '#EC4899': { color: '#E879D9', accentColor: '#E879D9' },
 };
 
 const DEFAULT_THEME: ThemeColors = {
-  color: '#4F46E5',
-  accentColor: '#818CF8',
-  rgb: '99, 102, 241',
+  color: '#E8C27A',
+  accentColor: '#E8C27A',
+  rgb: '232, 194, 122',
 };
+
+export type CategorySlug =
+  | 'health'
+  | 'lifestyle'
+  | 'code'
+  | 'learning'
+  | 'university'
+  | 'productivity'
+  | 'growth'
+  | 'daily'
+  | 'academic'
+  | 'default';
+
+export const CATEGORY_HEX: Record<CategorySlug, string> = {
+  health: '#34D3A0',
+  lifestyle: '#FF8C6B',
+  code: '#62B6F7',
+  learning: '#A99BFF',
+  university: '#2DD4E6',
+  productivity: '#FF6B81',
+  growth: '#E879D9',
+  daily: '#E8C27A',
+  academic: '#2DD4E6',
+  default: '#E8C27A',
+};
+
+export function getCategorySlug(category?: string | null): CategorySlug {
+  if (!category) return 'default';
+  const normalized = category.trim().toLowerCase();
+  if (!normalized) return 'default';
+
+  if (normalized.includes('health') || normalized.includes('sức khỏe') || normalized === 'gym') {
+    return 'health';
+  }
+  if (normalized.includes('lifestyle') || normalized.includes('social') || normalized.includes('balance')) {
+    return 'lifestyle';
+  }
+  if (normalized.includes('code') || normalized.includes('tech') || normalized.includes('bản đồ')) {
+    return 'code';
+  }
+  if (normalized.includes('learning') || normalized.includes('knowledge') || normalized.includes('học tập')) {
+    return 'learning';
+  }
+  if (normalized.includes('university') || normalized.includes('ai') || normalized.includes('sự kiện')) {
+    return 'university';
+  }
+  if (normalized.includes('productivity') || normalized.includes('planning')) {
+    return 'productivity';
+  }
+  if (normalized.includes('growth') || normalized.includes('phát triển')) {
+    return 'growth';
+  }
+  if (normalized.includes('daily')) {
+    return 'daily';
+  }
+  if (normalized.includes('academic')) {
+    return 'academic';
+  }
+  return 'default';
+}
+
+export function isAsciiDisplay(text?: string | null): boolean {
+  if (!text) return false;
+  return /^[\x20-\x7E]+$/.test(text.trim());
+}
 
 export function getQuestThemeColors(params: {
   source?: 'daily' | 'package' | 'event';
@@ -59,10 +124,11 @@ export function getQuestThemeColors(params: {
   if (params.packageId) {
     const pkg = QUEST_PACKAGES.find(p => p.id === params.packageId);
     if (pkg) {
+      const catColor = CATEGORY_HEX[getCategorySlug(pkg.category)];
       return {
-        color: pkg.color,
-        accentColor: pkg.accentColor,
-        rgb: hexToRgbString(pkg.accentColor),
+        color: catColor,
+        accentColor: catColor,
+        rgb: hexToRgbString(catColor),
       };
     }
   }
@@ -78,15 +144,24 @@ export function getQuestThemeColors(params: {
           rgb: hexToRgbString(pair.accentColor),
         };
       }
-      return {
-        color: event.accentColor,
-        accentColor: event.accentColor,
-        rgb: hexToRgbString(event.accentColor),
-      };
     }
   }
 
   return DEFAULT_THEME;
+}
+
+const EVENT_ACCENT_TO_CATEGORY: Record<string, CategorySlug> = {
+  '#38BDF8': 'code',
+  '#F59E0B': 'daily',
+  '#8B5CF6': 'learning',
+  '#EF4444': 'productivity',
+  '#10B981': 'health',
+  '#EC4899': 'growth',
+};
+
+export function getEventCategorySlug(accentColor?: string | null): CategorySlug {
+  if (!accentColor) return 'default';
+  return EVENT_ACCENT_TO_CATEGORY[accentColor.toUpperCase()] || 'default';
 }
 
 const PACKAGE_DISPLAY_LABELS: Record<string, string> = {

@@ -17,7 +17,7 @@ export const BottomNav: React.FC = () => {
 
   return (
     <nav
-      className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0D142B]/92 backdrop-blur-xl border-t border-indigo-200/15 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0A0E1B] border-t-[3px] border-[#070A15] px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       aria-label="Điều hướng chính di động"
     >
       <div className="flex items-center justify-around h-[68px]">
@@ -29,27 +29,26 @@ export const BottomNav: React.FC = () => {
               to={item.to}
               end={item.exact}
               className={({ isActive }) =>
-                `relative flex flex-col items-center justify-center w-full h-full py-1 min-w-0 min-h-[48px] select-none transition-colors ${
-                  isActive ? 'text-cyan-300 font-semibold' : 'text-slate-400 hover:text-slate-200'
+                `relative flex flex-col items-center justify-center w-full h-full py-1 min-w-0 min-h-[48px] select-none rounded-[8px] border-2 transition-colors ${
+                  isActive
+                    ? 'text-[#E8C27A] bg-[#1F2650] border-[#E8C27A] font-extrabold'
+                    : 'text-[#9AA0BD] border-transparent hover:text-[#F3EFE6]'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   <div className="relative">
-                    <Icon className={`w-5 h-5 transition-transform duration-200 ${isActive ? 'scale-110 drop-shadow-[0_0_8px_rgba(45,212,191,0.55)]' : ''}`} />
+                    <Icon className={`w-5 h-5 ${isActive ? 'text-[#E8C27A]' : ''}`} />
                     {item.badge !== undefined && (
-                      <span className="absolute -top-1 -right-2 px-1.5 py-0.2 rounded-full bg-indigo-500 text-caption font-bold text-white font-pixel shadow-sm">
+                      <span className="absolute -top-1.5 -right-2.5 px-1.5 py-0.5 rounded-[4px] bg-[#FF8C6B] border border-[#070A15] text-[10px] font-bold text-[#070A15] font-num">
                         {item.badge}
                       </span>
                     )}
                   </div>
-                  <span className="text-caption mt-1 font-medium tracking-tight">
+                  <span className="text-xs mt-1 font-bold tracking-tight">
                     {item.label}
                   </span>
-                  {isActive && (
-                    <span className="absolute bottom-1 w-7 h-0.5 rounded-full bg-gradient-to-r from-teal-400 to-indigo-400 shadow-[0_0_8px_rgba(45,212,191,0.65)]" />
-                  )}
                 </>
               )}
             </NavLink>

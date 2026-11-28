@@ -56,18 +56,18 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Căn Chỉnh & Thu Phóng Nhân Vật" maxWidth="sm">
       <div className="space-y-5">
-        <p className="text-caption text-slate-300 leading-relaxed">
+        <p className="text-caption text-[#9AA0BD] font-body leading-relaxed">
           Tùy chỉnh kích thước (phóng to, thu nhỏ) và vị trí căn lề của nhân vật để hiển thị đẹp nhất trên sân khấu.
         </p>
 
         {/* Zoom Section */}
-        <div className="p-3.5 rounded-xl bg-[#0D152C]/85 border border-indigo-200/15 space-y-3">
+        <div className="p-3.5 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] space-y-3">
           <div className="flex items-center justify-between text-caption font-bold">
-            <span className="text-indigo-300 flex items-center gap-1.5 uppercase tracking-wider">
-              <ZoomIn className="w-3.5 h-3.5 text-teal-400" />
+            <span className="text-[#F3EFE6] flex items-center gap-1.5 uppercase tracking-wider">
+              <ZoomIn className="w-3.5 h-3.5 text-[#E8C27A]" />
               <span>Thu phóng (Kích thước)</span>
             </span>
-            <span className="text-white font-mono font-pixel text-body px-2 py-0.5 rounded bg-indigo-950/60 border border-indigo-400/30">
+            <span className="text-[#E8C27A] font-num text-caption px-2 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#8F6F2C]">
               {Math.round(scale * 100)}%
             </span>
           </div>
@@ -77,7 +77,7 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
               type="button"
               onClick={() => updateTransform(scale - 0.1)}
               disabled={scale <= 0.5}
-              className="p-2 rounded-xl bg-[#131D38] hover:bg-[#1B274B] text-slate-200 border border-indigo-200/18 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+              className="p-2 rounded-[6px] bg-[#161B33] hover:bg-[#0A0E1B] text-[#F3EFE6] border-2 border-[#070A15] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
               title="Thu nhỏ 10%"
             >
               <ZoomOut className="w-4 h-4" />
@@ -90,14 +90,14 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
               step="0.05"
               value={scale}
               onChange={e => updateTransform(parseFloat(e.target.value))}
-              className="flex-1 accent-indigo-500 h-1.5 bg-[#1B274B] rounded-lg cursor-pointer"
+              className="flex-1 cursor-pointer"
             />
 
             <button
               type="button"
               onClick={() => updateTransform(scale + 0.1)}
               disabled={scale >= 2.0}
-              className="p-2 rounded-xl bg-[#131D38] hover:bg-[#1B274B] text-slate-200 border border-indigo-200/18 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+              className="p-2 rounded-[6px] bg-[#161B33] hover:bg-[#0A0E1B] text-[#F3EFE6] border-2 border-[#070A15] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
               title="Phóng to 10%"
             >
               <ZoomIn className="w-4 h-4" />
@@ -106,14 +106,14 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
         </div>
 
         {/* Alignment / Directional Section */}
-        <div className="p-3.5 rounded-xl bg-[#0D152C]/85 border border-indigo-200/15 space-y-3">
+        <div className="p-3.5 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] space-y-3">
           <div className="flex items-center justify-between text-caption font-bold">
-            <span className="text-indigo-300 flex items-center gap-1.5 uppercase tracking-wider">
-              <Move className="w-3.5 h-3.5 text-teal-400" />
+            <span className="text-[#F3EFE6] flex items-center gap-1.5 uppercase tracking-wider">
+              <Move className="w-3.5 h-3.5 text-[#E8C27A]" />
               <span>Căn chỉnh vị trí (Dời hình)</span>
             </span>
-            <span className="text-slate-400 font-mono text-caption">
-              X: <strong className="text-slate-200">{offsetX > 0 ? `+${offsetX}` : offsetX}px</strong> | Y: <strong className="text-slate-200">{offsetY > 0 ? `+${offsetY}` : offsetY}px</strong>
+            <span className="text-[#9AA0BD] font-num text-[11px]">
+              X: <strong className="text-[#F3EFE6]">{offsetX > 0 ? `+${offsetX}` : offsetX}px</strong> | Y: <strong className="text-[#F3EFE6]">{offsetY > 0 ? `+${offsetY}` : offsetY}px</strong>
             </span>
           </div>
 
@@ -122,7 +122,7 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
             <button
               type="button"
               onClick={() => updateTransform(undefined, undefined, offsetY - 5)}
-              className="p-2 rounded-xl bg-[#131D38] hover:bg-[#1B274B] text-slate-200 border border-indigo-200/18 transition-colors shadow-sm cursor-pointer"
+              className="p-2 rounded-[6px] bg-[#161B33] hover:bg-[#0A0E1B] text-[#F3EFE6] border-2 border-[#070A15] transition-colors cursor-pointer"
               title="Dời lên trên"
             >
               <ArrowUp className="w-4 h-4" />
@@ -132,7 +132,7 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
               <button
                 type="button"
                 onClick={() => updateTransform(undefined, offsetX - 5, undefined)}
-                className="p-2 rounded-xl bg-[#131D38] hover:bg-[#1B274B] text-slate-200 border border-indigo-200/18 transition-colors shadow-sm cursor-pointer"
+                className="p-2 rounded-[6px] bg-[#161B33] hover:bg-[#0A0E1B] text-[#F3EFE6] border-2 border-[#070A15] transition-colors cursor-pointer"
                 title="Dời sang trái"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -141,7 +141,7 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
               <button
                 type="button"
                 onClick={handleReset}
-                className="p-2 rounded-xl bg-indigo-950/70 hover:bg-indigo-900 border border-indigo-400/40 text-indigo-300 text-caption font-bold transition-colors cursor-pointer"
+                className="p-2 rounded-[6px] bg-[#070A15] hover:bg-[#161B33] border-2 border-[#E8C27A] text-[#E8C27A] text-caption font-bold transition-colors cursor-pointer"
                 title="Đặt lại chính giữa và kích thước gốc"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
               <button
                 type="button"
                 onClick={() => updateTransform(undefined, offsetX + 5, undefined)}
-                className="p-2 rounded-xl bg-[#131D38] hover:bg-[#1B274B] text-slate-200 border border-indigo-200/18 transition-colors shadow-sm cursor-pointer"
+                className="p-2 rounded-[6px] bg-[#161B33] hover:bg-[#0A0E1B] text-[#F3EFE6] border-2 border-[#070A15] transition-colors cursor-pointer"
                 title="Dời sang phải"
               >
                 <ArrowRight className="w-4 h-4" />
@@ -160,7 +160,7 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
             <button
               type="button"
               onClick={() => updateTransform(undefined, undefined, offsetY + 5)}
-              className="p-2 rounded-xl bg-[#131D38] hover:bg-[#1B274B] text-slate-200 border border-indigo-200/18 transition-colors shadow-sm cursor-pointer"
+              className="p-2 rounded-[6px] bg-[#161B33] hover:bg-[#0A0E1B] text-[#F3EFE6] border-2 border-[#070A15] transition-colors cursor-pointer"
               title="Dời xuống dưới"
             >
               <ArrowDown className="w-4 h-4" />
@@ -169,13 +169,13 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
         </div>
 
         {/* Footer actions */}
-        <div className="flex items-center justify-between pt-2 border-t border-indigo-200/15">
+        <div className="flex items-center justify-between pt-3 border-t-2 border-[#070A15]">
           <Button
             variant="ghost"
             size="sm"
             icon={<RotateCcw className="w-3.5 h-3.5" />}
             onClick={handleReset}
-            className="text-caption text-slate-400 hover:text-white"
+            className="text-caption"
           >
             Mặc định
           </Button>
@@ -193,3 +193,4 @@ export const CharacterAdjustModal: React.FC<CharacterAdjustModalProps> = ({
     </Modal>
   );
 };
+

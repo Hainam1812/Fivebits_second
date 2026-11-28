@@ -14,7 +14,7 @@ import {
   selectActiveEvents,
 } from '../store/selectors.js';
 import { getCampusHotspot } from '../domain/locations.js';
-import { getQuestThemeColors } from '../domain/themeColors.js';
+import { getQuestThemeColors, getCategorySlug, isAsciiDisplay } from '../domain/themeColors.js';
 import { CharacterStage } from '../components/game/CharacterStage.js';
 import { QuestCard } from '../components/game/QuestCard.js';
 import { QuestDetailModal } from '../components/game/QuestDetailModal.js';
@@ -88,12 +88,15 @@ export const DashboardPage: React.FC = () => {
           <Link to="/play/wardrobe" className="today-companion" aria-label={`Xem nhân vật ${companion.displayName}, ${totalXp} XP`}>
             <CharacterStage size="sm" className="today-character-stage" characterScaleMultiplier={1.25} />
             <div className="today-xp-box">
-              <Zap className="w-3.5 h-3.5 text-teal-300 shrink-0" aria-hidden="true" />
-              <span>{totalXp.toLocaleString('vi-VN')}<small> XP</small></span>
+              <Zap className="w-3.5 h-3.5 text-[#E8C27A] shrink-0" aria-hidden="true" />
+              <span><span className="font-num">{totalXp.toLocaleString('vi-VN')}</span><small> XP</small></span>
             </div>
           </Link>
         </div>
-        <div className="today-progress-caption"><strong>Hôm nay bạn đã xong {todayCompleted}/{todayTotal} nhiệm vụ</strong><span aria-live="polite">{todayPercent}%</span></div>
+        <div className="today-progress-caption">
+          <strong>Hôm nay bạn đã xong <span className="font-num">{todayCompleted}/{todayTotal}</span> nhiệm vụ</strong>
+          <span className="font-num" aria-live="polite">{todayPercent}%</span>
+        </div>
         <div className="today-progress-track" role="progressbar" aria-label="Tiến độ nhiệm vụ hôm nay" aria-valuemin={0} aria-valuemax={todayTotal || 1} aria-valuenow={todayCompleted}><div style={{ width: `${todayPercent}%` }} /></div>
         <p className="today-encouragement">{todayCompleted === todayTotal ? 'Bạn đã làm rất tốt hôm nay. Dành chút thời gian cho bản thân nhé.' : `Còn ${todayTotal - todayCompleted} việc. Chọn một việc và bắt đầu nhé.`}</p>
       </section>
@@ -102,18 +105,18 @@ export const DashboardPage: React.FC = () => {
       <div className="overview-content-grid grid grid-cols-1 gap-6">
         {/* Daily Quests Section */}
         <div className="today-tasks space-y-4">
-          <div className="task-section-heading flex items-center justify-between">
+          <div className="task-section-heading flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold font-heading text-slate-100 flex items-center gap-2">
-                <Compass className="w-5 h-5 text-violet-400" />
+              <h2 className="text-lg font-bold font-heading text-[#F3EFE6] flex items-center gap-2">
+                <Compass className="w-5 h-5 text-[#E8C27A]" />
                 <span>Việc cần làm hôm nay</span>
               </h2>
-              <p className="text-caption text-slate-400">
+              <p className="text-caption text-[#9AA0BD]">
                 Ưu tiên việc quan trọng, hoàn thành từng bước.
               </p>
             </div>
 
-            <Link to="/play/quests" className="text-caption font-semibold text-violet-400 hover:text-violet-300 flex items-center">
+            <Link to="/play/quests" className="text-caption font-bold text-[#E8C27A] hover:underline flex items-center whitespace-nowrap shrink-0">
               Xem toàn bộ <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
             </Link>
           </div>
@@ -127,22 +130,13 @@ export const DashboardPage: React.FC = () => {
             const dailyTheme = getQuestThemeColors({ source: 'daily' });
 
             const renderPersonalTask = (task: (typeof personalTasks)[number]) => {
-              const theme = task.isUrgent
-                ? { color: '#DC2626', accentColor: '#FB7185', rgb: '244, 63, 94' }
-                : { color: '#0284C7', accentColor: '#2DD4BF', rgb: '45, 212, 191' };
-              const themeStyle = !task.completed
-                ? ({
-                    '--card-color': theme.color,
-                    '--card-accent': theme.accentColor,
-                    '--card-rgb': theme.rgb,
-                  } as React.CSSProperties)
-                : undefined;
+              const catSlug = task.isUrgent ? 'productivity' : getCategorySlug(task.subject);
 
               return (
                 <article
                   key={task.id}
-                  style={themeStyle}
-                  className={`overview-quest-row ${task.completed ? 'is-complete' : 'themed-gradient-card'}`}
+                  data-category={catSlug}
+                  className={`overview-quest-row ${task.completed ? 'is-complete' : ''}`}
                 >
                   <div className="overview-quest-main">
                     <span className="task-state-icon" aria-hidden="true">
@@ -167,7 +161,7 @@ export const DashboardPage: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${task.completed ? 'text-emerald-300' : 'text-slate-600'}`} />
+                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${task.completed ? 'text-[#34D3A0]' : 'text-[#8E93AD]'}`} />
                   </div>
                   <TaskWorkflowControls
                     title={task.title}
@@ -183,19 +177,13 @@ export const DashboardPage: React.FC = () => {
 
             const renderDailyQuest = (item: (typeof priorityQuests)[number]) => {
               const status = item.activeState ? 'in_progress' : item.isCompleted ? 'completed' : 'todo';
-              const themeStyle = !item.isCompleted
-                ? ({
-                    '--card-color': dailyTheme.color,
-                    '--card-accent': dailyTheme.accentColor,
-                    '--card-rgb': dailyTheme.rgb,
-                  } as React.CSSProperties)
-                : undefined;
+              const catSlug = getCategorySlug(item.quest.category);
 
               return (
                 <article
                   key={item.quest.id}
-                  style={themeStyle}
-                  className={`overview-quest-row ${item.isCompleted ? 'is-complete' : 'themed-gradient-card'}`}
+                  data-category={catSlug}
+                  className={`overview-quest-row ${item.isCompleted ? 'is-complete' : ''}`}
                 >
                   <div className="overview-quest-main">
                     <span className="task-state-icon" aria-hidden="true">
@@ -222,7 +210,7 @@ export const DashboardPage: React.FC = () => {
                       <strong>{item.quest.name}</strong>
                       <span className="quest-condition">{item.quest.condition}</span>
                     </button>
-                    <span className="overview-quest-reward">
+                    <span className="overview-quest-reward font-num">
                       {item.isCompleted ? <CheckCircle2 className="w-4 h-4" /> : <Zap className="w-3.5 h-3.5" />}
                       <span>+{item.quest.xp} XP</span>
                     </span>
@@ -352,7 +340,7 @@ export const DashboardPage: React.FC = () => {
                 <Flame className="w-4 h-4" />
               </span>
               <span className="growth-summary-text">
-                Streak: <strong>{streak.currentStreak}</strong> ngày
+                Streak: <strong className="font-num">{streak.currentStreak}</strong> ngày
               </span>
             </div>
             <div className="growth-summary-line">
@@ -360,7 +348,7 @@ export const DashboardPage: React.FC = () => {
                 <CheckCircle2 className="w-4 h-4" />
               </span>
               <span className="growth-summary-text">
-                Hoàn thành: <strong>{weeklyCompleted}</strong> việc/tuần
+                Hoàn thành: <strong className="font-num">{weeklyCompleted}</strong> việc/tuần
               </span>
             </div>
             <div className="growth-summary-level">
@@ -369,7 +357,7 @@ export const DashboardPage: React.FC = () => {
                   <Sparkles className="w-4 h-4" />
                 </span>
                 <span className="growth-summary-text">
-                  Level: <strong>{levelProg.level}</strong>
+                  Level: <strong className="font-num">{levelProg.level}</strong>
                 </span>
               </div>
               <div
@@ -391,29 +379,30 @@ export const DashboardPage: React.FC = () => {
 
       {/* Campus Hotspot Suggestion */}
       <Card
-        variant="glow"
-        className="p-4 border-rose-400/40! bg-gradient-to-r from-[#2A1530] to-[#131D38] shadow-[0_0_20px_-3px_rgba(244,63,94,0.32),inset_0_0_12px_rgba(244,63,94,0.14)]!"
+        variant="surface"
+        category="Lifestyle & Balance"
+        className="p-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0 sm:flex-1">
-            <div className="w-10 h-10 rounded-xl bg-rose-950/80 border border-rose-400/50 flex items-center justify-center text-rose-300 shrink-0">
+            <div className="w-10 h-10 rounded-[8px] bg-[#1F2650] border-2 border-[#FF8C6B] flex items-center justify-center text-[#FF8C6B] shrink-0">
               <MapPin className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1 space-y-0.5">
-              <div className="text-caption font-bold text-rose-400 uppercase font-pixel tracking-wider">
+              <div className="text-caption font-bold text-[#FF8C6B] uppercase font-body tracking-wider">
                 Hôm Nay Nên Ghé Đâu?
               </div>
-              <div className="text-body font-bold text-slate-100">
+              <div className="text-body font-bold text-[#F3EFE6]">
                 {hotspot.name} ({hotspot.recommendedTime})
               </div>
-              <p className="text-caption text-slate-300 leading-relaxed">
+              <p className="text-caption text-[#9AA0BD] leading-relaxed">
                 {hotspot.lore}
               </p>
             </div>
           </div>
 
           <Link to={`/play/map?loc=${encodeURIComponent(hotspot.id)}`} className="block w-full sm:w-auto sm:shrink-0">
-            <Button variant="rose" size="sm" icon={<ArrowRight className="w-4 h-4" />} className="w-full sm:w-auto">
+            <Button variant="primary" size="sm" icon={<ArrowRight className="w-4 h-4" />} className="w-full sm:w-auto whitespace-nowrap">
               Ghé thăm ngay
             </Button>
           </Link>
@@ -422,27 +411,27 @@ export const DashboardPage: React.FC = () => {
 
       {/* Running Event Banner if active */}
       {runningEvent && (
-        <Card variant="glow" className="p-4 border-amber-400/35 bg-gradient-to-r from-[#1C1A3B] to-[#131D38]">
+        <Card variant="gold" className="p-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start sm:items-center gap-3 min-w-0 sm:flex-1">
-              <div className="w-10 h-10 rounded-xl bg-amber-950/80 border border-amber-500/50 flex items-center justify-center text-amber-400 shrink-0">
+              <div className="w-10 h-10 rounded-[8px] bg-[#1F2650] border-2 border-[#E8C27A] flex items-center justify-center text-[#E8C27A] shrink-0">
                 <Calendar className="w-5 h-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-caption font-bold text-amber-400 uppercase font-pixel tracking-wider">
-                  Sự Kiện Đang Diễn Ra (Còn {runningEvent.daysRemaining} ngày)
+                <div className="text-caption font-bold text-[#E8C27A] uppercase font-body tracking-wider">
+                  Sự Kiện Đang Diễn Ra (Còn <span className="font-num">{runningEvent.daysRemaining}</span> ngày)
                 </div>
-                <div className="text-body font-bold text-slate-100">
+                <div className="text-body font-bold text-[#F3EFE6]">
                   {runningEvent.event.title}
                 </div>
-                <div className="text-caption text-slate-300">
-                  Tiến độ: {runningEvent.completedTaskIds.length}/{runningEvent.event.tasks.length} nhiệm vụ (+{runningEvent.event.clearBonusXp} XP bonus)
+                <div className="text-caption text-[#9AA0BD]">
+                  Tiến độ: <span className="font-num text-[#F3EFE6]">{runningEvent.completedTaskIds.length}/{runningEvent.event.tasks.length}</span> nhiệm vụ (<span className="font-num text-[#E8C27A]">+{runningEvent.event.clearBonusXp} XP</span> bonus)
                 </div>
               </div>
             </div>
 
             <Link to="/play/events" className="block w-full sm:w-auto sm:shrink-0">
-              <Button variant="gold" size="sm" className="w-full sm:w-auto">
+              <Button variant="gold" size="sm" className="w-full sm:w-auto whitespace-nowrap">
                 Tham gia sự kiện
               </Button>
             </Link>
@@ -451,31 +440,31 @@ export const DashboardPage: React.FC = () => {
       )}
 
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold font-heading text-slate-100 flex items-center gap-2">
-                <Layers className="w-5 h-5 text-cyan-400" />
+              <h2 className="text-lg font-bold font-heading text-[#F3EFE6] flex items-center gap-2">
+                <Layers className="w-5 h-5 text-[#62B6F7]" />
                 <span>Gói Quest Đang Chơi</span>
               </h2>
-              <p className="text-caption text-slate-400">
-                {activePackages.length} chuỗi nhiệm vụ đang kích hoạt
+              <p className="text-caption text-[#9AA0BD]">
+                <span className="font-num text-[#E8C27A]">{activePackages.length}</span> chuỗi nhiệm vụ đang kích hoạt
               </p>
             </div>
 
-            <Link to="/packages" className="text-caption font-semibold text-cyan-400 hover:text-cyan-300 flex items-center">
+            <Link to="/packages" className="text-caption font-bold text-[#E8C27A] hover:underline flex items-center whitespace-nowrap">
               Khám phá thêm <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
             </Link>
           </div>
 
           {activePackages.length === 0 ? (
-            <Card variant="surface" className="p-8 text-center space-y-3 border-dashed border-slate-700">
-              <div className="w-12 h-12 mx-auto rounded-full bg-violet-950/60 border border-violet-500/40 flex items-center justify-center text-violet-400">
+            <Card variant="surface" className="p-8 text-center space-y-3 border-dashed border-[#8E93AD]">
+              <div className="w-12 h-12 mx-auto rounded-[8px] bg-[#1F2650] border-2 border-[#E8C27A] flex items-center justify-center text-[#E8C27A]">
                 <Layers className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-slate-200">
+              <h3 className="text-base font-bold text-[#F3EFE6]">
                 Bạn chưa mở khóa chuỗi nhiệm vụ nào
               </h3>
-              <p className="text-caption text-slate-400 max-w-sm mx-auto leading-relaxed">
+              <p className="text-caption text-[#9AA0BD] max-w-sm mx-auto leading-relaxed">
                 Mở khóa các gói nhiệm vụ như Master Python, Gym Rat, AI HCMUS-ER để bắt đầu lộ trình thăng hạng kỹ năng!
               </p>
               <Link to="/packages" className="inline-block pt-2">
@@ -487,35 +476,35 @@ export const DashboardPage: React.FC = () => {
           ) : (
             <div className="space-y-3">
               {activePackages.map(p => (
-                <Card key={p.pkg.id} variant="surface" className="p-4 border-l-4" style={{ borderLeftColor: p.pkg.color }}>
+                <Card key={p.pkg.id} variant="surface" category={p.pkg.category} className="p-4">
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <div>
-                      <h4 className="font-bold text-body text-slate-100 font-heading">
+                    <div className="min-w-0">
+                      <h4 className={`font-bold text-body text-[#F3EFE6] ${isAsciiDisplay(p.pkg.title) ? 'font-display' : 'font-heading'}`}>
                         {p.pkg.title}
                       </h4>
-                      <p className="text-caption text-slate-400 break-normal">
+                      <p className="text-caption text-[#9AA0BD] break-normal">
                         {p.pkg.shortDescription}
                       </p>
                     </div>
-                    <span className="text-caption font-bold text-slate-300 font-pixel">
+                    <span className="text-caption font-bold text-[#E8C27A] font-num shrink-0">
                       {p.completedTasksCount}/{p.totalTasksCount}
                     </span>
                   </div>
 
-                  {/* Progress Bar */}
-                  <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden my-2">
+                  {/* Segmented Progress Bar */}
+                  <div className="pixel-progress-track my-2">
                     <div
-                      className="h-full rounded-full transition-all duration-300"
+                      className="pixel-progress-fill"
                       style={{
-                        backgroundColor: p.pkg.color,
+                        '--bar-fill': 'var(--cat-color)',
                         width: `${p.progressPercent}%`,
-                      }}
+                      } as React.CSSProperties}
                     />
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-caption text-slate-400">
-                      Đã nhận: <strong className="text-violet-300">{p.xpEarnedSoFar} XP</strong>
+                    <span className="text-caption text-[#9AA0BD]">
+                      Đã nhận: <strong className="text-[#E8C27A] font-num">{p.xpEarnedSoFar} XP</strong>
                     </span>
                     <Link
                       to={
@@ -524,7 +513,7 @@ export const DashboardPage: React.FC = () => {
                           : `/play/quests?tab=packages&pkg=${encodeURIComponent(p.pkg.id)}`
                       }
                     >
-                      <Button variant="secondary" size="sm">
+                      <Button variant="secondary" size="sm" className="whitespace-nowrap">
                         {p.isCompleted ? 'Xem lại' : 'Tiếp tục chuỗi'}
                       </Button>
                     </Link>
@@ -537,11 +526,11 @@ export const DashboardPage: React.FC = () => {
           {/* Recent Achievements Teaser */}
           <div className="pt-2">
             <div className="flex items-center justify-between mb-2.5">
-              <h3 className="text-body font-bold font-heading text-slate-200 flex items-center gap-1.5">
-                <Trophy className="w-4 h-4 text-amber-400" />
+              <h3 className="text-body font-bold font-heading text-[#F3EFE6] flex items-center gap-1.5">
+                <Trophy className="w-4 h-4 text-[#E8C27A]" />
                 <span>Thành Tựu Đang Chinh Phục</span>
               </h3>
-              <Link to="/play/achievements" className="text-caption text-slate-400 hover:text-slate-200">
+              <Link to="/play/achievements" className="text-caption text-[#9AA0BD] hover:text-[#E8C27A] font-bold">
                 Tất cả (17)
               </Link>
             </div>
@@ -550,20 +539,23 @@ export const DashboardPage: React.FC = () => {
               {recentAchievements.map(a => (
                 <div
                   key={a.achievement.id}
-                  className={`p-2.5 rounded-xl border flex flex-col justify-between ${
+                  className={`p-3 rounded-[8px] border-2 flex flex-col justify-between ${
                     a.isUnlocked
-                      ? 'bg-amber-950/20 border-amber-500/40 text-amber-200'
-                      : 'bg-[#131D38]/75 border-indigo-200/15 text-slate-300'
+                      ? 'bg-[#1F2650] border-[#E8C27A] text-[#E8C27A]'
+                      : 'bg-[#161B33] border-[#070A15] text-[#F3EFE6]'
                   }`}
                 >
                   <div className="text-caption font-bold break-normal">{a.achievement.title}</div>
-                  <div className="text-caption text-slate-400 mt-1">
-                    Tiến độ: {a.currentProgress}/{a.maxProgress}
+                  <div className="text-caption text-[#9AA0BD] mt-1">
+                    Tiến độ: <span className="font-num text-[#F3EFE6]">{a.currentProgress}/{a.maxProgress}</span>
                   </div>
-                  <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden mt-1.5">
+                  <div className="pixel-progress-track mt-2">
                     <div
-                      className={`h-full rounded-full ${a.isUnlocked ? 'bg-amber-400' : 'bg-violet-500'}`}
-                      style={{ width: `${Math.round((a.currentProgress / a.maxProgress) * 100)}%` }}
+                      className="pixel-progress-fill"
+                      style={{
+                        '--bar-fill': a.isUnlocked ? 'var(--gold)' : 'var(--green)',
+                        width: `${Math.round((a.currentProgress / a.maxProgress) * 100)}%`,
+                      } as React.CSSProperties}
                     />
                   </div>
                 </div>
@@ -572,6 +564,7 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
       </div>
+
 
       {/* Quest Detail Modal */}
       {(() => {

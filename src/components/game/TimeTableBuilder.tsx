@@ -181,21 +181,21 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
   return (
     <div className="space-y-6 w-full min-w-0 max-w-full">
       {/* Top Banner / Actions */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#131D38] via-[#1B274B] to-[#131D38] border border-teal-400/25 shadow-xl min-w-0">
+      <div className="pixel-frame flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 sm:p-5 bg-[#161B33] border-[#2DD4E6] min-w-0">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40 text-caption font-bold font-pixel">
+            <span className="px-2.5 py-0.5 rounded-[4px] bg-[#070A15] text-[#2DD4E6] border-2 border-[#2DD4E6] text-caption font-bold font-display">
               CAMPUS SCHEDULE BUILDER
             </span>
-            <span className="text-caption text-slate-400">
-              {timetable.length} buổi học đã đăng ký
+            <span className="text-caption text-[#9AA0BD]">
+              <span className="font-num text-[#E8C27A]">{timetable.length}</span> buổi học đã đăng ký
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black font-heading text-slate-100 mt-1 flex items-center gap-2">
-            <Calendar className="w-6 h-6 text-cyan-400 shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-black font-heading text-[#F3EFE6] mt-1 flex items-center gap-2">
+            <Calendar className="w-6 h-6 text-[#2DD4E6] shrink-0" />
             <span>Thời Khóa Biểu Sinh Viên (12 Tiết)</span>
           </h2>
-          <p className="text-caption sm:text-body text-slate-300 mt-0.5">
+          <p className="text-caption sm:text-body text-[#9AA0BD] mt-0.5">
             Xây dựng lịch học tuần, tự động gộp các tiết liền kề và lưu trữ trực tiếp vào thiết bị của bạn.
           </p>
         </div>
@@ -205,7 +205,7 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
             variant="primary"
             size="sm"
             onClick={() => setIsFormOpen(prev => !prev)}
-            className="flex items-center gap-1.5 shadow-lg shadow-violet-600/20"
+            className="flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             <span>Thêm Môn Học</span>
@@ -216,9 +216,9 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
               variant="secondary"
               size="sm"
               onClick={handleLoadSample}
-              className="flex items-center gap-1.5 text-caption border-cyan-500/40 text-cyan-300 hover:bg-cyan-950/40"
+              className="flex items-center gap-1.5 text-caption"
             >
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <Sparkles className="w-3.5 h-3.5 text-[#E8C27A]" />
               <span>Nạp Lịch Mẫu Demo</span>
             </Button>
           ) : (
@@ -226,7 +226,7 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
               variant="secondary"
               size="sm"
               onClick={() => setIsClearAllOpen(true)}
-              className="flex items-center gap-1.5 text-caption text-rose-400 hover:bg-rose-950/40 border-rose-800/40"
+              className="flex items-center gap-1.5 text-caption text-[#FF8C6B] border-[#FF8C6B] hover:bg-[#1F2650]"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Xóa Hết</span>
@@ -237,16 +237,16 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
 
       {/* Form Section: Add Course Slot */}
       {isFormOpen && (
-        <Card variant="surface" className="p-5 sm:p-6 space-y-4 border-2 border-teal-400/35 animate-slide-up">
-          <div className="flex items-center justify-between pb-3 border-b border-indigo-200/15">
-            <h3 className="font-bold font-heading text-base sm:text-lg text-slate-100 flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-cyan-400" />
+        <Card variant="surface" category="University & AI" className="p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b-2 border-[#070A15]">
+            <h3 className="font-bold font-heading text-base sm:text-lg text-[#F3EFE6] flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[#2DD4E6]" />
               <span>Đăng Ký Buổi Học Mới Vào Thời Khóa Biểu</span>
             </h3>
             <button
               type="button"
               onClick={() => setIsFormOpen(false)}
-              className="text-caption text-slate-400 hover:text-white"
+              className="text-caption text-[#9AA0BD] hover:text-[#F3EFE6] font-bold cursor-pointer"
             >
               Đóng form
             </button>
@@ -256,8 +256,8 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {/* Tên môn học */}
               <div className="sm:col-span-2 space-y-1">
-                <label className="text-caption font-bold text-slate-300">
-                  Tên Môn Học <span className="text-rose-400">*</span>
+                <label className="text-caption font-bold text-[#F3EFE6]">
+                  Tên Môn Học <span className="text-[#FF8C6B]">*</span>
                 </label>
                 <input
                   type="text"
@@ -265,14 +265,14 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                   onChange={e => setName(e.target.value)}
                   placeholder="VD: Cấu Trúc Dữ Liệu & Giải Thuật"
                   maxLength={60}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]"
                 />
               </div>
 
               {/* Mã môn học */}
               <div className="space-y-1">
-                <label className="text-caption font-bold text-slate-300">
-                  Mã Môn Học <span className="text-rose-400">*</span>
+                <label className="text-caption font-bold text-[#F3EFE6]">
+                  Mã Môn Học <span className="text-[#FF8C6B]">*</span>
                 </label>
                 <input
                   type="text"
@@ -280,19 +280,19 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                   onChange={e => setCode(e.target.value)}
                   placeholder="VD: IT002, MATH101"
                   maxLength={15}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 uppercase placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] uppercase placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]"
                 />
               </div>
 
               {/* Thứ */}
               <div className="space-y-1">
-                <label className="text-caption font-bold text-slate-300">
-                  Thứ Học <span className="text-rose-400">*</span>
+                <label className="text-caption font-bold text-[#F3EFE6]">
+                  Thứ Học <span className="text-[#FF8C6B]">*</span>
                 </label>
                 <select
                   value={day}
                   onChange={e => setDay(e.target.value as DayOfWeek)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 focus:outline-none focus:border-teal-400 cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] cursor-pointer"
                 >
                   {DAYS_OF_WEEK.map(d => (
                     <option key={d.id} value={d.id}>
@@ -304,8 +304,8 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
 
               {/* Tiết bắt đầu */}
               <div className="space-y-1">
-                <label className="text-caption font-bold text-slate-300">
-                  Tiết Bắt Đầu (1 - 12) <span className="text-rose-400">*</span>
+                <label className="text-caption font-bold text-[#F3EFE6]">
+                  Tiết Bắt Đầu (1 - 12) <span className="text-[#FF8C6B]">*</span>
                 </label>
                 <select
                   value={startPeriod}
@@ -314,7 +314,7 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                     setStartPeriod(sp);
                     if (endPeriod < sp) setEndPeriod(sp);
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 focus:outline-none focus:border-teal-400 cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] cursor-pointer"
                 >
                   {PERIODS.map(p => (
                     <option key={p.period} value={p.period}>
@@ -326,13 +326,13 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
 
               {/* Tiết kết thúc */}
               <div className="space-y-1">
-                <label className="text-caption font-bold text-slate-300">
-                  Tiết Kết Thúc (1 - 12) <span className="text-rose-400">*</span>
+                <label className="text-caption font-bold text-[#F3EFE6]">
+                  Tiết Kết Thúc (1 - 12) <span className="text-[#FF8C6B]">*</span>
                 </label>
                 <select
                   value={endPeriod}
                   onChange={e => setEndPeriod(parseInt(e.target.value, 10))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 focus:outline-none focus:border-teal-400 cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] cursor-pointer"
                 >
                   {PERIODS.filter(p => p.period >= startPeriod).map(p => (
                     <option key={p.period} value={p.period}>
@@ -344,8 +344,8 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
 
               {/* Phòng học */}
               <div className="space-y-1">
-                <label className="text-caption font-bold text-slate-300">
-                  Phòng Học <span className="text-rose-400">*</span>
+                <label className="text-caption font-bold text-[#F3EFE6]">
+                  Phòng Học <span className="text-[#FF8C6B]">*</span>
                 </label>
                 <input
                   type="text"
@@ -353,14 +353,14 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                   onChange={e => setRoom(e.target.value)}
                   placeholder="VD: C2-301, Lab A"
                   maxLength={30}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]"
                 />
               </div>
 
               {/* Giảng viên */}
               <div className="space-y-1">
-                <label className="text-caption font-bold text-slate-300">
-                  Giảng Viên Phụ Trách <span className="text-rose-400">*</span>
+                <label className="text-caption font-bold text-[#F3EFE6]">
+                  Giảng Viên Phụ Trách <span className="text-[#FF8C6B]">*</span>
                 </label>
                 <input
                   type="text"
@@ -368,29 +368,29 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                   onChange={e => setLecturer(e.target.value)}
                   placeholder="VD: PGS. TS. Nguyễn Văn A"
                   maxLength={40}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption sm:text-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]"
                 />
               </div>
             </div>
 
             {/* Overlap Conflict Reminder notice */}
             {conflictingSlots.length > 0 && (
-              <div className="p-3.5 rounded-xl bg-rose-950/70 border border-rose-500/80 flex items-start gap-2.5 text-caption text-rose-200 shadow-lg">
-                <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-[8px] bg-[#070A15] border-2 border-[#FF8C6B] flex items-start gap-2.5 text-caption text-[#F3EFE6]">
+                <AlertTriangle className="w-5 h-5 text-[#FF8C6B] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <div className="font-bold text-rose-300 flex items-center gap-1.5 text-body">
+                  <div className="font-bold text-[#FF8C6B] flex items-center gap-1.5 text-body">
                     <span>Lịch học bị trùng! Không thể lưu</span>
                   </div>
                   <div>
                     Đã có môn{' '}
-                    <strong className="text-white font-semibold">
+                    <strong className="text-[#F3EFE6] font-semibold">
                       {conflictingSlots
                         .map(c => `"${c.name}" (${c.code}, Tiết ${c.startPeriod}-${c.endPeriod})`)
                         .join(', ')}
                     </strong>{' '}
                     vào thời gian này trên {DAYS_OF_WEEK.find(d => d.id === day)?.label}.
                   </div>
-                  <div className="text-caption text-rose-300/80">
+                  <div className="text-caption text-[#9AA0BD]">
                     Thời khóa biểu không cho phép trùng tiết (overlap). Vui lòng chọn tiết khác hoặc xóa môn học cũ trước.
                   </div>
                 </div>
@@ -398,7 +398,7 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
             )}
 
             {formError && (
-              <p className="text-caption text-rose-400 font-medium bg-rose-950/40 border border-rose-800/40 p-2.5 rounded-xl">
+              <p className="text-caption text-[#FF8C6B] font-bold bg-[#070A15] border-2 border-[#FF8C6B] p-2.5 rounded-[6px]">
                 {formError}
               </p>
             )}
@@ -413,10 +413,10 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                 Hủy
               </Button>
               <Button
-                variant={conflictingSlots.length > 0 ? "secondary" : "primary"}
+                variant={conflictingSlots.length > 0 ? 'secondary' : 'primary'}
                 size="sm"
                 type="submit"
-                className={conflictingSlots.length > 0 ? "border-rose-700/60 text-rose-300 hover:bg-rose-950/30" : ""}
+                className={conflictingSlots.length > 0 ? 'border-[#FF8C6B] text-[#FF8C6B]' : ''}
               >
                 {conflictingSlots.length > 0 ? 'Lịch Bị Trùng - Nhắc Nhở & Không Thể Lưu' : 'Lưu Môn Học Vào Thời Khóa Biểu'}
               </Button>
@@ -425,16 +425,16 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
         </Card>
       )}
 
-      {/* Day Filter Pills (Desktop and Mobile) */}
+      {/* Day Filter Tabs */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-1 w-full min-w-0">
-        <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1.5 bg-[#131D38] p-1.5 rounded-xl border border-indigo-200/18 w-full lg:w-auto min-w-0">
+        <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1.5 bg-[#0A0E1B] p-1.5 rounded-[8px] border-2 border-[#070A15] w-full lg:w-auto min-w-0">
           <button
             type="button"
             onClick={() => setSelectedDayView('all')}
-            className={`min-h-[44px] px-2 sm:px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer flex items-center justify-center text-center ${
+            className={`min-h-[44px] px-2 sm:px-3 py-1.5 rounded-[6px] border-2 text-caption font-bold transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
               selectedDayView === 'all'
-                ? 'bg-gradient-to-r from-indigo-500 to-teal-500 text-white shadow'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#E8C27A] text-[#070A15] border-[#070A15]'
+                : 'bg-[#161B33] text-[#F3EFE6] border-[#070A15] hover:bg-[#1F2650]'
             }`}
           >
             <span className="sm:hidden">Cả Tuần</span>
@@ -445,15 +445,15 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
               key={d.id}
               type="button"
               onClick={() => setSelectedDayView(d.id)}
-              className={`min-h-[44px] px-2 sm:px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
+              className={`min-h-[44px] px-2 sm:px-3 py-1.5 rounded-[6px] border-2 text-caption font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 selectedDayView === d.id
-                  ? 'bg-gradient-to-r from-indigo-500 to-teal-500 text-white shadow'
-                  : 'text-slate-400 hover:text-slate-200'
-              } ${d.id === todayDayId ? 'ring-1 ring-amber-400/50' : ''}`}
+                  ? 'bg-[#E8C27A] text-[#070A15] border-[#070A15]'
+                  : 'bg-[#161B33] text-[#F3EFE6] border-[#070A15] hover:bg-[#1F2650]'
+              } ${d.id === todayDayId && selectedDayView !== d.id ? 'border-[#E8C27A]' : ''}`}
             >
               <span>{d.shortLabel}</span>
               {d.count > 0 && (
-                <span className="w-4 h-4 rounded-full bg-slate-900 text-[11px] flex items-center justify-center font-pixel text-cyan-300 shrink-0">
+                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#070A15] text-[10px] flex items-center justify-center font-num text-[#E8C27A] shrink-0">
                   {d.count}
                 </span>
               )}
@@ -462,8 +462,8 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
         </div>
 
         <div className="text-right hidden sm:block shrink-0">
-          <span className="text-caption text-slate-400 font-pixel">
-            Hôm nay: <strong className="text-amber-400">{DAYS_OF_WEEK.find(d => d.id === todayDayId)?.label}</strong>
+          <span className="text-caption text-[#9AA0BD] font-bold">
+            Hôm nay: <strong className="text-[#E8C27A]">{DAYS_OF_WEEK.find(d => d.id === todayDayId)?.label}</strong>
           </span>
         </div>
       </div>
@@ -471,12 +471,12 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
       {/* Main Timetable Rendering */}
       {selectedDayView === 'all' ? (
         <>
-          {/* Mobile Weekly Schedule (< 768px): readable vertical agenda, zero horizontal overflow */}
+          {/* Mobile Weekly Schedule (< 768px) */}
           <div className="md:hidden space-y-3 w-full min-w-0">
             {timetable.length === 0 ? (
-              <div className="rounded-2xl bg-[#0D152C] border border-indigo-200/18 p-5 text-center space-y-3">
-                <CalendarDays className="w-9 h-9 mx-auto text-slate-500" />
-                <p className="text-caption text-slate-300">
+              <div className="pixel-frame bg-[#161B33] p-5 text-center space-y-3">
+                <CalendarDays className="w-9 h-9 mx-auto text-[#8E93AD]" />
+                <p className="text-caption text-[#9AA0BD]">
                   Chưa có buổi học nào trong tuần. Bấm thêm môn học hoặc nạp lịch mẫu để xem thời khóa biểu.
                 </p>
               </div>
@@ -490,17 +490,17 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                 return (
                   <div
                     key={dayDef.id}
-                    className={`rounded-2xl bg-[#0D152C] border p-3.5 space-y-2.5 min-w-0 ${
-                      isToday ? 'border-teal-400/45 shadow-lg shadow-teal-950/30' : 'border-indigo-200/18'
+                    className={`rounded-[8px] bg-[#161B33] border-[3px] p-3.5 space-y-2.5 min-w-0 shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] ${
+                      isToday ? 'border-[#2DD4E6]' : 'border-[#070A15]'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-indigo-200/12">
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b-2 border-[#070A15]">
                       <div className="flex items-center gap-2 min-w-0">
-                        <h3 className="font-bold font-heading text-body text-slate-100">
+                        <h3 className="font-bold font-heading text-body text-[#F3EFE6]">
                           {dayDef.label}
                         </h3>
                         {isToday && (
-                          <span className="px-2 py-0.5 rounded-md bg-teal-400/15 border border-teal-400/35 text-teal-300 text-[11px] font-bold font-pixel">
+                          <span className="px-2 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#2DD4E6] text-[#2DD4E6] text-[11px] font-bold">
                             HÔM NAY
                           </span>
                         )}
@@ -512,14 +512,14 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                           setFormError(null);
                           setIsFormOpen(true);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-[#131D38] border border-indigo-200/20 text-caption text-cyan-300 font-semibold min-h-[36px] shrink-0"
+                        className="px-2.5 py-1 rounded-[6px] bg-[#1F2650] border-2 border-[#070A15] text-caption text-[#E8C27A] font-bold min-h-[36px] shrink-0"
                       >
                         + Thêm
                       </button>
                     </div>
 
                     {dayCourses.length === 0 ? (
-                      <p className="text-caption text-slate-500 italic py-1">Trống lịch</p>
+                      <p className="text-caption text-[#8E93AD] italic py-1">Trống lịch</p>
                     ) : (
                       <div className="space-y-2">
                         {dayCourses.map(course => {
@@ -530,40 +530,40 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                           return (
                             <div
                               key={course.id}
-                              className={`p-3 rounded-xl border ${color.bg} ${color.border} space-y-2 min-w-0`}
+                              className={`p-3 rounded-[8px] border-2 ${color.bg} ${color.border} space-y-2 min-w-0`}
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0 space-y-1">
                                   <div className="flex flex-wrap items-center gap-1.5">
-                                    <span className={`text-[11px] font-bold font-pixel px-1.5 py-0.5 rounded ${color.tag}`}>
+                                    <span className={`text-[11px] font-bold font-num px-1.5 py-0.5 rounded-[4px] ${color.tag}`}>
                                       {course.code}
                                     </span>
-                                    <span className="text-caption font-pixel font-bold text-amber-300">
-                                      Tiết {course.startPeriod}-{course.endPeriod}
+                                    <span className="text-caption font-bold text-[#E8C27A]">
+                                      Tiết <span className="font-num">{course.startPeriod}-{course.endPeriod}</span>
                                       {startTime && endTime ? ` · ${startTime}–${endTime}` : ''}
                                     </span>
                                   </div>
-                                  <div className="font-bold text-body text-slate-100 font-heading leading-snug">
+                                  <div className="font-bold text-body text-[#F3EFE6] font-heading leading-snug">
                                     {course.name}
                                   </div>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => setCourseToDelete(course)}
-                                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-rose-400 rounded-lg hover:bg-black/20 shrink-0"
+                                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#9AA0BD] hover:text-[#FF8C6B] rounded-[6px] hover:bg-[#070A15] shrink-0"
                                   aria-label={`Xóa môn ${course.name}`}
                                 >
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </div>
 
-                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-slate-300 pt-1.5 border-t border-white/10">
+                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-[#9AA0BD] pt-1.5 border-t-2 border-[#070A15]">
                                 <span className="inline-flex items-center gap-1">
-                                  <MapPin className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                                  <MapPin className="w-3.5 h-3.5 text-[#2DD4E6] shrink-0" />
                                   <span>{course.room}</span>
                                 </span>
                                 <span className="inline-flex items-center gap-1">
-                                  <User className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
+                                  <User className="w-3.5 h-3.5 text-[#A99BFF] shrink-0" />
                                   <span>{course.lecturer}</span>
                                 </span>
                               </div>
@@ -579,10 +579,9 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
           </div>
 
           {/* Desktop/Tablet Full Week 2D Grid (>= 768px) */}
-          <div className="hidden md:block w-full max-w-full min-w-0 rounded-2xl bg-[#0D152C] border border-indigo-200/18 shadow-2xl overflow-hidden">
+          <div className="hidden md:block pixel-frame w-full max-w-full min-w-0 bg-[#161B33] overflow-hidden">
             <div className="w-full overflow-x-auto">
               <table className="w-full text-left border-collapse table-fixed min-w-[1120px]">
-              {/* Fixed column definitions so every day column stays strictly identical in width */}
               <colgroup>
                 <col style={{ width: '105px' }} />
                 {DAYS_OF_WEEK.map(d => (
@@ -590,12 +589,12 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                 ))}
               </colgroup>
 
-              {/* Header: Days of the week */}
+              {/* Header */}
               <thead>
-                <tr className="bg-[#131D38] border-b border-indigo-200/18 text-caption text-slate-300 font-heading">
-                  <th className="py-3 px-2 text-center w-[105px] min-w-[105px] max-w-[105px] shrink-0 border-r border-indigo-200/15 font-bold text-slate-400">
+                <tr className="bg-[#0A0E1B] border-b-2 border-[#070A15] text-caption text-[#F3EFE6] font-heading">
+                  <th className="py-3 px-2 text-center w-[105px] min-w-[105px] max-w-[105px] shrink-0 border-r-2 border-[#070A15] font-bold text-[#9AA0BD]">
                     <div className="flex items-center justify-center gap-1 min-w-0 break-normal">
-                      <Clock className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                      <Clock className="w-3.5 h-3.5 text-[#2DD4E6] shrink-0" />
                       <span className="min-w-0 break-normal">Tiết / Giờ</span>
                     </div>
                   </th>
@@ -605,13 +604,13 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                       <th
                         key={d.id}
                         style={{ width: 'calc((100% - 105px) / 7)' }}
-                        className={`py-3 px-2 text-center border-r border-indigo-200/15 last:border-r-0 w-[calc((100%-105px)/7)] min-w-[110px] ${
-                          isToday ? 'bg-teal-950/35 text-teal-200' : ''
+                        className={`py-3 px-2 text-center border-r-2 border-[#070A15] last:border-r-0 w-[calc((100%-105px)/7)] min-w-[110px] ${
+                          isToday ? 'bg-[#1F2650] text-[#E8C27A]' : ''
                         }`}
                       >
                         <div className="font-black text-body min-w-0 break-normal">{d.label}</div>
                         {isToday && (
-                          <span className="inline-block mt-0.5 px-2 py-0.2 rounded-full bg-teal-400/20 text-teal-300 text-caption font-pixel min-w-0 break-normal">
+                          <span className="inline-block mt-0.5 px-2 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#2DD4E6] text-[#2DD4E6] text-caption font-bold min-w-0 break-normal">
                             HÔM NAY
                           </span>
                         )}
@@ -621,46 +620,42 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                 </tr>
               </thead>
 
-              {/* Body: Periods 1 to 12 with Lunch Break Row between 6 and 7 */}
-              <tbody className="divide-y divide-indigo-200/12 text-caption">
+              {/* Body */}
+              <tbody className="divide-y-2 divide-[#070A15] text-caption">
                 {gridRows.map(row => {
                   const isLunchDivider = row.period === 7;
 
                   return (
                     <React.Fragment key={row.period}>
-                      {/* Lunch Break Banner between period 6 and 7 */}
                       {isLunchDivider && (
-                        <tr className="bg-gradient-to-r from-amber-950/40 via-amber-900/30 to-amber-950/40 border-y-2 border-amber-500/40">
+                        <tr className="bg-[#0A0E1B] border-y-2 border-[#E8C27A]">
                           <td
                             colSpan={8}
-                            className="py-2.5 px-4 text-center text-caption font-pixel text-amber-300 tracking-wider select-none"
+                            className="py-2.5 px-4 text-center text-caption font-bold text-[#E8C27A] tracking-wider select-none"
                           >
                             <div className="flex items-center justify-center gap-2">
-                              <Coffee className="w-4 h-4 text-amber-400" />
+                              <Coffee className="w-4 h-4 text-[#E8C27A]" />
                               <span>🍱 KHOẢNG NGHỈ TRƯA (LUNCH BREAK • 12:10 - 12:50) • TIẾT 1-6 CA SÁNG / TIẾT 7-12 CA CHIỀU</span>
                             </div>
                           </td>
                         </tr>
                       )}
 
-                      <tr className="hover:bg-indigo-500/5 transition-colors">
-                        {/* Period & Time Column */}
-                        <td className="py-2 px-2 text-center bg-[#131D38] border-r border-indigo-200/15 font-pixel text-slate-300 w-[105px] min-w-[105px] max-w-[105px] shrink-0">
-                          <div className="font-bold text-caption text-cyan-300">
-                            Tiết {row.period}
+                      <tr className="hover:bg-[#1F2650]/60 transition-colors">
+                        <td className="py-2 px-2 text-center bg-[#0A0E1B] border-r-2 border-[#070A15] text-[#F3EFE6] w-[105px] min-w-[105px] max-w-[105px] shrink-0">
+                          <div className="font-bold text-caption text-[#2DD4E6]">
+                            Tiết <span className="font-num">{row.period}</span>
                           </div>
-                          <div className="text-caption text-slate-500 font-sans mt-0.5 whitespace-normal">
+                          <div className="text-caption text-[#9AA0BD] font-body mt-0.5 whitespace-normal">
                             {row.time}
                           </div>
                         </td>
 
-                        {/* 7 Days Columns */}
                         {DAYS_OF_WEEK.map(d => {
                           const cell = row.cells[d.id];
                           const isToday = d.id === todayDayId;
 
                           if (cell.type === 'covered') {
-                            // Slot already covered by a multi-period rowSpan from an earlier start period!
                             return null;
                           }
 
@@ -674,45 +669,45 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                                 key={d.id}
                                 rowSpan={rowSpan}
                                 style={{ width: 'calc((100% - 105px) / 7)' }}
-                                className={`p-1.5 sm:p-2 align-top border-r border-indigo-200/15 last:border-r-0 transition-all w-[calc((100%-105px)/7)] min-w-[110px] max-w-0 overflow-hidden ${
-                                  isToday ? 'bg-teal-950/20' : ''
+                                className={`p-1.5 sm:p-2 align-top border-r-2 border-[#070A15] last:border-r-0 w-[calc((100%-105px)/7)] min-w-[110px] max-w-0 overflow-hidden ${
+                                  isToday ? 'bg-[#1F2650]/40' : ''
                                 }`}
                               >
                                 <div
-                                  className={`rounded-xl p-2 sm:p-2.5 border shadow-lg flex flex-col justify-between h-full transition-transform hover:scale-[1.01] w-full overflow-hidden ${color.bg} ${color.border} ${color.text}`}
+                                  className={`rounded-[8px] p-2 sm:p-2.5 border-2 shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] flex flex-col justify-between h-full transition-transform hover:-translate-y-0.5 w-full overflow-hidden ${color.bg} ${color.border} ${color.text}`}
                                   style={{ minHeight: `${rowSpan * 58 - 10}px` }}
                                 >
                                   <div className="w-full overflow-hidden">
                                     <div className="flex flex-wrap items-start justify-between gap-1">
-                                      <span className={`text-caption font-bold font-pixel px-1.5 py-0.5 rounded-md min-w-0 break-normal max-w-full ${color.tag}`}>
+                                      <span className={`text-[11px] font-bold font-num px-1.5 py-0.5 rounded-[4px] min-w-0 break-normal max-w-full ${color.tag}`}>
                                         {course.code}
                                       </span>
                                       <button
                                         type="button"
                                         onClick={() => setCourseToDelete(course)}
-                                        className="text-slate-400 hover:text-rose-400 p-1 hover:bg-black/20 rounded transition-colors shrink-0 cursor-pointer"
+                                        className="text-[#9AA0BD] hover:text-[#FF8C6B] p-1 hover:bg-[#070A15] rounded-[4px] transition-colors shrink-0 cursor-pointer"
                                         title={`Xóa môn ${course.name}`}
                                       >
                                         <Trash2 className="w-3.5 h-3.5" />
                                       </button>
                                     </div>
 
-                                    <div className="font-bold text-caption sm:text-body text-slate-100 font-heading mt-1 leading-snug break-normal break-normal">
+                                    <div className="font-bold text-caption sm:text-body text-[#F3EFE6] font-heading mt-1 leading-snug break-normal">
                                       {course.name}
                                     </div>
                                   </div>
 
-                                  <div className="mt-2 pt-2 border-t border-white/10 space-y-1 text-caption text-slate-300 w-full overflow-hidden">
+                                  <div className="mt-2 pt-2 border-t-2 border-[#070A15] space-y-1 text-caption text-[#9AA0BD] w-full overflow-hidden">
                                     <div className="flex items-center gap-1 min-w-0 break-normal" title={`Phòng: ${course.room}`}>
-                                      <MapPin className="w-3 h-3 text-teal-400 shrink-0" />
+                                      <MapPin className="w-3 h-3 text-[#2DD4E6] shrink-0" />
                                       <span className="min-w-0 break-normal">{course.room}</span>
                                     </div>
                                     <div className="flex items-center gap-1 min-w-0 break-normal" title={`GV: ${course.lecturer}`}>
-                                      <User className="w-3 h-3 text-indigo-300 shrink-0" />
+                                      <User className="w-3 h-3 text-[#A99BFF] shrink-0" />
                                       <span className="min-w-0 break-normal">{course.lecturer}</span>
                                     </div>
-                                    <div className="text-caption font-pixel text-amber-300 font-bold min-w-0 break-normal">
-                                      Tiết {course.startPeriod} - {course.endPeriod}
+                                    <div className="text-caption font-bold text-[#E8C27A] min-w-0 break-normal">
+                                      Tiết <span className="font-num">{course.startPeriod}-{course.endPeriod}</span>
                                     </div>
                                   </div>
                                 </div>
@@ -720,23 +715,21 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                             );
                           }
 
-                          // Empty slot cell
                           return (
                             <td
                               key={d.id}
                               style={{ width: 'calc((100% - 105px) / 7)' }}
-                              className={`p-1.5 sm:p-2 text-center border-r border-indigo-200/15 last:border-r-0 w-[calc((100%-105px)/7)] min-w-[110px] max-w-0 overflow-hidden ${
-                                isToday ? 'bg-teal-950/10' : ''
+                              className={`p-1.5 sm:p-2 text-center border-r-2 border-[#070A15] last:border-r-0 w-[calc((100%-105px)/7)] min-w-[110px] max-w-0 overflow-hidden ${
+                                isToday ? 'bg-[#1F2650]/30' : ''
                               }`}
                             >
-                              <div className="h-10 rounded-lg border border-dashed border-indigo-200/15 flex items-center justify-center text-slate-600 hover:border-teal-400/40 hover:text-slate-400 transition-colors group">
-                                <span className="text-caption opacity-40 font-pixel group-hover:hidden">—</span>
+                              <div className="h-10 rounded-[6px] border-2 border-dashed border-[#070A15] flex items-center justify-center text-[#8E93AD] hover:border-[#E8C27A] hover:text-[#F3EFE6] transition-colors group">
+                                <span className="text-caption opacity-50 font-num group-hover:hidden">—</span>
                                 <button
                                   type="button"
                                   onClick={() => {
                                     setDay(d.id);
                                     setStartPeriod(row.period);
-                                    // Default safely without overlapping next course on this day
                                     const nextCourse = timetable
                                       .filter(c => c.day === d.id && c.startPeriod > row.period)
                                       .sort((a, b) => a.startPeriod - b.startPeriod)[0];
@@ -747,7 +740,7 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
                                     setFormError(null);
                                     setIsFormOpen(true);
                                   }}
-                                  className="hidden group-hover:flex items-center justify-center w-full h-full text-cyan-400 font-bold text-caption cursor-pointer"
+                                  className="hidden group-hover:flex items-center justify-center w-full h-full text-[#E8C27A] font-bold text-caption cursor-pointer"
                                   title={`Thêm môn vào ${d.label}, Tiết ${row.period}`}
                                 >
                                   + Thêm
@@ -768,10 +761,10 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
       ) : (
         /* Mobile-friendly Single Day View */
         <div className="space-y-4 w-full min-w-0">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#131D38] border border-indigo-200/18">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15]">
             <div className="min-w-0">
-              <span className="text-caption font-bold text-cyan-400 uppercase font-pixel">LỊCH THEO NGÀY</span>
-              <h3 className="text-lg font-bold font-heading text-slate-100">
+              <span className="text-caption font-bold text-[#2DD4E6] uppercase">LỊCH THEO NGÀY</span>
+              <h3 className="text-lg font-bold font-heading text-[#F3EFE6]">
                 {DAYS_OF_WEEK.find(d => d.id === selectedDayView)?.label}
               </h3>
             </div>
@@ -800,55 +793,55 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
               return (
                 <React.Fragment key={pDef.period}>
                   {isLunch && (
-                    <div className="py-2 px-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-300 font-pixel text-caption text-center flex items-center justify-center gap-2">
-                      <Coffee className="w-4 h-4 text-amber-400 shrink-0" />
+                    <div className="py-2 px-3 rounded-[6px] bg-[#070A15] border-2 border-[#E8C27A] text-[#E8C27A] font-bold text-caption text-center flex items-center justify-center gap-2">
+                      <Coffee className="w-4 h-4 text-[#E8C27A] shrink-0" />
                       <span>🍱 GIỜ NGHỈ TRƯA (12:10 - 12:50)</span>
                     </div>
                   )}
 
-                  <div className="p-3 rounded-xl bg-[#0D152C] border border-indigo-200/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-caption min-w-0">
-                    <div className="flex sm:block items-center justify-between sm:w-24 shrink-0 font-pixel">
-                      <div className="font-bold text-cyan-300">Tiết {pDef.period}</div>
-                      <div className="text-caption text-slate-500 font-sans">{pDef.time}</div>
+                  <div className="p-3 rounded-[8px] bg-[#161B33] border-2 border-[#070A15] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-caption min-w-0">
+                    <div className="flex sm:block items-center justify-between sm:w-24 shrink-0">
+                      <div className="font-bold text-[#2DD4E6]">Tiết <span className="font-num">{pDef.period}</span></div>
+                      <div className="text-caption text-[#9AA0BD] font-body">{pDef.time}</div>
                     </div>
 
                     <div className="flex-1 min-w-0">
                       {isStart ? (
                         <div
-                          className={`p-3 rounded-xl border flex items-start justify-between gap-2 min-w-0 ${
+                          className={`p-3 rounded-[8px] border-2 flex items-start justify-between gap-2 min-w-0 ${
                             getCourseColor(isStart.code, isStart.name).bg
                           } ${getCourseColor(isStart.code, isStart.name).border}`}
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-pixel text-caption font-bold text-cyan-300 bg-black/40 px-1.5 py-0.5 rounded">
+                              <span className="font-num text-[11px] font-bold text-[#2DD4E6] bg-[#070A15] px-1.5 py-0.5 rounded-[4px]">
                                 {isStart.code}
                               </span>
-                              <strong className="text-slate-100 text-body font-heading">{isStart.name}</strong>
+                              <strong className="text-[#F3EFE6] text-body font-heading">{isStart.name}</strong>
                             </div>
-                            <div className="text-caption text-slate-300 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <div className="text-caption text-[#9AA0BD] mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                               <span>📍 {isStart.room}</span>
                               <span>👤 {isStart.lecturer}</span>
-                              <span className="text-amber-300 font-pixel">
-                                Tiết {isStart.startPeriod} - {isStart.endPeriod}
+                              <span className="text-[#E8C27A] font-bold">
+                                Tiết <span className="font-num">{isStart.startPeriod}-{isStart.endPeriod}</span>
                               </span>
                             </div>
                           </div>
                           <button
                             type="button"
                             onClick={() => setCourseToDelete(isStart)}
-                            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-rose-400 rounded-lg hover:bg-black/20 shrink-0"
+                            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#9AA0BD] hover:text-[#FF8C6B] rounded-[6px] hover:bg-[#070A15] shrink-0"
                             aria-label={`Xóa môn ${isStart.name}`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
                       ) : coursesThisPeriod.length > 0 ? (
-                        <div className="text-slate-400 text-caption italic">
+                        <div className="text-[#9AA0BD] text-caption italic">
                           (Tiếp tục môn {coursesThisPeriod[0].name})
                         </div>
                       ) : (
-                        <span className="text-slate-600 italic">Trống</span>
+                        <span className="text-[#8E93AD] italic">Trống</span>
                       )}
                     </div>
                   </div>
@@ -860,22 +853,22 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
       )}
 
       {/* Course List & Stats */}
-      <Card variant="surface" className="p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b border-indigo-200/15">
+      <Card variant="surface" category="University & AI" className="p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b-2 border-[#070A15]">
           <div>
-            <h3 className="font-bold font-heading text-base text-slate-100 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-cyan-400" />
-              <span>Danh Sách Tất Cả Môn Học & Buổi Học ({timetable.length})</span>
+            <h3 className="font-bold font-heading text-base text-[#F3EFE6] flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#2DD4E6]" />
+              <span>Danh Sách Tất Cả Môn Học &amp; Buổi Học (<span className="font-num">{timetable.length}</span>)</span>
             </h3>
-            <p className="text-caption text-slate-400 mt-0.5">
+            <p className="text-caption text-[#9AA0BD] mt-0.5">
               Hỗ trợ cùng một môn học có nhiều buổi khác nhau trong tuần (Multi-slots).
             </p>
           </div>
         </div>
 
         {timetable.length === 0 ? (
-          <div className="text-center py-8 text-slate-400 space-y-3">
-            <CalendarDays className="w-10 h-10 mx-auto text-slate-600" />
+          <div className="text-center py-8 text-[#9AA0BD] space-y-3">
+            <CalendarDays className="w-10 h-10 mx-auto text-[#8E93AD]" />
             <p className="text-caption italic">
               Thời khóa biểu hiện đang trống. Hãy bấm "Thêm Môn Học" hoặc "Nạp Lịch Mẫu Demo" để bắt đầu!
             </p>
@@ -892,41 +885,41 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
               return (
                 <div
                   key={course.id}
-                  className={`p-3.5 rounded-xl border flex flex-col justify-between gap-3 ${color.bg} ${color.border}`}
+                  className={`p-3.5 rounded-[8px] border-2 flex flex-col justify-between gap-3 ${color.bg} ${color.border}`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-pixel text-caption font-bold px-2 py-0.5 rounded-md bg-black/40 text-cyan-300 border border-cyan-500/30">
+                      <span className={`font-num text-[11px] font-bold px-2 py-0.5 rounded-[4px] ${color.tag}`}>
                         {course.code}
                       </span>
                       <button
                         type="button"
                         onClick={() => setCourseToDelete(course)}
-                        className="text-slate-400 hover:text-rose-400 p-1 hover:bg-black/20 rounded transition-colors"
+                        className="text-[#9AA0BD] hover:text-[#FF8C6B] p-1 hover:bg-[#070A15] rounded-[4px] transition-colors cursor-pointer"
                         title={`Xóa buổi học ${course.name}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <h4 className="font-bold font-heading text-body text-slate-100 mt-2">
+                    <h4 className="font-bold font-heading text-body text-[#F3EFE6] mt-2">
                       {course.name}
                     </h4>
                   </div>
 
-                  <div className="pt-2 border-t border-white/10 space-y-1 text-caption text-slate-300">
+                  <div className="pt-2 border-t-2 border-[#070A15] space-y-1 text-caption text-[#9AA0BD]">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-amber-300 font-pixel">{dayLabel}</span>
-                      <span className="font-pixel text-slate-300">
-                        Tiết {course.startPeriod} - {course.endPeriod} ({course.endPeriod - course.startPeriod + 1} tiết)
+                      <span className="font-bold text-[#E8C27A]">{dayLabel}</span>
+                      <span className="text-[#F3EFE6] font-semibold">
+                        Tiết <span className="font-num">{course.startPeriod}-{course.endPeriod}</span> ({course.endPeriod - course.startPeriod + 1} tiết)
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-slate-400">
-                      <MapPin className="w-3 h-3 text-cyan-400 shrink-0" />
+                    <div className="flex items-center gap-1.5 text-[#9AA0BD]">
+                      <MapPin className="w-3 h-3 text-[#2DD4E6] shrink-0" />
                       <span>{course.room}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-slate-400">
-                      <User className="w-3 h-3 text-violet-300 shrink-0" />
+                    <div className="flex items-center gap-1.5 text-[#9AA0BD]">
+                      <User className="w-3 h-3 text-[#A99BFF] shrink-0" />
                       <span>{course.lecturer}</span>
                     </div>
                   </div>
@@ -945,30 +938,30 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
         maxWidth="sm"
       >
         <div className="space-y-4">
-          <p className="text-body text-slate-200 leading-relaxed">
+          <p className="text-body text-[#F3EFE6] leading-relaxed">
             Bạn có chắc muốn xóa buổi học môn{' '}
-            <strong className="text-cyan-300">{courseToDelete?.name}</strong> (
+            <strong className="text-[#2DD4E6]">{courseToDelete?.name}</strong> (
             {courseToDelete?.code}) khỏi thời khóa biểu?
           </p>
 
-          <div className="p-3 rounded-xl bg-[#0D152C] border border-indigo-200/18 text-caption text-slate-300 space-y-1.5">
+          <div className="p-3 rounded-[8px] bg-[#1F2650] border-2 border-[#070A15] text-caption text-[#9AA0BD] space-y-1.5">
             <div>
-              <span className="text-slate-400">Thời gian: </span>
-              <strong className="text-amber-300">
+              <span>Thời gian: </span>
+              <strong className="text-[#E8C27A]">
                 {DAYS_OF_WEEK.find(d => d.id === courseToDelete?.day)?.label}, Tiết{' '}
                 {courseToDelete?.startPeriod} - {courseToDelete?.endPeriod}
               </strong>
             </div>
             <div>
-              <span className="text-slate-400">Phòng học: </span>
-              <strong className="text-slate-100">{courseToDelete?.room}</strong>
+              <span>Phòng học: </span>
+              <strong className="text-[#F3EFE6]">{courseToDelete?.room}</strong>
             </div>
-            <div className="text-caption text-rose-400">
+            <div className="text-caption text-[#FF8C6B]">
               * Dữ liệu buổi học này sẽ được xóa ngay lập tức khỏi bộ nhớ và bảng thời khóa biểu.
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-indigo-200/15">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-[#070A15]">
             <Button variant="secondary" size="sm" onClick={() => setCourseToDelete(null)}>
               Hủy
             </Button>
@@ -987,15 +980,15 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
         maxWidth="sm"
       >
         <div className="space-y-4">
-          <p className="text-body text-slate-200">
+          <p className="text-body text-[#F3EFE6]">
             Bạn có chắc chắn muốn xóa toàn bộ{' '}
-            <strong className="text-rose-400">{timetable.length} môn học</strong> khỏi thời khóa
+            <strong className="text-[#FF8C6B]">{timetable.length} môn học</strong> khỏi thời khóa
             biểu?
           </p>
-          <p className="text-caption text-slate-400">
+          <p className="text-caption text-[#9AA0BD]">
             Thao tác này sẽ làm trống toàn bộ bảng thời khóa biểu và xóa dữ liệu đã lưu.
           </p>
-          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-indigo-200/15">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-[#070A15]">
             <Button variant="secondary" size="sm" onClick={() => setIsClearAllOpen(false)}>
               Hủy Bỏ
             </Button>
@@ -1008,3 +1001,4 @@ export const TimeTableBuilder: React.FC<TimeTableBuilderProps> = () => {
     </div>
   );
 };
+

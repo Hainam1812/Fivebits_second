@@ -19,6 +19,19 @@ import {
 
 import { validateCharacterName, sanitizeCharacterInput } from '../domain/character.js';
 
+function renderVnd(amount: number) {
+  const formatted = formatVnd(amount);
+  const idx = formatted.lastIndexOf(' ');
+  const numPart = idx >= 0 ? formatted.slice(0, idx) : formatted;
+  const symPart = idx >= 0 ? formatted.slice(idx + 1) : '';
+  return (
+    <>
+      <span className="font-num">{numPart}</span>
+      {symPart && <span className="font-body font-extrabold ml-1">{symPart}</span>}
+    </>
+  );
+}
+
 export const CheckoutPage: React.FC = () => {
   const { state, dispatch, now } = useGame();
   const navigate = useNavigate();
@@ -70,13 +83,13 @@ export const CheckoutPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
       {/* Top Banner: Mandatory Demo Notice */}
-      <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/50 text-caption sm:text-body text-amber-200 flex items-start gap-3 shadow-lg">
-        <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-[8px] bg-[#161B33] border-2 border-[#E8C27A] text-caption sm:text-body font-body text-[#F3EFE6] flex items-start gap-3 shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]">
+        <AlertCircle className="w-5 h-5 text-[#E8C27A] shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <strong className="block text-amber-300 font-bold uppercase tracking-wider text-caption font-pixel">
+          <strong className="block text-[#E8C27A] font-bold uppercase tracking-wider text-caption font-display">
             Demo checkout — no real payment will be collected.
           </strong>
-          <p className="text-caption text-amber-100/90 leading-relaxed">
+          <p className="text-caption text-[#F3EFE6]/90 leading-relaxed">
             Đây là giao diện thanh toán mô phỏng DEMO. Ứng dụng không thu tiền, không yêu cầu thẻ tín dụng, OTP hay bất kỳ thông tin tài chính nhạy cảm nào. Bấm xác nhận để mở khóa ngay các gói nhiệm vụ!
           </p>
         </div>
@@ -88,10 +101,10 @@ export const CheckoutPage: React.FC = () => {
           {/* Character Name Input */}
           <Card variant="surface" className="p-5 space-y-3">
             <div className="flex items-start justify-between gap-3">
-              <h3 className="font-bold font-heading text-base text-slate-100">
+              <h3 className="font-bold font-heading text-base text-[#F3EFE6]">
                 1. Tên Thợ Săn Nhận Gói (Bắt buộc)
               </h3>
-              <span className="text-caption text-slate-400 font-pixel shrink-0 whitespace-nowrap">
+              <span className="text-caption text-[#9AA0BD] font-num shrink-0 whitespace-nowrap">
                 {characterName.trim().length}/20
               </span>
             </div>
@@ -105,16 +118,16 @@ export const CheckoutPage: React.FC = () => {
               onBlur={() => setCharacterName(prev => prev.trim())}
               placeholder="Nhập tên thợ săn (2 - 20 ký tự)..."
               maxLength={20}
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-[#0D152C] border text-caption sm:text-body text-slate-100 focus:outline-none transition-colors ${
+              className={`w-full h-[44px] px-3.5 rounded-[6px] bg-[#161B33] border-2 shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-caption sm:text-body font-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none transition-colors ${
                 nameError
-                  ? 'border-rose-500 focus:border-rose-400'
-                  : 'border-indigo-200/20 focus:border-teal-400'
+                  ? 'border-[#FF8C6B] focus:border-[#FF8C6B]'
+                  : 'border-[#070A15] focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]'
               }`}
             />
             {nameError ? (
-              <p className="text-caption text-rose-400 font-medium">⚠️ {nameError}</p>
+              <p className="text-caption text-[#FF8C6B] font-body font-medium">⚠️ {nameError}</p>
             ) : (
-              <p className="text-caption text-slate-400">
+              <p className="text-caption text-[#9AA0BD] font-body">
                 * Tên không được để trống, khoảng trắng dư ở đầu & cuối sẽ tự động bị bỏ.
               </p>
             )}
@@ -122,7 +135,7 @@ export const CheckoutPage: React.FC = () => {
 
           {/* Simulated Payment Methods */}
           <Card variant="surface" className="p-5 space-y-3">
-            <h3 className="font-bold font-heading text-base text-slate-100">
+            <h3 className="font-bold font-heading text-base text-[#F3EFE6]">
               2. Chọn Phương Thức Mô Phỏng
             </h3>
 
@@ -153,10 +166,10 @@ export const CheckoutPage: React.FC = () => {
                 return (
                   <label
                     key={method.id}
-                    className={`p-3.5 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${
+                    className={`p-3.5 rounded-[8px] border-2 flex items-start gap-3 cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-indigo-950/45 border-indigo-400 shadow-md'
-                        : 'bg-[#0D152C] border-indigo-200/18 hover:border-indigo-300/40'
+                        ? 'bg-[#1F2650] border-[#E8C27A] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]'
+                        : 'bg-[#0A0E1B] border-[#070A15] hover:border-[#9AA0BD]'
                     }`}
                   >
                     <input
@@ -165,12 +178,12 @@ export const CheckoutPage: React.FC = () => {
                       value={method.id}
                       checked={isSelected}
                       onChange={() => setPaymentMethod(method.id as any)}
-                      className="mt-1 accent-violet-500"
+                      className="mt-1 accent-[#E8C27A]"
                     />
-                    <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${isSelected ? 'text-violet-400' : 'text-slate-400'}`} />
-                    <div className="flex-1 text-caption">
-                      <div className="font-bold text-slate-100">{method.title}</div>
-                      <div className="text-slate-400 text-caption mt-0.5">{method.desc}</div>
+                    <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${isSelected ? 'text-[#E8C27A]' : 'text-[#9AA0BD]'}`} />
+                    <div className="flex-1 text-caption font-body">
+                      <div className="font-bold text-[#F3EFE6]">{method.title}</div>
+                      <div className="text-[#9AA0BD] text-caption mt-0.5">{method.desc}</div>
                     </div>
                   </label>
                 );
@@ -181,35 +194,35 @@ export const CheckoutPage: React.FC = () => {
 
         {/* Right 1 Col: Order Summary & Confirm */}
         <div className="space-y-4">
-          <Card variant="surface" className="p-5 space-y-4 border-violet-500/40">
-            <h3 className="font-bold font-heading text-base text-slate-100 pb-2 border-b border-slate-700/60">
+          <Card variant="gold" className="p-5 space-y-4">
+            <h3 className="font-bold font-heading text-base text-[#F3EFE6] pb-2 border-b-2 border-[#070A15]">
               Đơn Hàng Demo
             </h3>
 
-            <div className="space-y-2 text-caption text-slate-300">
+            <div className="space-y-2 text-caption font-body text-[#9AA0BD]">
               {cartCalc.items.map(i => (
                 <div key={i.id} className="flex flex-wrap gap-2 justify-between">
-                  <span className="min-w-0 break-normal pr-2">{i.title}</span>
-                  <span className="font-pixel text-slate-100 shrink-0">{formatVnd(i.price)}</span>
+                  <span className="min-w-0 break-normal pr-2 text-[#F3EFE6]">{i.title}</span>
+                  <span className="text-[#E8C27A] shrink-0">{renderVnd(i.price)}</span>
                 </div>
               ))}
 
-              <div className="pt-2 border-t border-slate-700/60 flex flex-wrap gap-2 justify-between">
+              <div className="pt-2 border-t-2 border-[#070A15] flex flex-wrap gap-2 justify-between text-[#F3EFE6]">
                 <span>Tạm tính:</span>
-                <span className="font-pixel">{formatVnd(cartCalc.subtotal)}</span>
+                <span>{renderVnd(cartCalc.subtotal)}</span>
               </div>
 
               {cartCalc.discount > 0 && (
-                <div className="flex flex-wrap gap-2 justify-between text-emerald-400">
+                <div className="flex flex-wrap gap-2 justify-between text-[#34D3A0]">
                   <span>Giảm giá:</span>
-                  <span className="font-pixel">-{formatVnd(cartCalc.discount)}</span>
+                  <span>-{renderVnd(cartCalc.discount)}</span>
                 </div>
               )}
 
-              <div className="pt-3 border-t border-slate-700 flex flex-wrap gap-2 justify-between text-base font-bold text-slate-100">
+              <div className="pt-3 border-t-2 border-[#070A15] flex flex-wrap gap-2 justify-between text-base font-bold text-[#F3EFE6]">
                 <span>Tổng cộng:</span>
-                <span className="text-amber-400 font-pixel text-lg">
-                  {formatVnd(cartCalc.total)}
+                <span className="text-[#E8C27A] text-lg">
+                  {renderVnd(cartCalc.total)}
                 </span>
               </div>
             </div>

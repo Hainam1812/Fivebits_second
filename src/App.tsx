@@ -73,18 +73,18 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
     if (this.state.hasError) {
       return (
         <div className="py-20 flex flex-col items-center justify-center text-center space-y-4 px-4">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl font-bold font-pixel">
+          <div className="w-12 h-12 rounded-[8px] bg-[#1F2650] border-2 border-[#E8C27A] text-[#E8C27A] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] flex items-center justify-center text-xl font-bold font-num">
             !
           </div>
           <div className="space-y-1">
-            <h2 className="text-lg font-bold font-heading text-slate-100">Không thể tải trang</h2>
-            <p className="text-caption text-slate-400 max-w-sm mx-auto">
+            <h2 className="text-lg font-bold font-heading text-[#F3EFE6]">Không thể tải trang</h2>
+            <p className="text-caption font-body text-[#9AA0BD] max-w-sm mx-auto">
               Dữ liệu vừa được cập nhật hoặc kết nối tạm thời bị gián đoạn. Vui lòng bấm tải lại trang để tiếp tục.
             </p>
           </div>
           <button
             onClick={() => window.location.reload()}
-            className="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-caption font-bold font-pixel transition-colors shadow-lg cursor-pointer"
+            className="px-4 py-2.5 rounded-[8px] bg-[#E8C27A] hover:bg-[#f0cf8e] text-[#070A15] border-[3px] border-[#070A15] shadow-[0_4px_0_0_#8F6F2C] text-caption font-body font-extrabold transition-colors cursor-pointer"
           >
             Tải lại trang (Reload)
           </button>
@@ -98,8 +98,8 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 
 const LoadingSpinner: React.FC = () => (
   <div className="py-24 flex flex-col items-center justify-center space-y-3">
-    <div className="w-10 h-10 border-4 border-violet-500/30 border-t-violet-400 rounded-full animate-spin" />
-    <span className="text-caption font-pixel text-violet-300">Đang tải Dungeon...</span>
+    <div className="w-10 h-10 border-4 border-[#1F2650] border-t-[#E8C27A] rounded-[8px] animate-spin" />
+    <span className="text-caption font-body font-bold text-[#E8C27A]">Đang tải Dungeon...</span>
   </div>
 );
 

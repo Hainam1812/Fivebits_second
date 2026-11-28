@@ -15,6 +15,19 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
+function renderVnd(amount: number) {
+  const formatted = formatVnd(amount);
+  const idx = formatted.lastIndexOf(' ');
+  const numPart = idx >= 0 ? formatted.slice(0, idx) : formatted;
+  const symPart = idx >= 0 ? formatted.slice(idx + 1) : '';
+  return (
+    <>
+      <span className="font-num">{numPart}</span>
+      {symPart && <span className="font-body font-extrabold ml-1">{symPart}</span>}
+    </>
+  );
+}
+
 export const CartPage: React.FC = () => {
   const { state, dispatch } = useGame();
   const navigate = useNavigate();
@@ -34,13 +47,13 @@ export const CartPage: React.FC = () => {
   if (cartCalc.items.length === 0) {
     return (
       <div className="py-16 text-center space-y-4 max-w-md mx-auto">
-        <div className="w-16 h-16 mx-auto rounded-full bg-[#131D38] border border-indigo-200/20 flex items-center justify-center text-slate-400">
+        <div className="w-16 h-16 mx-auto rounded-[8px] bg-[#161B33] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] flex items-center justify-center text-[#9AA0BD]">
           <ShoppingBag className="w-8 h-8" />
         </div>
-        <h2 className="text-xl font-bold font-heading text-slate-100">
+        <h2 className="text-xl font-bold font-heading text-[#F3EFE6]">
           Túi Đồ Của Bạn Đang Trống
         </h2>
-        <p className="text-caption text-slate-400 leading-relaxed">
+        <p className="text-caption font-body text-[#9AA0BD] leading-relaxed">
           Hãy khám phá các gói nhiệm vụ theo mục tiêu để trang bị thêm lộ trình lên cấp kỹ năng!
         </p>
         <Link to="/packages">
@@ -57,25 +70,25 @@ export const CartPage: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black font-heading text-slate-100 flex items-center gap-2">
-            <ShoppingBag className="w-6 h-6 text-violet-400" />
+          <h1 className="text-2xl sm:text-3xl font-black font-heading text-[#F3EFE6] flex items-center gap-2">
+            <ShoppingBag className="w-6 h-6 text-[#E8C27A]" />
             <span>Giỏ Hàng Mở Khóa (Bản Demo)</span>
           </h1>
-          <p className="text-caption sm:text-body text-slate-400 mt-1">
-            {cartCalc.items.length} gói nhiệm vụ đã chọn
+          <p className="text-caption sm:text-body font-body text-[#9AA0BD] mt-1">
+            <span className="font-num text-[#F3EFE6]">{cartCalc.items.length}</span> gói nhiệm vụ đã chọn
           </p>
         </div>
 
-        <Link to="/packages" className="text-caption font-semibold text-violet-400 hover:text-violet-300">
+        <Link to="/packages" className="text-caption font-body font-bold text-[#E8C27A] hover:underline whitespace-nowrap">
           Tiếp tục chọn gói
         </Link>
       </div>
 
       {/* Demo Disclaimer Alert */}
-      <div className="p-3.5 rounded-2xl bg-amber-950/30 border border-amber-500/40 text-caption text-amber-200 flex items-start gap-2.5">
-        <AlertCircle className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
+      <div className="p-3.5 rounded-[8px] bg-[#161B33] border-2 border-[#E8C27A] text-caption font-body text-[#F3EFE6] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] flex items-start gap-2.5">
+        <AlertCircle className="w-4 h-4 shrink-0 text-[#E8C27A] mt-0.5" />
         <span>
-          <strong>Lưu ý:</strong> Đây là bản mở khóa mô phỏng DEMO. Không thu tiền thật, không cần tài khoản ngân hàng. Giá VNĐ hiển thị cho trải nghiệm giỏ hàng chân thực.
+          <strong className="text-[#E8C27A]">Lưu ý:</strong> Đây là bản mở khóa mô phỏng DEMO. Không thu tiền thật, không cần tài khoản ngân hàng. Giá VNĐ hiển thị cho trải nghiệm giỏ hàng chân thực.
         </span>
       </div>
 
@@ -85,31 +98,31 @@ export const CartPage: React.FC = () => {
           {cartCalc.items.map(item => (
             <Card key={item.id} variant="surface" className="p-4 flex items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="font-bold text-body text-slate-100 font-heading">
+                <div className="font-bold text-body text-[#F3EFE6] font-heading">
                   {item.title}
                 </div>
                 {item.isCombo ? (
-                  <span className="text-caption text-amber-300 font-pixel">
-                    Combo giảm 20% ({item.packageCount} gói)
+                  <span className="text-caption text-[#E8C27A] font-body font-semibold">
+                    Combo giảm <span className="font-num">20%</span> (<span className="font-num">{item.packageCount}</span> gói)
                   </span>
                 ) : (
                   <Link
                     to={`/packages/${item.id}`}
-                    className="text-caption text-violet-400 hover:text-violet-300"
+                    className="text-caption font-body font-semibold text-[#62B6F7] hover:underline"
                   >
                     Xem chi tiết gói
                   </Link>
                 )}
               </div>
 
-              <div className="flex items-center gap-4 shrink-0">
-                <span className="font-bold text-body text-amber-400 font-pixel">
-                  {formatVnd(item.price)}
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="font-bold text-body text-[#E8C27A]">
+                  {renderVnd(item.price)}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleRemove(item.id)}
-                  className="p-1.5 text-slate-500 hover:text-rose-400 transition-colors"
+                  className="w-9 h-9 flex items-center justify-center rounded-[6px] border-2 border-transparent text-[#9AA0BD] hover:text-[#FF8C6B] hover:border-[#FF8C6B] hover:bg-[#1F2650] transition-colors cursor-pointer"
                   aria-label={`Xóa ${item.title}`}
                 >
                   <Trash2 className="w-4 h-4" />
@@ -120,8 +133,8 @@ export const CartPage: React.FC = () => {
 
           {/* Coupon Input Form */}
           <Card variant="surface" className="p-4 space-y-2">
-            <label className="text-caption font-bold text-slate-300 flex items-center gap-1.5">
-              <Tag className="w-3.5 h-3.5 text-violet-400" />
+            <label className="text-caption font-bold font-body text-[#F3EFE6] flex items-center gap-1.5">
+              <Tag className="w-3.5 h-3.5 text-[#E8C27A]" />
               <span>Mã giảm giá (Gợi ý: LEVELUP10 hoặc FRESHMAN):</span>
             </label>
             <form onSubmit={handleApplyCoupon} className="flex gap-2">
@@ -130,16 +143,16 @@ export const CartPage: React.FC = () => {
                 value={couponInput}
                 onChange={e => setCouponInput(e.target.value)}
                 placeholder="Nhập mã giảm giá..."
-                className="flex-1 px-3 py-2 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption text-slate-100 focus:outline-none focus:border-teal-400 uppercase"
+                className="flex-1 h-[44px] px-3 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-caption font-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] uppercase"
               />
-              <Button variant="secondary" size="sm" type="submit">
+              <Button variant="secondary" size="sm" type="submit" className="whitespace-nowrap">
                 Áp dụng
               </Button>
             </form>
             {cartCalc.couponMessage && (
               <p
-                className={`text-caption flex items-center gap-1 ${
-                  cartCalc.isCouponValid ? 'text-emerald-400' : 'text-rose-400'
+                className={`text-caption font-body flex items-center gap-1 ${
+                  cartCalc.isCouponValid ? 'text-[#34D3A0]' : 'text-[#FF8C6B]'
                 }`}
               >
                 {cartCalc.isCouponValid ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
@@ -151,44 +164,44 @@ export const CartPage: React.FC = () => {
 
         {/* Right: Order Summary */}
         <div className="space-y-4">
-          <Card variant="surface" className="p-5 space-y-4 border-violet-500/30">
-            <h3 className="font-bold font-heading text-base text-slate-100 pb-2 border-b border-slate-700/60">
+          <Card variant="gold" className="p-5 space-y-4">
+            <h3 className="font-bold font-heading text-base text-[#F3EFE6] pb-2 border-b-2 border-[#070A15]">
               Tổng Kết Giỏ Hàng
             </h3>
 
-            <div className="space-y-2 text-caption text-slate-300">
+            <div className="space-y-2 text-caption font-body text-[#9AA0BD]">
               <div className="flex justify-between">
                 <span>Số gói nhiệm vụ:</span>
-                <strong className="text-slate-100">{cartCalc.items.length}</strong>
+                <strong className="text-[#F3EFE6] font-num">{cartCalc.items.length}</strong>
               </div>
 
-              <div className="flex justify-between text-violet-300">
+              <div className="flex justify-between text-[#E8C27A]">
                 <span className="flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-400" />
+                  <Sparkles className="w-3 h-3 text-[#E8C27A]" />
                   <span>Tổng XP tiềm năng:</span>
                 </span>
-                <strong className="font-pixel text-amber-300">+{cartCalc.potentialXp} XP</strong>
+                <strong className="font-num text-[#E8C27A]">+{cartCalc.potentialXp} XP</strong>
               </div>
-              <p className="text-caption text-slate-500 italic">
+              <p className="text-caption text-[#9AA0BD] italic">
                 * Đây là XP tiềm năng bạn sẽ nhận được khi cày xong các nhiệm vụ, không phải XP cấp ngay lập tức.
               </p>
 
-              <div className="pt-2 border-t border-slate-700/60 flex justify-between">
+              <div className="pt-2 border-t-2 border-[#070A15] flex justify-between text-[#F3EFE6]">
                 <span>Tạm tính:</span>
-                <span className="font-pixel">{formatVnd(cartCalc.subtotal)}</span>
+                <span>{renderVnd(cartCalc.subtotal)}</span>
               </div>
 
               {cartCalc.discount > 0 && (
-                <div className="flex justify-between text-emerald-400">
+                <div className="flex justify-between text-[#34D3A0]">
                   <span>Giảm giá ({state.appliedCoupon}):</span>
-                  <span className="font-pixel">-{formatVnd(cartCalc.discount)}</span>
+                  <span>-{renderVnd(cartCalc.discount)}</span>
                 </div>
               )}
 
-              <div className="pt-3 border-t border-slate-700 flex justify-between text-base font-bold text-slate-100">
+              <div className="pt-3 border-t-2 border-[#070A15] flex justify-between text-base font-bold text-[#F3EFE6]">
                 <span>Tổng cộng Demo:</span>
-                <span className="text-amber-400 font-pixel text-lg">
-                  {formatVnd(cartCalc.total)}
+                <span className="text-[#E8C27A] text-lg">
+                  {renderVnd(cartCalc.total)}
                 </span>
               </div>
             </div>
@@ -208,11 +221,11 @@ export const CartPage: React.FC = () => {
       </div>
 
       {/* Mobile Sticky Bottom Summary Bar */}
-      <div className="md:hidden fixed bottom-16 left-0 right-0 z-30 p-3 bg-[#0D142B]/95 backdrop-blur-md border-t border-indigo-200/15 flex items-center justify-between gap-3 shadow-2xl">
+      <div className="md:hidden fixed bottom-16 left-0 right-0 z-30 p-3 bg-[#0A0E1B] border-t-[3px] border-[#070A15] flex items-center justify-between gap-3 shadow-[0_-4px_0_0_rgba(0,0,0,0.35)]">
         <div>
-          <div className="text-caption text-slate-400 font-pixel">Tổng cộng Demo</div>
-          <div className="text-base font-black text-amber-400 font-pixel">
-            {formatVnd(cartCalc.total)}
+          <div className="text-caption text-[#9AA0BD] font-body font-bold">Tổng cộng Demo</div>
+          <div className="text-base font-black text-[#E8C27A]">
+            {renderVnd(cartCalc.total)}
           </div>
         </div>
         <Link to="/checkout" className="flex-1 min-w-0">

@@ -50,10 +50,10 @@ export const ContactPage: React.FC = () => {
     <div className="space-y-12 max-w-4xl mx-auto py-4">
       {/* Title */}
       <div className="text-center space-y-3">
-        <h1 className="text-2xl sm:text-4xl font-black font-heading text-slate-100 uppercase">
+        <h1 className="text-2xl sm:text-4xl font-black font-heading text-[#F3EFE6] uppercase">
           Liên Hệ & Câu Hỏi Thường Gặp
         </h1>
-        <p className="text-caption sm:text-body text-slate-400 max-w-lg mx-auto">
+        <p className="text-caption sm:text-body font-body text-[#9AA0BD] max-w-lg mx-auto">
           Gửi phản hồi đóng góp cho nhóm phát triển hoặc xem các thắc mắc phổ biến về ứng dụng
         </p>
       </div>
@@ -61,20 +61,20 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* Contact Form */}
         <Card variant="surface" className="p-6 space-y-4">
-          <div className="flex items-center gap-2 pb-2 border-b border-slate-700/60">
-            <Mail className="w-5 h-5 text-violet-400" />
-            <h2 className="text-lg font-bold font-heading text-slate-100">
+          <div className="flex items-center gap-2 pb-2 border-b-2 border-[#070A15]">
+            <Mail className="w-5 h-5 text-[#E8C27A]" />
+            <h2 className="text-lg font-bold font-heading text-[#F3EFE6]">
               Gửi Tin Nhắn Phản Hồi
             </h2>
           </div>
 
-          <div className="p-3 bg-amber-950/30 border border-amber-500/30 rounded-xl text-caption text-amber-200">
+          <div className="p-3 bg-[#0A0E1B] border-2 border-[#E8C27A] rounded-[8px] text-caption font-body text-[#F3EFE6]">
             ℹ️ Lưu ý: Đây là bản demo, tin nhắn được lưu cục bộ trên thiết bị của bạn để mô phỏng tính năng và không gửi qua mạng.
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3" noValidate>
             <div className="space-y-1">
-              <label htmlFor="contact-name" className="text-caption font-semibold text-slate-300">
+              <label htmlFor="contact-name" className="text-caption font-body font-bold text-[#F3EFE6]">
                 Họ và tên *
               </label>
               <input
@@ -83,15 +83,15 @@ export const ContactPage: React.FC = () => {
                 value={name}
                 onChange={e => setName(e.target.value)}
                 aria-describedby={errors.name ? 'contact-name-err' : undefined}
-                className="w-full px-3.5 py-2 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 focus:outline-none focus:border-teal-400"
+                className="w-full h-[44px] px-3.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-caption sm:text-body font-body text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]"
               />
               {errors.name && (
-                <p id="contact-name-err" className="text-caption text-rose-400 font-medium">{errors.name}</p>
+                <p id="contact-name-err" className="text-caption text-[#FF8C6B] font-body font-medium">{errors.name}</p>
               )}
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="contact-email" className="text-caption font-semibold text-slate-300">
+              <label htmlFor="contact-email" className="text-caption font-body font-bold text-[#F3EFE6]">
                 Địa chỉ Email *
               </label>
               <input
@@ -100,15 +100,15 @@ export const ContactPage: React.FC = () => {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 aria-describedby={errors.email ? 'contact-email-err' : undefined}
-                className="w-full px-3.5 py-2 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 focus:outline-none focus:border-teal-400"
+                className="w-full h-[44px] px-3.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-caption sm:text-body font-body text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]"
               />
               {errors.email && (
-                <p id="contact-email-err" className="text-caption text-rose-400 font-medium">{errors.email}</p>
+                <p id="contact-email-err" className="text-caption text-[#FF8C6B] font-body font-medium">{errors.email}</p>
               )}
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="contact-subject" className="text-caption font-semibold text-slate-300">
+              <label htmlFor="contact-subject" className="text-caption font-body font-bold text-[#F3EFE6]">
                 Tiêu đề thư *
               </label>
               <input
@@ -117,15 +117,15 @@ export const ContactPage: React.FC = () => {
                 value={subject}
                 onChange={e => setSubject(e.target.value)}
                 aria-describedby={errors.subject ? 'contact-subject-err' : undefined}
-                className="w-full px-3.5 py-2 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 focus:outline-none focus:border-teal-400"
+                className="w-full h-[44px] px-3.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-caption sm:text-body font-body text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C]"
               />
               {errors.subject && (
-                <p id="contact-subject-err" className="text-caption text-rose-400 font-medium">{errors.subject}</p>
+                <p id="contact-subject-err" className="text-caption text-[#FF8C6B] font-body font-medium">{errors.subject}</p>
               )}
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="contact-message" className="text-caption font-semibold text-slate-300">
+              <label htmlFor="contact-message" className="text-caption font-body font-bold text-[#F3EFE6]">
                 Nội dung tin nhắn *
               </label>
               <textarea
@@ -134,15 +134,15 @@ export const ContactPage: React.FC = () => {
                 value={message}
                 onChange={e => setMessage(e.target.value)}
                 aria-describedby={errors.message ? 'contact-message-err' : undefined}
-                className="w-full px-3.5 py-2 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption sm:text-body text-slate-100 focus:outline-none focus:border-teal-400 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-caption sm:text-body font-body text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] resize-none"
               />
               {errors.message && (
-                <p id="contact-message-err" className="text-caption text-rose-400 font-medium">{errors.message}</p>
+                <p id="contact-message-err" className="text-caption text-[#FF8C6B] font-body font-medium">{errors.message}</p>
               )}
             </div>
 
             {isSuccess && (
-              <div className="p-3 bg-emerald-950/50 border border-emerald-500/50 rounded-xl text-caption text-emerald-300 flex items-center gap-2">
+              <div className="p-3 bg-[#070A15] border-2 border-[#34D3A0] rounded-[8px] text-caption font-body text-[#34D3A0] flex items-center gap-2">
                 <Check className="w-4 h-4 shrink-0" />
                 <span>Gửi phản hồi thành công! Cảm ơn bạn đã đóng góp cho dự án.</span>
               </div>
@@ -153,16 +153,16 @@ export const ContactPage: React.FC = () => {
             </Button>
           </form>
 
-          <div className="pt-2 border-t border-slate-700/60 text-caption text-slate-500 text-center">
+          <div className="pt-2 border-t-2 border-[#070A15] text-caption font-body text-[#9AA0BD] text-center">
             Email liên hệ hỗ trợ: {BRAND.contactEmail}
           </div>
         </Card>
 
         {/* 6 FAQ Accordion */}
         <div className="space-y-4">
-          <div className="flex items-center gap-2 pb-2 border-b border-slate-700/60">
-            <HelpCircle className="w-5 h-5 text-cyan-400" />
-            <h2 className="text-lg font-bold font-heading text-slate-100">
+          <div className="flex items-center gap-2 pb-2 border-b-2 border-[#070A15]">
+            <HelpCircle className="w-5 h-5 text-[#E8C27A]" />
+            <h2 className="text-lg font-bold font-heading text-[#F3EFE6]">
               Câu Hỏi Thường Gặp (FAQ)
             </h2>
           </div>
@@ -174,24 +174,24 @@ export const ContactPage: React.FC = () => {
                 <Card
                   key={idx}
                   variant="surface"
-                  className="transition-all overflow-hidden"
+                  className="transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => setExpandedFaqIndex(isOpen ? null : idx)}
-                    className="w-full p-4 flex items-center justify-between gap-3 text-left font-bold text-caption sm:text-body text-slate-200 hover:text-white cursor-pointer select-none"
+                    className="w-full p-4 flex items-center justify-between gap-3 text-left font-bold font-heading text-caption sm:text-body text-[#F3EFE6] hover:text-[#E8C27A] cursor-pointer select-none"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.question}</span>
                     {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-violet-400 shrink-0" />
+                      <ChevronUp className="w-4 h-4 text-[#E8C27A] shrink-0" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
+                      <ChevronDown className="w-4 h-4 text-[#9AA0BD] shrink-0" />
                     )}
                   </button>
 
                   {isOpen && (
-                    <div className="px-4 pb-4 pt-1 text-caption text-slate-300 leading-relaxed border-t border-slate-800 animate-fade-in">
+                    <div className="px-4 pb-4 pt-2 text-caption font-body text-[#9AA0BD] leading-relaxed border-t-2 border-[#070A15]">
                       {faq.answer}
                     </div>
                   )}

@@ -51,7 +51,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   };
 
   return (
-    <div className="app-shell min-h-screen bg-[#0B1124] text-slate-100 flex flex-col md:flex-row">
+    <div className="app-shell min-h-screen bg-[#0C1020] text-[#F3EFE6] flex flex-col md:flex-row">
       {/* Desktop Sidebar (Collapsible) */}
       <Sidebar isCollapsed={isSidebarCollapsed} onToggleCollapse={toggleSidebar} />
 

@@ -13,7 +13,7 @@ import { QUEST_PACKAGES } from '../data/questPackages.js';
 import { DAILY_QUESTS } from '../data/dailyQuests.js';
 import { CAMPUS_EVENTS } from '../data/events.js';
 import { resolveFocusTask } from '../domain/focusTask.js';
-import { getQuestThemeColors, getQuestSourceLabel, DAILY_QUEST_THEME, hexToRgbString } from '../domain/themeColors.js';
+import { getQuestThemeColors, getQuestSourceLabel, DAILY_QUEST_THEME, hexToRgbString, getCategorySlug, CATEGORY_HEX, isAsciiDisplay } from '../domain/themeColors.js';
 
 export const QuestsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -399,6 +399,7 @@ export const QuestsPage: React.FC = () => {
     const groups: Array<{
       key: string;
       label: string;
+      categorySlug: string;
       accentColor: string;
       rgb: string;
       completedCount: number;
@@ -412,6 +413,7 @@ export const QuestsPage: React.FC = () => {
         groups.push({
           key: 'daily',
           label: 'Daily',
+          categorySlug: 'daily',
           accentColor: DAILY_QUEST_THEME.accentColor,
           rgb: DAILY_QUEST_THEME.rgb,
           completedCount: dailyStatus.completedCount,
@@ -426,11 +428,14 @@ export const QuestsPage: React.FC = () => {
         q => q.source === 'package' && q.packageId === p.pkg.id
       );
       if (pkgItems.length > 0) {
+        const slug = getCategorySlug(p.pkg.category);
+        const catHex = CATEGORY_HEX[slug];
         groups.push({
           key: p.pkg.id,
           label: getQuestSourceLabel({ source: 'package', packageId: p.pkg.id }) || p.pkg.title,
-          accentColor: p.pkg.accentColor,
-          rgb: hexToRgbString(p.pkg.accentColor),
+          categorySlug: slug,
+          accentColor: catHex,
+          rgb: hexToRgbString(catHex),
           completedCount: p.completedTasksCount,
           totalCount: p.totalTasksCount,
           quests: pkgItems,
@@ -618,17 +623,17 @@ export const QuestsPage: React.FC = () => {
       {/* Title & Tabs Bar */}
       <div className="quest-heading flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-black font-heading text-slate-100 flex items-center gap-2">
-            <Compass className="w-6 h-6 text-violet-400" />
-            <span>Nhiệm Vụ (Quests)</span>
+          <h1 className="text-2xl sm:text-3xl font-black font-heading text-[#F3EFE6] flex items-center gap-2">
+            <Compass className="w-6 h-6 text-[#E8C27A]" />
+            <span>Nhiệm Vụ (<span className="font-display">Quests</span>)</span>
           </h1>
-          <p className="text-caption sm:text-body text-slate-400 mt-1">
+          <p className="text-caption sm:text-body text-[#9AA0BD] mt-1">
             Chinh phục thử thách, tích lũy XP và nâng cấp bản thân mỗi ngày
           </p>
         </div>
 
         {/* Tab switchers */}
-        <div ref={tabsRef} aria-label="Danh sách nhiệm vụ" className="flex items-center gap-1.5 p-1 rounded-2xl bg-[#131D38] border border-indigo-200/18 quest-tabs">
+        <div ref={tabsRef} aria-label="Danh sách nhiệm vụ" className="flex items-center gap-1.5 p-1.5 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] quest-tabs">
           {[
             { id: 'daily', label: 'Daily', count: dailyStatus.totalCount - dailyStatus.completedCount },
             { id: 'active', label: 'Đang làm', count: activeCount },
@@ -639,21 +644,17 @@ export const QuestsPage: React.FC = () => {
               key={t.id}
               aria-current={currentTab === t.id ? 'page' : undefined}
               onClick={() => setTab(t.id)}
-              className={`px-3.5 py-2 rounded-xl text-caption font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer select-none flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 rounded-[6px] border-2 text-caption font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer select-none flex items-center gap-1.5 ${
+                isAsciiDisplay(t.label) ? 'font-display' : 'font-body'
+              } ${
                 currentTab === t.id
-                  ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-md'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                  ? 'bg-[#E8C27A] text-[#070A15] border-[#070A15]'
+                  : 'bg-[#161B33] text-[#F3EFE6] border-[#070A15] hover:bg-[#1F2650]'
               }`}
             >
               <span>{t.label}</span>
               {typeof t.count === 'number' && t.count > 0 && (
-                <span className={`px-1.5 py-0.5 rounded-full text-caption font-pixel leading-none ${
-                  currentTab === t.id
-                    ? 'bg-white/20 text-white'
-                    : t.id === 'active'
-                    ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
-                    : 'bg-slate-700/60 text-slate-300'
-                }`}>
+                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#070A15] text-[#E8C27A] border border-[#070A15] text-[11px] font-num leading-none">
                   {t.count}
                 </span>
               )}
@@ -665,13 +666,13 @@ export const QuestsPage: React.FC = () => {
       {/* Search & Filter Bar */}
       <div className="flex items-center gap-2.5">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#9AA0BD] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={e => setQuery(e.target.value)}
             placeholder="Tìm kiếm nhiệm vụ, danh mục, từ khóa..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 focus:border-teal-400 text-caption sm:text-body text-slate-100 placeholder:text-slate-500 focus:outline-none"
+            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] text-caption sm:text-body text-[#F3EFE6] placeholder:text-[#9AA0BD] focus:outline-none"
           />
         </div>
 
@@ -680,7 +681,7 @@ export const QuestsPage: React.FC = () => {
           <select
             value={filterCategory}
             onChange={e => setCategory(e.target.value)}
-            className="px-3 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption text-slate-200 focus:outline-none focus:border-teal-400 cursor-pointer max-w-[200px]"
+            className="min-h-[44px] px-3 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] cursor-pointer max-w-[200px]"
           >
             <option value="all">Tất cả danh mục ({rawQuests.length})</option>
             {availableCategories.map(c => (
@@ -693,7 +694,7 @@ export const QuestsPage: React.FC = () => {
           <select
             value={filterDifficulty}
             onChange={e => setDifficulty(e.target.value)}
-            className="px-3 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption text-slate-200 focus:outline-none focus:border-teal-400 cursor-pointer"
+            className="min-h-[44px] px-3 py-2.5 rounded-[6px] bg-[#161B33] border-2 border-[#070A15] text-caption text-[#F3EFE6] focus:outline-none focus:border-[#E8C27A] focus:shadow-[0_0_0_2px_#8F6F2C] cursor-pointer"
           >
             <option value="all">Tất cả độ khó</option>
             {availableDifficulties.length > 0 ? (
@@ -717,7 +718,7 @@ export const QuestsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsFilterSheetOpen(true)}
-          className="sm:hidden p-2.5 rounded-xl bg-[#131D38] border border-indigo-200/20 text-slate-300 hover:text-white"
+          className="sm:hidden min-w-[44px] min-h-[44px] p-2.5 rounded-[8px] bg-[#161B33] border-2 border-[#070A15] text-[#F3EFE6] hover:border-[#E8C27A] flex items-center justify-center cursor-pointer"
           aria-label="Mở bộ lọc"
         >
           <SlidersHorizontal className="w-5 h-5" />
@@ -726,19 +727,19 @@ export const QuestsPage: React.FC = () => {
 
       {/* Summary indicator */}
       {displayedQuests.length > 0 && (
-        <div className="flex items-center justify-between text-caption text-slate-400 px-1">
+        <div className="flex items-center justify-between text-caption text-[#9AA0BD] px-1">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-indigo-400" />
-              <span>Cần làm: <strong className="text-slate-200">{pendingQuests.length}</strong></span>
+              <span className="w-2 h-2 rounded-[2px] bg-[#E8C27A]" />
+              <span>Cần làm: <strong className="font-num text-[#F3EFE6]">{pendingQuests.length}</strong></span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Đã xong: <strong className="text-emerald-300">{completedQuests.length}</strong></span>
+              <span className="w-2 h-2 rounded-[2px] bg-[#34D3A0]" />
+              <span>Đã xong: <strong className="font-num text-[#34D3A0]">{completedQuests.length}</strong></span>
             </span>
           </div>
           {!isGroupedTab && (
-            <span className="text-caption text-slate-500 hidden sm:inline font-pixel">
+            <span className="text-caption text-[#9AA0BD] hidden sm:inline font-body font-semibold">
               Chưa xong ở trên • Đã xong ở dưới
             </span>
           )}
@@ -747,10 +748,10 @@ export const QuestsPage: React.FC = () => {
 
       {/* Quest Cards Grid */}
       {displayedQuests.length === 0 ? (
-        <div className="p-6 sm:p-12 text-center rounded-2xl bg-[#131D38]/65 border border-dashed border-indigo-200/20 space-y-3">
-          <Compass className="w-10 h-10 text-slate-500 mx-auto" />
-          <h3 className="text-base font-bold text-slate-300">Không tìm thấy nhiệm vụ phù hợp</h3>
-          <p className="text-caption text-slate-400 max-w-sm mx-auto">
+        <div className="pixel-frame p-6 sm:p-12 text-center bg-[#161B33] border-dashed border-[#8E93AD] space-y-3">
+          <Compass className="w-10 h-10 text-[#8E93AD] mx-auto" />
+          <h3 className="text-base font-bold text-[#F3EFE6]">Không tìm thấy nhiệm vụ phù hợp</h3>
+          <p className="text-caption text-[#9AA0BD] max-w-sm mx-auto">
             Hãy thử xóa bộ lọc tìm kiếm hoặc chuyển sang tab khác để tiếp tục cày nhiệm vụ.
           </p>
           {(searchQuery || filterCategory !== 'all' || filterDifficulty !== 'all') && (
@@ -773,31 +774,30 @@ export const QuestsPage: React.FC = () => {
             <section
               key={group.key}
               id={`pkg-group-${group.key}`}
+              data-category={group.categorySlug}
               className={`quest-group${highlightedPkgId === group.key ? ' is-highlighted' : ''}`}
               style={{ '--group-rgb': group.rgb } as React.CSSProperties}
               aria-label={group.label}
             >
-              <div className="quest-group-header">
+              <div className="quest-group-header" data-category={group.categorySlug}>
                 <h2
-                  className="inline-flex items-center gap-2 min-w-0 max-w-[calc(100%-28px)] text-caption sm:text-body font-bold leading-snug"
+                  className={`inline-flex items-center gap-2 min-w-0 max-w-[calc(100%-28px)] text-caption sm:text-body font-bold leading-snug ${isAsciiDisplay(group.label) ? 'font-display' : 'font-heading'}`}
                   style={{ color: group.accentColor }}
                 >
                   <span
                     aria-hidden="true"
-                    className="w-2 h-2 rounded-full shrink-0"
+                    className="w-2.5 h-2.5 rounded-[2px] shrink-0"
                     style={{ backgroundColor: group.accentColor }}
                   />
                   <span className="truncate">{group.label}</span>
-                  <span className="shrink-0 font-pixel tabular-nums">
+                  <span className="shrink-0 font-num tabular-nums text-[11px]">
                     · {group.completedCount}/{group.totalCount}
                   </span>
                 </h2>
                 <span
                   aria-hidden="true"
-                  className="flex-1 min-w-[16px] h-px"
-                  style={{
-                    background: `linear-gradient(90deg, rgba(${group.rgb}, 0.45), rgba(${group.rgb}, 0.08))`,
-                  }}
+                  className="flex-1 min-w-[16px] h-[2px]"
+                  style={{ backgroundColor: group.accentColor, opacity: 0.45 }}
                 />
               </div>
 
@@ -813,9 +813,9 @@ export const QuestsPage: React.FC = () => {
           {pendingQuests.length > 0 && (
             <div className="space-y-3">
               {completedQuests.length > 0 && (
-                <div className="flex items-center gap-2 text-caption font-pixel uppercase tracking-wider text-violet-300 px-1">
-                  <Clock className="w-3.5 h-3.5 text-violet-400" />
-                  <span>Nhiệm Vụ Chưa Hoàn Thành ({pendingQuests.length})</span>
+                <div className="flex items-center gap-2 text-caption font-body font-bold uppercase tracking-wider text-[#E8C27A] px-1">
+                  <Clock className="w-3.5 h-3.5 text-[#E8C27A]" />
+                  <span>Nhiệm Vụ Chưa Hoàn Thành (<span className="font-num">{pendingQuests.length}</span>)</span>
                 </div>
               )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -828,12 +828,12 @@ export const QuestsPage: React.FC = () => {
           {completedQuests.length > 0 && (
             <div className="space-y-3">
               {pendingQuests.length > 0 && (
-                <div className="pt-4 border-t border-slate-700/60 flex items-center justify-between px-1">
-                  <div className="flex items-center gap-2 text-caption font-pixel uppercase tracking-wider text-emerald-400">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Nhiệm Vụ Đã Xong ({completedQuests.length})</span>
+                <div className="pt-4 border-t-2 border-[#070A15] flex items-center justify-between px-1">
+                  <div className="flex items-center gap-2 text-caption font-body font-bold uppercase tracking-wider text-[#34D3A0]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#34D3A0]" />
+                    <span>Nhiệm Vụ Đã Xong (<span className="font-num">{completedQuests.length}</span>)</span>
                   </div>
-                  <span className="text-caption text-slate-500 font-pixel">Hoàn thành</span>
+                  <span className="text-caption text-[#9AA0BD] font-bold">Hoàn thành</span>
                 </div>
               )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -847,28 +847,28 @@ export const QuestsPage: React.FC = () => {
       {/* Mobile Filter Sheet Modal */}
       {isFilterSheetOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-sm sm:hidden"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#070A15]/85 sm:hidden"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full bg-[#131D38] border-t border-indigo-200/20 rounded-t-3xl p-6 space-y-4 max-h-[85dvh] pb-[max(24px,env(safe-area-inset-bottom))] overflow-y-auto">
-            <div className="flex items-center justify-between pb-2 border-b border-indigo-200/15">
-              <h3 className="font-bold text-base text-slate-100">Bộ Lọc Nhiệm Vụ</h3>
+          <div className="w-full bg-[#161B33] border-t-[3px] border-[#070A15] rounded-t-[10px] p-6 space-y-4 max-h-[85dvh] pb-[max(24px,env(safe-area-inset-bottom))] overflow-y-auto shadow-[0_-4px_0_0_rgba(0,0,0,0.35)]">
+            <div className="flex items-center justify-between pb-2 border-b-2 border-[#070A15]">
+              <h3 className="font-bold text-base text-[#F3EFE6]">Bộ Lọc Nhiệm Vụ</h3>
               <button
                 type="button"
                 onClick={() => setIsFilterSheetOpen(false)}
-                className="text-caption text-teal-300 font-bold"
+                className="text-caption text-[#E8C27A] font-bold cursor-pointer"
               >
                 Xong
               </button>
             </div>
 
             <div className="space-y-2">
-              <label className="text-caption font-bold uppercase text-slate-400">Danh mục:</label>
+              <label className="text-caption font-bold uppercase text-[#9AA0BD]">Danh mục:</label>
               <select
                 value={filterCategory}
                 onChange={e => setCategory(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption text-slate-200"
+                className="w-full min-h-[44px] px-3 py-2.5 rounded-[6px] bg-[#1F2650] border-2 border-[#070A15] text-caption text-[#F3EFE6] focus:border-[#E8C27A]"
               >
                 <option value="all">Tất cả danh mục ({rawQuests.length})</option>
                 {availableCategories.map(c => (
@@ -880,11 +880,11 @@ export const QuestsPage: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-caption font-bold uppercase text-slate-400">Độ khó:</label>
+              <label className="text-caption font-bold uppercase text-[#9AA0BD]">Độ khó:</label>
               <select
                 value={filterDifficulty}
                 onChange={e => setDifficulty(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#0D152C] border border-indigo-200/20 text-caption text-slate-200"
+                className="w-full min-h-[44px] px-3 py-2.5 rounded-[6px] bg-[#1F2650] border-2 border-[#070A15] text-caption text-[#F3EFE6] focus:border-[#E8C27A]"
               >
                 <option value="all">Tất cả độ khó</option>
                 {availableDifficulties.length > 0 ? (

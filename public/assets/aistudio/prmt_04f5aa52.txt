@@ -1,0 +1,127 @@
+# NHIỆM VỤ: Restyle toàn bộ web "Solo Leveling" sang phong cách "Midnight & Champagne – Soft Pixel"
+
+## 0. Nguyên tắc tối thượng (ĐỌC TRƯỚC KHI LÀM)
+Đây là task THUẦN VỀ GIAO DIỆN (CSS/theme/style). Chỉ thay đổi: FONT, KHUNG, NỀN, MÀU.
+KHÔNG được thay đổi:
+- Logic nghiệp vụ, state, API call, routing, hook, store, phân quyền, tính XP/level/streak, giỏ hàng, mua gói, mở khóa quest, thêm nhiệm vụ, bộ đếm thời gian.
+- Cấu trúc trang, thứ tự và nội dung các section, text hiển thị, tên class/id/data-attribute mà JS hoặc test đang dùng.
+- Mọi hình ảnh/asset (avatar, sprite nhân vật, icon gói quest, logo, ảnh bản đồ): không thay, thêm, xoá, resize, đổi filter. Giữ `image-rendering: pixelated` nếu đang có. Icon dạng thư viện (lucide/heroicons...) giữ nguyên, chỉ được đổi màu qua `currentColor`.
+Nếu buộc phải sửa JSX/HTML (ví dụ thêm `data-category` để gán màu danh mục), chỉ được THÊM class/attribute, không đổi cấu trúc DOM hay hành vi. Không chắc → KHÔNG làm, ghi vào "Cần xác nhận".
+
+## 1. Hiện trạng (cần bỏ) → Đích (cần đạt)
+| Yếu tố | Hiện tại | Đích |
+|---|---|---|
+| Nền | Xanh navy + vầng sáng tím/teal, gradient lớn ở card hero | Nền phẳng xanh đêm + họa tiết chấm pixel rất nhẹ, không vầng sáng |
+| Card/khung | Bo 20–28px, viền mờ, glow xanh/tím, bóng blur | Bo nhẹ 6–10px, viền CỨNG 3px, bóng đổ CỨNG không blur |
+| Nút chính | Gradient tím-indigo, glow | Vàng champagne phẳng, viền ink, bóng cứng, nhấn xuống khi click |
+| Nút "Thêm nhiệm vụ mới", "Bắt đầu" | Gradient teal→xanh dương | Vàng champagne (cùng kiểu nút chính) |
+| Chữ nhấn/logo | Gradient chữ (tím→xanh, xanh→vàng) | Bỏ gradient chữ; dùng màu phẳng --gold hoặc --text |
+| Font | Sans hiện đại cho mọi thứ | 3 lớp font: pixel display + pixel số + sans tròn cho thân bài |
+| Pill/badge | Bo tròn hoàn toàn (999px) | Bo --radius-xs (4px), viền cứng 2px |
+| Viền quest card | Cùng một màu xanh lá glow | Viền cứng theo MÀU DANH MỤC |
+| Thanh tiến độ/XP | Thanh gradient mượt | Thanh CHIA Ô (segmented), fill phẳng |
+| Tab | Segmented bo tròn, tab active tím gradient | Tab dạng khung pixel, tab active vàng champagne |
+
+## 2. Quy trình bắt buộc
+1. Khảo sát trước, chưa sửa: tìm hệ thống style (Tailwind config / CSS variables / styled-components / SCSS / UI library như shadcn, MUI...). Liệt kê file global style, theme, và component dùng chung (Sidebar, Header, Card, Button, Tabs, Badge, Input/Select, ProgressBar, Modal, Toast).
+2. Báo cáo ngắn kế hoạch: file nào sửa, vì sao. Ưu tiên sửa ở LỚP TOKEN và component dùng chung để đổi đồng bộ, KHÔNG vá rải rác từng trang.
+3. Thực hiện theo thứ tự (mỗi bước một commit riêng): token → font → nền → khung & nút → màu danh mục → thanh XP chia ô → đồng bộ từng trang.
+4. Chạy lint/typecheck/build/test hiện có; không làm hỏng test đang pass.
+5. Tự kiểm tra theo checklist mục 9 trên TẤT CẢ trang và trạng thái (hover, active, disabled, focus, empty/loading/error, modal, toast).
+
+## 3. Design tokens (khai báo một lần ở :root/theme; map về token sẵn có nếu đã tồn tại)
+```css
+:root{
+  /* Nền & khung */
+  --bg:#0C1020;  --bg-sidebar:#0A0E1B;  --panel:#161B33;  --panel-2:#1F2650;
+  --ink:#070A15; --text:#F3EFE6;  --muted:#9AA0BD;  --lock:#8E93AD;
+
+  /* Màu vai trò */
+  --gold:#E8C27A;   --gold-deep:#8F6F2C;   /* CTA chính, giá tiền, XP số, viền hero */
+  --green:#34D3A0;  --coral:#FF8C6B;  --sky:#62B6F7;  --violet:#A99BFF;
+
+  /* MÀU THEO DANH MỤC */
+  --cat-health:#34D3A0;      --cat-lifestyle:#FF8C6B;   --cat-code:#62B6F7;
+  --cat-learning:#A99BFF;    --cat-university:#2DD4E6;  --cat-productivity:#FF6B81;
+  --cat-growth:#E879D9;      --cat-daily:#E8C27A;       --cat-academic:#2DD4E6;
+  --cat-default:#E8C27A;
+
+  /* Hình khối */
+  --radius-xs:4px; --radius-sm:6px; --radius-md:8px; --radius-lg:10px;
+  --shadow-hard:4px 6px 0 0 rgba(0,0,0,.35);
+}
+```
+Màu danh mục: map từ tên/slug danh mục ĐÃ CÓ trong dữ liệu sang `data-category` (Academic, Personal Growth, Health, Daily Life, Health & Habits, Lifestyle & Balance, Code & Technology, Learning & Knowledge, University & AI, Productivity & Planning...). Danh mục không khớp → --cat-default. Không đổi dữ liệu. Màu không phải cách duy nhất truyền thông tin: giữ nhãn chữ. Nếu màu danh mục không đủ tương phản (AA) khi dùng làm chữ nhỏ trên --panel, chỉ dùng cho viền/nền huy hiệu và để chữ là --text.
+
+## 4. Font chữ (3 lớp)
+- `--font-display`: "Pixelify Sans" → tiêu đề trang/section/card hero, tên quest, tên gói, tên nhân vật, nhãn tab, nhãn nút, tên menu sidebar, chữ thương hiệu "SOLO LEVELING".
+- `--font-num`: "Press Start 2P" → CHỈ số và chữ Latin ngắn: `+25 XP`, `0 XP`, `LV.1`, `Level: 1`, `0%`, `0/7`, giá tiền, số streak, đếm ngược.
+- `--font-body`: "Nunito" (fallback "Be Vietnam Pro", system-ui, sans-serif) → đoạn mô tả, input, select, bảng, tooltip, nội dung dài.
+Quy tắc:
+- Font pixel KHÔNG chắc hỗ trợ đủ dấu tiếng Việt. Kiểm tra THỰC TẾ mọi chuỗi có dấu (ví dụ "Tổng quan", "Nhiệm Vụ", "Bắt đầu", "Chưa bắt đầu", "Hôm nay bạn đã xong 0/7 nhiệm vụ"). Chuỗi nào vỡ/mất dấu/lẫn font lạ → chuyển chuỗi đó sang --font-body weight 800. Không được để mất dấu.
+- Không in câu dài/đoạn mô tả bằng font pixel.
+- Cỡ tối thiểu: nhãn nhỏ 12px (letter-spacing nhẹ), thân bài 14px. Hero H1: giữ cấu trúc 3 dòng, dùng --font-display, `clamp(36px,6vw,60px)`; dòng nhấn ("BETTER?") dùng màu phẳng --gold, KHÔNG gradient chữ.
+- Load font `display=swap`, preconnect, chỉ tải weight cần.
+
+## 5. Nền
+- `body` nền --bg, kèm họa tiết chấm: `radial-gradient(color-mix(in srgb,var(--muted) 30%,transparent) 1px,transparent 1px)`, `background-size:24px 24px`. Tìm và XOÁ các vầng sáng radial tím/teal, gradient lớn ở nền trang và nền card hero.
+- Card hero lớn (landing/chào mừng): nền --panel phẳng (không gradient), viền 3px --gold, bo --radius-lg.
+- Sidebar & header: nền --bg-sidebar, ngăn cách bằng viền cứng 2–3px --ink, không blur/backdrop-filter.
+- Menu sidebar ACTIVE: nền --panel-2, viền cứng 2px --gold, chữ --text, giữ chevron; hover nền --panel-2. Nhãn nhóm ("KHU CHƠI GAME", "THÔNG TIN") 12px, --muted, letter-spacing rộng.
+- Thanh cuộn: mảnh, màu --panel-2/--gold-deep.
+
+## 6. Khung & nút (Soft Pixel)
+Tạo class/mixin dùng chung `.pixel-frame` (Tailwind: @apply/plugin):
+```css
+.pixel-frame{
+  --frame-color: var(--ink);
+  background: var(--panel);
+  border: 3px solid var(--frame-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);       /* cứng, KHÔNG blur */
+}
+```
+- Thành phần nhỏ (badge, input, tab, nút icon) dùng viền 2px, bóng `2px 3px 0 rgba(0,0,0,.35)`.
+- Áp dụng lên: card thường, card hero, quest card, card thống kê "Nhìn lại sự tiến bộ", thẻ nhân vật đồng hành, thẻ gói quest, thẻ sự kiện, thành tựu, modal, dropdown, tooltip, toast, input/search/select.
+- XOÁ toàn bộ: `box-shadow`/`drop-shadow` có blur & glow, `backdrop-filter`, `rounded-2xl/3xl/full` trên card/nút/panel, viền `rgba(...)` mờ. Không bo > 12px (trừ avatar tròn sẵn có).
+- Quest card: `--frame-color` = màu danh mục (qua `data-category`); trạng thái "Chưa xong" giữ viền màu danh mục; quest khóa: viền --lock + overlay scanline `repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)` với `pointer-events:none`, giữ nguyên trạng thái disabled.
+- Hover card: nhích lên 2px (`transform`), transition ≤ 150ms.
+- Khung ảnh sprite (ô chứa nhân vật/icon): bo --radius-md, viền 2px, nền --panel-2; KHÔNG bo/crop/filter chính tấm ảnh. Đảm bảo `overflow:hidden` không cắt bóng cứng hay outline focus.
+- Pill/badge ("Daily", độ khó Easy/Normal, "+25 XP", "Chưa bắt đầu"): bo --radius-xs, viền cứng 2px; Daily = màu --cat-daily; Easy = --green; Normal = --sky; Hard = --coral; Epic = --violet; pill XP = nền --ink, chữ --gold, font --font-num; pill trạng thái nền --panel-2, chữ --muted.
+- Tab (Daily / Đang làm / Gói Quest / Lịch sử): mỗi tab là khung pixel nhỏ (viền 2px, bo --radius-sm); tab ACTIVE nền --gold, chữ --ink; badge đếm là pill nền --ink chữ --gold.
+- Nút chính (Bắt Đầu Hành Trình, Bắt đầu, Thêm nhiệm vụ mới, Thêm Vào Giỏ, Tham gia sự kiện, Khám phá...): nền --gold phẳng, chữ --ink, viền 3px --ink, bo --radius-md, bóng cứng `0 4px 0 0 var(--gold-deep)`; `:active` → `translateY(4px)` và bỏ bóng; `:focus-visible` outline 3px --sky offset 2px. Nút "Thêm nhiệm vụ mới" giữ full-width như hiện tại.
+- Nút phụ ("Xem Quest Packages", "Chi tiết", "Xem toàn bộ"): nền trong suốt, viền 2–3px --muted, chữ --text, hover nền --panel-2; `white-space:nowrap` với nhãn ngắn, KHÔNG để xuống 2–3 dòng (ví dụ "Xem Quest Packages", "Bắt Đầu Hành Trình" hiện đang xuống dòng: sửa bằng padding/width bằng CSS, không đổi nội dung).
+- Nút icon (giỏ, chia sẻ, thu gọn sidebar): 40×40, bo --radius-md, viền 2px --ink, nền --panel; badge số trên giỏ: ô vuông nhỏ nền --coral chữ --ink.
+- Disabled / "Đã Trong Giỏ": nền --panel-2, chữ --muted, không bóng, `cursor:not-allowed`. Giữ nguyên logic.
+- Input/Search/Select: cao 44px, nền --panel, viền 2px --ink, bo --radius-sm, focus viền --gold + `box-shadow:0 0 0 2px var(--gold-deep)` (không glow mờ), placeholder --muted.
+
+## 7. Thanh tiến độ/XP (thuần hiển thị, giữ nguyên giá trị & logic)
+Áp dụng cho: tiến độ hôm nay (0/7), level/XP, tiến độ gói quest, thanh nhỏ ở user card dưới sidebar.
+- Khung ngoài: viền 2px --ink, nền --ink, bo --radius-xs, padding 3px.
+- Chia ô: dùng mask/`repeating-linear-gradient` (ví dụ ô 12px rộng, khe 3px) phủ lên thanh hiện có, HOẶC render N ô từ cùng giá trị phần trăm. Fill phẳng --green (tiến độ ngày, level) hoặc màu danh mục (gói quest); ô trống --panel-2. Bỏ gradient mượt, bỏ glow. Transition width `steps()` hoặc ≤ 300ms.
+
+## 8. Các trang cần rà
+Landing/Hero, Tổng quan (card chào mừng, việc cần làm hôm nay, nhìn lại sự tiến bộ), Campus Map & TKB, Quests (Daily/Đang làm/Gói Quest/Lịch sử, thanh tìm kiếm, bộ lọc), Events & Thi, Quest Packages (cửa hàng), Nhân vật, Thành Tựu, Hồ Sơ, Về Dự Án, Liên Hệ & FAQ, giỏ hàng, modal, toast, trạng thái empty/loading/error. Tất cả dùng chung token/component ở trên; tìm toàn repo và thay mọi màu hard-code cũ (tím `#8B5CF6/#7C3AED/#6366F1`, gradient tím/teal/xanh dương, vàng chói, `rgba` viền mờ, glow) bằng token mới.
+Chuyển động: chỉ hiệu ứng nhỏ (nảy/nhấn xuống), `steps()` hoặc ≤ 200ms, tắt khi `prefers-reduced-motion: reduce`.
+Responsive: kiểm tra 360 / 768 / 1280px, không thanh cuộn ngang; giữ nguyên breakpoint lưới hiện có.
+
+## 9. Việc KHÔNG làm
+- Không thêm/đổi/xoá hình ảnh, icon, sprite, avatar, logo, ảnh gói quest.
+- Không thêm thư viện lớn (chỉ thêm Google Fonts nếu chưa có).
+- Không refactor logic, không đổi tên component/props/route, không đổi text, không đổi layout/thứ tự khối.
+- Không đụng backend/database/cấu hình build (ngoài khai báo font).
+- Không "tiện tay" sửa lỗi/tính năng khác; nếu thấy chỉ ghi vào báo cáo.
+
+## 10. Checklist nghiệm thu (tự kiểm tra, báo cáo từng dòng)
+- [ ] Mọi chức năng cũ hoạt động như trước: thêm nhiệm vụ, bắt đầu/hoàn thành quest, tab, lọc, tìm kiếm, giỏ hàng ("Đã Trong Giỏ" vẫn disabled), điều hướng, bản đồ, hồ sơ.
+- [ ] `git diff --stat` không có file ảnh/asset nào.
+- [ ] Không còn gradient tím/teal, glow, blur, `backdrop-filter`, bo > 12px trên card/nút/panel, gradient chữ (kèm kết quả grep).
+- [ ] Tiếng Việt có dấu hiển thị đúng ở cả 3 font; nút không xuống dòng bất thường.
+- [ ] Màu danh mục đúng bảng mục 3 và nhất quán trên mọi trang.
+- [ ] Thanh tiến độ dạng chia ô, giá trị hiển thị đúng như trước.
+- [ ] Tương phản AA, focus-visible, reduced-motion.
+- [ ] Không cuộn ngang ở 360/768/1280px.
+- [ ] Build, lint, typecheck, test đều pass.
+
+## 11. Báo cáo cuối
+(1) Danh sách file đã sửa và lý do, (2) mô tả trước/sau của Tổng quan, Quests, Quest Packages, Campus Map, (3) mục "Cần xác nhận" cho thay đổi không chắc có ảnh hưởng tính năng, (4) lỗi khác phát hiện nhưng KHÔNG tự sửa.
