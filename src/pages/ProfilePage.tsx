@@ -22,12 +22,14 @@ import {
 } from 'lucide-react';
 import { validateCharacterName, sanitizeCharacterInput } from '../domain/character.js';
 import { ResetDataModal } from '../components/ui/ResetDataModal.js';
+import { useDecorEnabled } from '../decor/config.js';
 
 export const ProfilePage: React.FC = () => {
   const { state, dispatch, now, advanceDateByDays } = useGame();
   const levelProg = selectLevelProgress(state);
   const streak = selectStreak(state, now);
   const totalXp = selectTotalXp(state);
+  const [decorEnabled, setDecorEnabled] = useDecorEnabled();
 
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [isCharModalOpen, setIsCharModalOpen] = useState(false);
@@ -279,6 +281,28 @@ export const ProfilePage: React.FC = () => {
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Decorative Background Toggle */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-2 border-[#070A15]">
+          <div className="min-w-0">
+            <div className="text-caption font-bold font-body text-[#F3EFE6]">
+              Nền trang trí:
+            </div>
+            <p className="text-caption text-[#9AA0BD] font-body">
+              Cảnh đêm pixel, đồ dùng sinh viên ngẫu nhiên và hiệu ứng hạt khi nhấn.
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            size="sm"
+            type="button"
+            aria-pressed={decorEnabled}
+            onClick={() => setDecorEnabled(!decorEnabled)}
+            className="whitespace-nowrap shrink-0"
+          >
+            Nền trang trí: {decorEnabled ? 'Bật' : 'Tắt'}
+          </Button>
         </div>
 
         {/* DEV Time Travel & Testing Tool */}

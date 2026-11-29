@@ -1146,7 +1146,8 @@ main p {
   max-width: 100%;
 }
 
-.quest-tabs {
+.quest-tabs,
+.quest-heading .quest-tabs {
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -1159,14 +1160,16 @@ main p {
   scrollbar-color: var(--gold-deep) transparent;
 }
 
-.quest-tabs > button {
-  flex: 0 0 auto;
+.quest-tabs > button,
+.quest-heading .quest-tabs > button {
+  flex: 1 0 auto;
   white-space: nowrap;
-  min-height: 44px;
+  min-height: 46px;
 }
 
 @media (min-width: 1024px) {
-  .quest-tabs {
+  .quest-tabs,
+  .quest-heading .quest-tabs {
     width: max-content;
     flex-shrink: 0;
   }

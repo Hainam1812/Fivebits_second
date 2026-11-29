@@ -68,6 +68,23 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
   );
   const [viewMode, setViewMode] = useState<'map' | 'list' | 'assignments' | 'timetable'>(initialView);
   const [selectedQuest, setSelectedQuest] = useState<any | null>(null);
+  const [isMobile, setIsMobile] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(max-width: 767px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    if (mq.addEventListener) {
+      mq.addEventListener('change', update);
+      return () => mq.removeEventListener('change', update);
+    }
+    mq.addListener(update);
+    return () => mq.removeListener(update);
+  }, []);
 
   // Map Zoom & Pan State & Controls
   const [zoom, setZoom] = useState<number>(1);
@@ -638,110 +655,114 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
                     aria-label={`${loc.name}, cấp thân quen ${level}, ${unfinished} nhiệm vụ chưa làm`}
                     onKeyDown={e => e.key === 'Enter' && handleLocationClick(loc.id, loc.x, loc.y)}
                   >
-                    {/* Hotspot Pulse */}
-                    {isHot && (
-                      <circle
-                        cx="0"
-                        cy="0"
-                        r="34"
-                        fill="none"
-                        stroke="#06B6D4"
-                        strokeWidth="2"
-                        className="animate-ping opacity-60"
-                      />
-                    )}
-
-                    {/* Building Base Background */}
-                    <rect
-                      x="-26"
-                      y="-26"
-                      width="52"
-                      height="52"
-                      rx="16"
-                      fill={isSelected ? '#1E2952' : '#0D152C'}
-                    />
-
-                    {/* Building Inner Avatar - Zoomed in to bleed completely and fill entire pin frame */}
-                    <g clipPath={`url(#${buildingPinClipId})`}>
-                      {loc.avatarFile ? (
-                        <image
-                          href={getAvatarUrl(loc.avatarFile)}
-                          x="-38"
-                          y="-38"
-                          width="76"
-                          height="76"
-                          preserveAspectRatio="xMidYMid slice"
-                          className="pixelated pointer-events-none select-none"
+                    <g transform={isMobile ? 'scale(1.4)' : undefined}>
+                      {/* Hotspot Pulse */}
+                      {isHot && (
+                        <circle
+                          cx="0"
+                          cy="0"
+                          r="34"
+                          fill="none"
+                          stroke="#06B6D4"
+                          strokeWidth="2"
+                          className="animate-ping opacity-60"
                         />
-                      ) : (
-                        <text
-                          x="0"
-                          y="6"
-                          textAnchor="middle"
-                          fill="#FFFFFF"
-                          fontSize="14"
-                          fontWeight="bold"
-                          className="font-pixel pointer-events-none select-none"
-                        >
-                          {loc.name.charAt(0)}
-                        </text>
+                      )}
+
+                      {/* Building Base Background */}
+                      <rect
+                        x="-26"
+                        y="-26"
+                        width="52"
+                        height="52"
+                        rx="16"
+                        fill={isSelected ? '#1E2952' : '#0D152C'}
+                      />
+
+                      {/* Building Inner Avatar - Zoomed in to bleed completely and fill entire pin frame */}
+                      <g clipPath={`url(#${buildingPinClipId})`}>
+                        {loc.avatarFile ? (
+                          <image
+                            href={getAvatarUrl(loc.avatarFile)}
+                            x="-38"
+                            y="-38"
+                            width="76"
+                            height="76"
+                            preserveAspectRatio="xMidYMid slice"
+                            className="pixelated pointer-events-none select-none"
+                          />
+                        ) : (
+                          <text
+                            x="0"
+                            y="6"
+                            textAnchor="middle"
+                            fill="#FFFFFF"
+                            fontSize="14"
+                            fontWeight="bold"
+                            className="font-pixel pointer-events-none select-none"
+                          >
+                            {loc.name.charAt(0)}
+                          </text>
+                        )}
+                      </g>
+
+                      {/* Building Frame Outline (layered on top for crisp edge) */}
+                      <rect
+                        x="-26"
+                        y="-26"
+                        width="52"
+                        height="52"
+                        rx="16"
+                        fill="none"
+                        stroke={isSelected ? '#2DD4BF' : loc.accentColor}
+                        strokeWidth={isSelected ? '3.5' : '2'}
+                        className="transition-all duration-200 drop-shadow-lg pointer-events-none"
+                      />
+
+                      {/* Quest Badge on top right */}
+                      {unfinished > 0 && (
+                        <g transform="translate(18, -18)">
+                          <circle cx="0" cy="0" r="10" fill="#EF4444" stroke="#0B1124" strokeWidth="2" />
+                          <text
+                            x="0"
+                            y="3.5"
+                            textAnchor="middle"
+                            fill="#FFFFFF"
+                            fontSize="10"
+                            fontWeight="bold"
+                            className="font-pixel pointer-events-none"
+                          >
+                            {unfinished}
+                          </text>
+                        </g>
                       )}
                     </g>
 
-                    {/* Building Frame Outline (layered on top for crisp edge) */}
-                    <rect
-                      x="-26"
-                      y="-26"
-                      width="52"
-                      height="52"
-                      rx="16"
-                      fill="none"
-                      stroke={isSelected ? '#2DD4BF' : loc.accentColor}
-                      strokeWidth={isSelected ? '3.5' : '2'}
-                      className="transition-all duration-200 drop-shadow-lg pointer-events-none"
-                    />
-
-                    {/* Quest Badge on top right */}
-                    {unfinished > 0 && (
-                      <g transform="translate(18, -18)">
-                        <circle cx="0" cy="0" r="10" fill="#EF4444" stroke="#0B1124" strokeWidth="2" />
-                        <text
-                          x="0"
-                          y="3.5"
-                          textAnchor="middle"
-                          fill="#FFFFFF"
-                          fontSize="10"
-                          fontWeight="bold"
-                          className="font-pixel pointer-events-none"
-                        >
-                          {unfinished}
-                        </text>
-                      </g>
-                    )}
-
                     {/* Label underneath */}
-                    <rect
-                      x="-60"
-                      y="32"
-                      width="120"
-                      height="20"
-                      rx="6"
-                      fill="#0D152C"
-                      opacity="0.92"
-                      stroke="#334155"
-                      strokeWidth="1"
-                    />
-                    <text
-                      x="0"
-                      y="46"
-                      textAnchor="middle"
-                      fill={isSelected ? '#38BDF8' : '#E2E8F0'}
-                      fontSize="10"
-                      fontWeight="600"
-                      className="pointer-events-none select-none"
-                    >
-                      {loc.shortName || loc.name}
-                    </text>
+                    <g transform={isMobile ? 'translate(0, 10.5)' : undefined}>
+                      <rect
+                        x="-66"
+                        y="31"
+                        width="132"
+                        height="24"
+                        rx="6"
+                        fill="#0D152C"
+                        opacity="0.92"
+                        stroke="#334155"
+                        strokeWidth="1"
+                      />
+                      <text
+                        x="0"
+                        y="47.5"
+                        textAnchor="middle"
+                        fill={isSelected ? '#38BDF8' : '#E2E8F0'}
+                        fontSize="13"
+                        fontWeight="600"
+                        className="pointer-events-none select-none"
+                      >
+                        {loc.shortName || loc.name}
+                      </text>
+                    </g>
                   </g>
                 );
               })}
@@ -750,7 +771,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
               {/* Character Sprite & ground shadow in SVG coordinate space */}
               <g
                 className="pointer-events-none"
-                transform={`translate(${charPos.x + 9}, ${charPos.y - 17})`}
+                transform={`translate(${charPos.x + 2.5}, ${charPos.y - 17})`}
               >
                 {/* Steady ground shadow beneath character */}
                 <ellipse

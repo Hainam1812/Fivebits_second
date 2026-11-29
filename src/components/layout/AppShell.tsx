@@ -1,5 +1,5 @@
 import { canSelectCharacter } from '../../domain/characterUnlocks.js';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from './Header.js';
 import { Sidebar } from './Sidebar.js';
@@ -8,6 +8,7 @@ import { NotificationModal } from '../ui/NotificationModal.js';
 import { CharacterSelectModal } from '../game/CharacterSelectModal.js';
 import { useGame } from '../../store/GameContext.js';
 import charactersData from '../../data/characters.json' with { type: 'json' };
+import { DecorRoot, DecorScatterLayer } from '../../decor/DecorRoot.js';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -16,6 +17,7 @@ interface AppShellProps {
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const location = useLocation();
   const { state } = useGame();
+  const decorStageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
 
@@ -52,6 +54,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
   return (
     <div className="app-shell min-h-screen bg-[#0C1020] text-[#F3EFE6] flex flex-col md:flex-row">
+      <DecorRoot />
+
       {/* Desktop Sidebar (Collapsible) */}
       <Sidebar isCollapsed={isSidebarCollapsed} onToggleCollapse={toggleSidebar} />
 
@@ -59,9 +63,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       <div className="app-main-column flex-1 flex flex-col min-w-0 min-h-screen pb-[calc(96px+env(safe-area-inset-bottom))] md:pb-8 transition-all duration-300">
         <Header isSidebarCollapsed={isSidebarCollapsed} onToggleSidebar={toggleSidebar} />
 
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
-          {children}
-        </main>
+        <div ref={decorStageRef} className="relative flex-1 flex flex-col min-w-0">
+          <DecorScatterLayer stageRef={decorStageRef} />
+          <main className="decor-main-content flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+            {children}
+          </main>
+        </div>
       </div>
 
 

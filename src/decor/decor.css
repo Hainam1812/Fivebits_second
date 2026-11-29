@@ -1,0 +1,558 @@
+/* ============================================================================
+   DECORATIVE PIXEL BACKDROP, SCATTER ITEMS & INTERACTIVE FX
+   Isolated layer: removing DecorRoot / DecorScatter leaves the app unchanged.
+   ============================================================================ */
+
+/* Root isolation so Layer A (z-index: 0) paints above .app-shell's dot-grid background, while staying below Sidebar, main, Header, BottomNav, and Modals */
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Content layering: keep main content above Layer B without creating a stacking context that traps fixed z-50 modals */
+.decor-main-content {
+  position: relative;
+}
+
+/* ============================================================================
+   LAYER A: Fixed Pixel Night Scene (.decor-scene)
+   ============================================================================ */
+.decor-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.71;
+  filter: blur(0.5px) saturate(0.88);
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+.decor-scene.decor-paused *,
+.decor-scatter.decor-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Stars (2 layers of 3x3px pixel dots in top half) */
+.decor-stars-layer {
+  position: absolute;
+  inset: 0 0 50% 0;
+  pointer-events: none;
+}
+
+.decor-stars-a {
+  animation: decorStarBlink 2s steps(2) infinite;
+}
+
+.decor-stars-b {
+  animation: decorStarBlink 2s steps(2) -1s infinite;
+}
+
+.decor-star {
+  position: absolute;
+  display: block;
+  width: 3px;
+  height: 3px;
+}
+
+@keyframes decorStarBlink {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Crescent Moon (top-right, below sticky header) */
+.decor-moon {
+  position: absolute;
+  top: 76px;
+  right: 26px;
+  width: 54px;
+  height: 48px;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 8px rgba(232, 194, 122, 0.28));
+}
+
+.decor-moon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Stepped Pixel Hills at bottom */
+.decor-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  display: block;
+}
+
+/* Pixel Trees along bottom left/right margins */
+.decor-tree {
+  position: absolute;
+  bottom: 18px;
+}
+
+.decor-tree-left-lg {
+  left: 20px;
+  bottom: 24px;
+}
+
+.decor-tree-left-sm {
+  left: 102px;
+  bottom: 14px;
+}
+
+.decor-tree-right-lg {
+  right: 20px;
+  bottom: 22px;
+}
+
+/* Offset left-edge trees and floating background grid past expanded desktop sidebar */
+@media (min-width: 768px) {
+  .app-shell:has(> aside) .decor-scene {
+    --decor-sidebar-offset: 256px;
+  }
+  .app-shell:has(> aside) .decor-tree-left-lg {
+    left: 268px;
+  }
+  .app-shell:has(> aside) .decor-tree-left-sm {
+    left: 350px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell:has(> aside) .decor-scene {
+    --decor-sidebar-offset: 288px;
+  }
+  .app-shell:has(> aside) .decor-tree-left-lg {
+    left: 300px;
+  }
+  .app-shell:has(> aside) .decor-tree-left-sm {
+    left: 382px;
+  }
+}
+
+/* Floating background study & tech objects (books, headphones, pencil, mic, eraser, keyboard) */
+.decor-bg-float {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  animation-name: decorBgFloat;
+  animation-timing-function: steps(4);
+  animation-iteration-count: infinite;
+}
+
+@keyframes decorBgFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Lamp Post on right side with flickering radial glow */
+.decor-lamp-wrap {
+  position: absolute;
+  right: 118px;
+  bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.decor-lamp-glow {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.36) 0%, rgba(232, 194, 122, 0.14) 45%, rgba(232, 194, 122, 0) 72%);
+  animation: decorLampPulse 1.4s steps(2) infinite;
+}
+
+@keyframes decorLampPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateX(-50%) scale(0.92);
+  }
+}
+
+/* Fireflies (4 pixel dots rising and fading) */
+.decor-firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  box-shadow: 0 0 8px 2px rgba(253, 230, 138, 0.55);
+  animation: decorFireflyFloat 7s steps(14) infinite;
+}
+
+@keyframes decorFireflyFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate3d(6px, 2px, 0);
+  }
+  55% {
+    opacity: 0.85;
+    transform: translate3d(-6px, -28px, 0);
+  }
+  85% {
+    opacity: 0.35;
+    transform: translate3d(4px, -52px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -64px, 0);
+  }
+}
+
+/* Pixel Cat walking across bottom from left to right */
+.decor-cat-track {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: 42px;
+  height: 27px;
+  will-change: transform;
+  animation: decorCatWalk 50s steps(250) infinite;
+}
+
+.decor-cat-bob {
+  position: relative;
+  width: 42px;
+  height: 27px;
+  animation: decorCatBob 0.4s steps(2) infinite;
+}
+
+.decor-cat-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.decor-cat-legs {
+  position: absolute;
+  top: 21px;
+  left: 0;
+}
+
+.decor-cat-legs-a {
+  animation: decorCatLegsA 0.4s steps(1) infinite;
+}
+
+.decor-cat-legs-b {
+  animation: decorCatLegsB 0.4s steps(1) infinite;
+}
+
+@keyframes decorCatWalk {
+  from {
+    transform: translate3d(-64px, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(100vw + 64px), 0, 0);
+  }
+}
+
+@keyframes decorCatBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes decorCatLegsA {
+  0%, 49.9% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes decorCatLegsB {
+  0%, 49.9% {
+    opacity: 0;
+  }
+  50%, 100% {
+    opacity: 1;
+  }
+}
+
+/* Light theme support */
+html[data-theme="light"] .decor-scene,
+html.light .decor-scene {
+  opacity: 0.54;
+}
+
+html[data-theme="light"] .decor-stars-layer,
+html[data-theme="light"] .decor-moon,
+html.light .decor-stars-layer,
+html.light .decor-moon {
+  display: none;
+}
+
+/* Mobile <= 700px rules for Layer A */
+@media (max-width: 700px) {
+  .decor-moon {
+    top: 68px;
+    right: 14px;
+    width: 36px;
+    height: 32px;
+  }
+  .decor-tree-left-sm,
+  .decor-lamp-wrap,
+  .decor-firefly,
+  .decor-bg-float-desktop {
+    display: none;
+  }
+}
+
+/* Mobile (< 768px where BottomNav is visible): raise ground/hills/trees/cat clearly above bottom toolbar */
+@media (max-width: 767px) {
+  .decor-scene::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(76px + env(safe-area-inset-bottom, 0px));
+    background: #18304a;
+    pointer-events: none;
+  }
+  .decor-hills {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  .decor-tree-left-lg {
+    bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+  .decor-tree-left-sm {
+    bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+  .decor-tree-right-lg {
+    bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+  }
+  .decor-lamp-wrap {
+    bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+  }
+  .decor-firefly {
+    translate: 0 calc(-76px - env(safe-area-inset-bottom, 0px));
+  }
+  .decor-cat-track {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Subtle translucency on mobile bottom nav so the pixel hills/ground beneath remain gently visible */
+html:not([data-decor="off"]) .mobile-bottom-nav {
+  background: color-mix(in srgb, var(--bg-sidebar) 82%, transparent);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+html:not([data-decor="off"]) .mobile-bottom-nav a[aria-current="page"] {
+  background: color-mix(in srgb, var(--panel-2) 84%, transparent);
+}
+
+/* ============================================================================
+   LAYER B: Scattered Student Items (.decor-scatter)
+   ============================================================================ */
+.decor-scatter {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.decor-sticker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.decor-sticker-bob {
+  display: block;
+  animation: decorStickerBob 3s steps(2) infinite;
+}
+
+.decor-sticker-sprite {
+  display: block;
+}
+
+.decor-sticker-sprite.is-jumping {
+  animation: decorStickerJump 0.5s steps(5) forwards;
+}
+
+@keyframes decorStickerBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes decorStickerJump {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-18px) rotate(-12deg);
+  }
+  65% {
+    transform: translateY(-6px) rotate(8deg);
+  }
+  85% {
+    transform: translateY(1px) rotate(-3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Floating tip bubble when clicking a sticker (Vietnamese-safe font) */
+.decor-tip-float {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--gold, #E8C27A);
+  text-shadow:
+    2px 2px 0 #070A15,
+    -1px -1px 0 #070A15,
+    1px -1px 0 #070A15,
+    -1px 1px 0 #070A15;
+  animation: decorTipRise 1s steps(8) forwards;
+}
+
+@keyframes decorTipRise {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -52px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -70px);
+  }
+}
+
+/* ============================================================================
+   LAYER C: Click Particles (.decor-particles) & Card Active Press
+   ============================================================================ */
+.decor-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.decor-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  pointer-events: none;
+  animation: decorParticleBurst 0.5s steps(6) forwards;
+}
+
+@keyframes decorParticleBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0.25);
+  }
+}
+
+/* Section 6.3: Active press ("nhấn lún") on clickable cards only when decor is enabled */
+html:not([data-decor="off"]) .ui-card[data-surface="interactive"]:not([aria-disabled="true"]):not(:disabled):not(:has(button:active, a:active, input:active, select:active)):active,
+html:not([data-decor="off"]) .quest-card:not([data-status="locked"]):not([aria-disabled="true"]):not(:has(button:active, a:active)):active,
+html:not([data-decor="off"]) .packages-page .ui-card:not([aria-disabled="true"]):not(:has(button:active, a:active)):active,
+html:not([data-decor="off"]) .welcome-character:not([aria-disabled="true"]):active,
+html:not([data-decor="off"]) .welcome-preview-row:not(:has(button:active, a:active)):active,
+html:not([data-decor="off"]) .bento-card:not([aria-disabled="true"]):active,
+html:not([data-decor="off"]) .overview-quest-row:not(:has(button:active, a:active, summary:active)):active,
+html:not([data-decor="off"]) .skin-card:not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateY(3px);
+  transition-duration: 0.08s;
+}
+
+/* ============================================================================
+   REDUCED MOTION (prefers-reduced-motion: reduce OR user reduced setting)
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .decor-stars-a,
+  .decor-stars-b,
+  .decor-lamp-glow,
+  .decor-bg-float,
+  .decor-sticker-bob,
+  .decor-sticker-sprite.is-jumping {
+    animation: none !important;
+  }
+  .decor-cat-track,
+  .decor-firefly,
+  .decor-particles {
+    display: none !important;
+  }
+  html:not([data-decor="off"]) .ui-card[data-surface="interactive"]:active,
+  html:not([data-decor="off"]) .quest-card:active,
+  html:not([data-decor="off"]) .packages-page .ui-card:active,
+  html:not([data-decor="off"]) .welcome-character:active,
+  html:not([data-decor="off"]) .welcome-preview-row:active,
+  html:not([data-decor="off"]) .bento-card:active,
+  html:not([data-decor="off"]) .overview-quest-row:active,
+  html:not([data-decor="off"]) .skin-card:active {
+    transform: none !important;
+  }
+}
+
+.decor-reduced .decor-stars-a,
+.decor-reduced .decor-stars-b,
+.decor-reduced .decor-lamp-glow,
+.decor-reduced .decor-bg-float,
+.decor-reduced .decor-sticker-bob,
+.decor-reduced .decor-sticker-sprite.is-jumping {
+  animation: none !important;
+}
+
+.decor-reduced .decor-cat-track,
+.decor-reduced .decor-firefly {
+  display: none !important;
+}

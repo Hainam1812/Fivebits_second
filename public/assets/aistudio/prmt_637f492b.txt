@@ -1,0 +1,150 @@
+# NHIỆM VỤ: Nâng cấp NỀN web "Solo Leveling": thêm cảnh nền pixel, vật nền ngẫu nhiên (đồ dùng sinh viên) và hiệu ứng tương tác
+
+## 0. Nguyên tắc tối thượng (ĐỌC TRƯỚC KHI LÀM)
+Đây là task CHỈ VỀ NỀN + VẬT TRANG TRÍ + TƯƠNG TÁC TRANG TRÍ. Mọi thứ thêm vào đều là lớp trang trí độc lập, gỡ ra thì web chạy y như cũ.
+KHÔNG được thay đổi:
+- Logic nghiệp vụ, state, API, routing, hook, store, phân quyền, tính XP/level/streak, giỏ hàng, mua gói, mở khóa quest, thêm nhiệm vụ, bộ đếm thời gian, bản đồ.
+- Cấu trúc trang, thứ tự và nội dung các section, text hiển thị, tên class/id/data-attribute mà JS hoặc test đang dùng.
+- Mọi hình ảnh/asset hiện có (avatar, sprite nhân vật, icon gói quest, logo, ảnh bản đồ). Không thay, xoá, resize, đổi filter.
+- Giao diện đã restyle (font, khung, màu, nút). Không sửa style của component hiện có, NGOẠI LỆ duy nhất: hiệu ứng "nhấn lún" ở mục 6.3.
+Ngoại lệ được phép (chỉ THÊM): (a) một lớp/component trang trí gắn vào layout gốc, (b) class/attribute phụ như `data-decor-avoid`, (c) một nút bật/tắt trang trí (mục 8), (d) `position:relative; z-index:1` cho container nội dung chính để nó nằm trên lớp nền.
+Nếu không chắc một thay đổi có ảnh hưởng chức năng → KHÔNG làm, ghi vào "Cần xác nhận".
+
+## 1. Phạm vi: 3 lớp
+- LỚP A, Cảnh nền cố định (fixed): sao, trăng, đồi, cây, cột đèn, đom đóm, mèo đi ngang.
+- LỚP B, Vật nền ngẫu nhiên ở khu vực giữa: đồ dùng học tập/sinh viên xếp rải rác phía SAU các card, lộ ra ở khe hở và hai bên lề, một số "thò" lên từ mép trên card.
+- LỚP C, Tương tác: bắn hạt pixel khi nhấn bất kỳ đâu, vật nền nhảy + hiện câu thoại khi bấm, card "lún" khi nhấn.
+
+## 2. Quy trình
+1. Khảo sát trước, chưa sửa: layout gốc (App/Layout/Shell), container nội dung chính (vùng cuộn), hệ thống style/token hiện có (dùng lại `--bg`, `--panel`, `--gold`, `--green`, `--sky`, `--violet`, `--coral`...; nếu thiếu thì dùng hex ở Phụ lục).
+2. Báo cáo ngắn kế hoạch (file nào thêm/sửa, vì sao), rồi mới làm.
+3. Tạo MODULE/COMPONENT RIÊNG (ví dụ `DecorScene`, `DecorScatter`, `decor/sprites`, `decor/fx`), mount MỘT lần ở layout gốc. Không rải code trang trí vào từng trang.
+4. Mỗi lớp một commit. Chạy lint/typecheck/build/test; không làm hỏng test nào đang pass.
+5. Kiểm tra theo checklist mục 10 trên mọi trang.
+
+## 3. Kiến trúc & thứ tự lớp (z-index)
+- Lớp A `.decor-scene`: `position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden`.
+- Lớp B `.decor-scatter`: `position:absolute` trong container nội dung chính (vùng cuộn), rộng bằng vùng nội dung (không đè sidebar), `top:0; bottom:0; z-index:0; overflow:hidden; pointer-events:none`. Riêng từng `.decor-sticker` có `pointer-events:auto`.
+- Container nội dung chính: `position:relative; z-index:1` để card (nền đặc) nằm TRÊN lớp B. Vì vậy vật nền chỉ lộ ra ở khe hở, không bao giờ đè chữ trong card.
+- Sidebar, header, modal, toast, dropdown, tooltip luôn trên cùng như hiện tại; không bị lớp trang trí che.
+- Mọi phần tử trang trí: `aria-hidden="true"`, không focusable, không có tabindex. Không dùng thẻ `<img>`; sinh SVG inline từ ma trận pixel (Phụ lục), `shape-rendering:crispEdges`.
+- Không được gây thanh cuộn ngang, không làm đổi chiều cao/layout của trang.
+
+## 4. LỚP A: Cảnh nền cố định
+Mọi thành phần vẽ bằng SVG pixel (rect), animation bằng CSS `steps()`:
+- Sao: 2 lớp chấm 3×3px (màu `#F3EFE6` và vài chấm `#E8C27A`), vị trí rải ở nửa trên màn hình, nhấp nháy `steps(2)` chu kỳ 2s, lớp 2 lệch pha 1s.
+- Trăng lưỡi liềm (map ở Phụ lục) góc trên-phải, ~54px (mobile ~36px).
+- Đồi: SVG `preserveAspectRatio="none"` rộng 100%, cao 120px dính đáy; 2 lớp đồi bậc thang (lớp sau `#121936`, lớp trước `#18304a` + viền cỏ 1 hàng `#1f6f54`).
+- Cây (map ở Phụ lục): 3 cây dọc hai bên lề đáy (2 lớn ~77–88px, 1 nhỏ ~44px), cột đèn bên phải với vầng sáng `radial-gradient` nhấp nháy `steps(2)` 1.4s.
+- Đom đóm: 4 chấm 4×4px `#FDE68A` có glow nhẹ, bay lên rồi tắt, chu kỳ 7s `steps(14)`, lệch pha.
+- Mèo (map ở Phụ lục): đi ngang đáy trang từ trái sang phải, 50s/vòng, `steps(250)`; thân nhấp nhô 2 nhịp, chân luân phiên bằng 2 biến thể chân.
+- Chế độ sáng: ẩn sao + trăng, giảm opacity cả cảnh còn ~0.75.
+- Mobile ≤ 700px: ẩn cây nhỏ, cột đèn, đom đóm; thu nhỏ trăng.
+
+## 5. LỚP B: Vật nền ngẫu nhiên khu vực giữa
+### 5.1. Danh mục vật (tất cả ma trận pixel ở Phụ lục)
+Học tập: sách, chồng sách, vở lò xo, bút chì, cục tẩy, thước kẻ, máy tính cầm tay, bài thi điểm A, mũ tốt nghiệp.
+Công nghệ/âm thanh: bàn phím, micro, tai nghe, laptop.
+Sinh hoạt sinh viên: cốc cà phê, bình nước, balo, bóng đèn ý tưởng, đồng hồ báo thức, ngôi sao.
+Mỗi vật có `tip` (câu thoại ngắn khi bấm), xem Phụ lục.
+
+### 5.2. Thuật toán xếp vật
+- Hạt giống ngẫu nhiên: lưu seed theo phiên (sessionStorage) + hash theo route để mỗi trang có bố cục riêng nhưng ổn định khi resize/quay lại. Dùng PRNG có seed (mulberry32).
+- Số lượng: `n = clamp(round(chiềuCaoNộiDung / 95), 8, 22)`; mobile giảm còn một nửa.
+- Rải ngẫu nhiên khắp bề rộng/chiều cao vùng nội dung: scale ×3 hoặc ×4 pixel, opacity 0.5–0.8, tối đa 10 lần thử mỗi vật.
+- Vật "thò" từ mép trên card: với mỗi card trong nhóm `[data-decor-peek]` (hoặc selector quest card, ô menu, hộp thoại gợi ý, thẻ gói quest), xác suất 55%, đặt vật scale ×3, opacity 1, sao cho ~60% chiều cao nằm TRÊN mép trên card, phần còn lại bị card che; x ngẫu nhiên trong khoảng card (cách mép 10px).
+- Loại trừ: không đặt vật chồng lên các phần tử chữ không có nền đặc (tiêu đề section, dòng chú thích, mascot emoji/ảnh nằm ngoài card, phần tử có `[data-decor-avoid]`) với lề an toàn 8px.
+- Không lặp vật liên tiếp quá nhiều: chọn ngẫu nhiên nhưng tránh trùng loại với vật vừa đặt khi có thể.
+- Mỗi vật nhấp nhô nhẹ `translateY(-3px)` `steps(2)` 3s, `animation-delay` ngẫu nhiên 0–3s.
+- Tính lại bố cục khi: đổi route, resize (debounce 150ms), `ResizeObserver` của container nội dung, sau khi font tải xong. Không tính lại liên tục khi cuộn.
+
+### 5.3. Trang bật/tắt
+- BẬT: Tổng quan, Quests, Quest Packages, Events & Thi, Thành Tựu, Nhân vật, Hồ Sơ, Về Dự Án, Liên Hệ & FAQ.
+- TẮT lớp B (chỉ giữ lớp A): Campus Map & TKB (vùng bản đồ), giỏ hàng/thanh toán, mọi form nhập liệu dày, modal. Lấy danh sách này từ cấu hình (một mảng route), dễ chỉnh.
+
+## 6. LỚP C: Tương tác
+6.1. Bắn hạt khi nhấn bất kỳ đâu
+- Lắng nghe `pointerdown` trên `document` (passive, KHÔNG `preventDefault`, KHÔNG `stopPropagation`; không làm ảnh hưởng hành vi click/focus/drag của phần tử nào).
+- Sinh 10 hạt vuông 6×6px màu luân phiên `#E8C27A #34D3A0 #62B6F7 #A99BFF #FF8C6B #FF6B81`, bay tỏa 8–10 hướng, 26–52px, `steps(6)` 0.5s, thu nhỏ + mờ dần, tự xoá sau 600ms. `position:fixed; pointer-events:none; z-index` dưới modal/toast nhưng trên nội dung.
+- Giới hạn: tối đa 1 vụ nổ mỗi 80ms; tối đa 40 hạt tồn tại cùng lúc.
+- Bỏ qua khi `prefers-reduced-motion: reduce`.
+
+6.2. Bấm vào vật nền
+- Vật nhảy `translateY(-18px) rotate(-12deg)` rồi rơi xuống xoay lệch rồi về 0, `steps(5)` 0.5s (chạy lại được khi bấm liên tục).
+- Hiện câu thoại `tip` nổi lên 70px rồi mờ (`steps(8)`, 1s), font display (không dùng font không hỗ trợ dấu tiếng Việt), màu `--gold`, đổ bóng cứng 2px đen.
+- ĐÂY CHỈ LÀ HIỆU ỨNG VUI: tuyệt đối KHÔNG cộng XP thật, KHÔNG gọi API, KHÔNG ghi state toàn cục.
+
+6.3. Nhấn lún cho card bấm được
+- Chỉ CSS: `:active { transform: translateY(3px) }` cho card menu (Nhiệm Vụ/Bản Đồ/Nhân Vật), quest card, thẻ gói quest. Giữ transition ngắn, không đổi bóng/viền. Không áp dụng cho phần tử `disabled`/`aria-disabled`. Đây là thay đổi style duy nhất được phép lên component hiện có.
+
+## 7. Hiệu năng, truy cập, responsive, theme
+- Chỉ animate `transform`/`opacity`. Không dùng canvas chạy liên tục, không `requestAnimationFrame` loop, không GIF.
+- Sinh SVG sprite một lần và cache (chuỗi SVG hoặc `<symbol>` + `<use>`). Tổng JS thêm ≤ ~10KB gzip, KHÔNG thêm thư viện.
+- Khi tab ẩn (`document.hidden`) tạm dừng animation (thêm class pause); không tạo hạt khi tab ẩn.
+- `prefers-reduced-motion: reduce`: tắt toàn bộ animation, không bắn hạt, mèo/đom đóm ẩn, vật nền đứng yên (vẫn bấm được nhưng không nhảy; chỉ hiện tip).
+- Mobile ≤ 700px: số vật giảm một nửa, ẩn đom đóm/cột đèn/cây nhỏ; `pointerdown` chạm cũng hoạt động. Không chiếm vùng chạm của nút thật (vật nền nằm sau card; vùng nhìn thấy nhỏ).
+- Không có thanh cuộn ngang ở 360 / 768 / 1280px. Không CLS (layout shift): lớp trang trí không ảnh hưởng luồng layout.
+- Chế độ sáng/tối: màu lấy từ token; sao/trăng chỉ hiện ở tối.
+- Đảm bảo vật nền KHÔNG che chữ: card luôn có nền đặc; nếu card nào đang trong suốt thì chỉ thêm `background: var(--panel)` cho nó, hoặc thêm `data-decor-avoid` thay vì sửa style.
+
+## 8. Nút bật/tắt trang trí (thay đổi giao diện duy nhất được thêm)
+- Một nút nhỏ "Nền trang trí: Bật/Tắt" đặt ở nơi ít gây chú ý (ưu tiên trong menu hồ sơ/cài đặt có sẵn; nếu không có thì góc trên-phải, kiểu nút phụ hiện có).
+- Lưu lựa chọn vào localStorage (`decor:enabled`), mặc định Bật; khi Tắt thì gỡ lớp A và B hoàn toàn (không render) và tắt hiệu ứng nhấn/hạt.
+- Nếu thêm nút này vi phạm "không đổi giao diện" theo quy ước của dự án, hãy ghi vào "Cần xác nhận" và dùng cách tắt qua `prefers-reduced-motion` + tham số cấu hình thay thế.
+
+## 9. Việc KHÔNG làm
+- Không thêm/đổi/xoá hình ảnh hiện có; không dùng file ảnh mới (mọi sprite là SVG sinh từ ma trận).
+- Không thêm thư viện; không sửa backend/DB/cấu hình build.
+- Không đổi style/cấu trúc component hiện có (trừ mục 6.3); không sửa logic; không đổi text; không "tiện tay" sửa lỗi khác (ghi vào báo cáo).
+- Không để tương tác trang trí gọi API, đổi state ứng dụng, hoặc chặn sự kiện của UI thật.
+
+## 10. Checklist nghiệm thu (báo cáo từng dòng)
+- [ ] Mọi chức năng cũ hoạt động như trước (thêm nhiệm vụ, bắt đầu/hoàn thành quest, tab, lọc, tìm kiếm, giỏ hàng, bản đồ, hồ sơ, điều hướng).
+- [ ] `git diff --stat` không có file ảnh; không có thay đổi trong logic/store/API.
+- [ ] Gỡ toàn bộ lớp trang trí (xoá mount ở layout) thì web quay về y như trước.
+- [ ] Vật nền không che chữ nào; không chặn nút/liên kết; click xuyên qua lớp trang trí bình thường.
+- [ ] Bấm vật nền chỉ có hiệu ứng, không cộng XP/gọi API.
+- [ ] Hiệu ứng hạt hoạt động trên desktop + chạm trên mobile, không gây lag khi nhấn liên tục.
+- [ ] `prefers-reduced-motion` tắt đúng; tab ẩn thì tạm dừng.
+- [ ] Không cuộn ngang/CLS ở 360 / 768 / 1280px; Campus Map và form không bị lớp B can thiệp.
+- [ ] Nút bật/tắt hoạt động và ghi nhớ lựa chọn.
+- [ ] Build, lint, typecheck, test đều pass.
+
+## 11. Báo cáo cuối
+(1) Danh sách file thêm/sửa và lý do, (2) ảnh chụp/mô tả trước-sau của Tổng quan, Quests, Quest Packages và Campus Map, (3) mục "Cần xác nhận", (4) lỗi khác phát hiện nhưng KHÔNG tự sửa.
+
+---
+## PHỤ LỤC: Dữ liệu sprite
+Bảng màu ký tự: k=#2b3463 (viền) y=#E8C27A Y=#A9822F p=#FF8C6B w=#F3EFE6 b=#62B6F7 B=#2f6fb0 g=#34D3A0 G=#1f6f54 h=#2f9e75 v=#A99BFF r=#FF6B81 n=#6b4a2f s=#9AA0BD m=#4a4f7a c=#3a3f66. Ký tự `.` là trong suốt. Mỗi hàng cùng độ dài. Vẽ mỗi pixel thành 1 rect (gộp các pixel cùng màu liên tiếp trên một hàng cho gọn), scale ×3 hoặc ×4.
+
+```ts
+export const SPRITES = [
+ {id:'book',tip:'Kiến thức +1',map:['.kkkkkk.','kbbbbbbk','kbwwwwbk','kbbbbbbk','kBBBBBBk','.kkkkkk.']},
+ {id:'stack',tip:'Chăm chỉ +1',map:['.kkkkkkkk.','kyyyyyyyyk','kkkkkkkkkk','kbbbbbbbbk','kkkkkkkkkk','.kvvvvvvk.','..kkkkkk..']},
+ {id:'pencil',tip:'Ghi chép +1',map:['kpppk','kwwwk','kyyYk','kyyYk','kyyYk','kyyYk','.kyk.','..k..']},
+ {id:'cup',tip:'Tỉnh táo +1',map:['..s..s....','...s..s...','kkkkkkkk..','knnnnnnkkk','kwwwwwwk.k','kwwwwwwkkk','.kwwwwwk..','..kkkkkk..']},
+ {id:'bulb',tip:'Ý tưởng +1',map:['..kkk..','.kyyyk.','kywyyyk','kyyyyyk','.kyyyk.','..kkk..','..kYk..','..kkk..']},
+ {id:'cap',tip:'Tân cử nhân!',map:['....kk.....','..kkvvkk...','kkvvvvvvkk.','kvvvvvvvvvk','.kkkkkkkkk.','...kvvvk...','...kkkkk...']},
+ {id:'ruler',tip:'Chuẩn xác!',map:['kkkkkkkkkk','kyyyyyyyyk','kYyYyYyYyk','kkkkkkkkkk']},
+ {id:'calc',tip:'Tính đúng!',map:['kkkkkkk','kgggggk','kkkkkkk','ksksksk','kkkkkkk','ksksksk','kkkkkkk']},
+ {id:'star',tip:'✦ Lấp lánh',map:['...y...','..yyy..','yyyyyyy','.yyyyy.','..yyy..','.yy.yy.','yy...yy']},
+ {id:'bottle',tip:'Uống nước +1',map:['.kkk.','.kbk.','kkkkk','kbbbk','kbwbk','kbbbk','kbbbk','kkkkk']},
+ {id:'eraser',tip:'Sai đâu sửa đó!',map:['kkkkkkk','kppwwwk','kppwwwk','kkkkkkk']},
+ {id:'keyboard',tip:'Gõ phím cạch cạch!',map:['kkkkkkkkkkkk','kwswswswswsk','kswswswswswk','kwsssssssswk','kkkkkkkkkkkk']},
+ {id:'mic',tip:'A lô, thử mic!',map:['.kkkk.','kwsssk','kssssk','kssssk','.kkkk.','..kk..','.kvvk.','.kvvk.','.kvvk.','..kk..']},
+ {id:'headphones',tip:'Vào guồng +1',map:['..kkkkkk..','.kvvvvvvk.','kvk....kvk','kv......vk','kkk....kkk','kbbk..kbbk','kbbk..kbbk','kbbk..kbbk','.kk....kk.']},
+ {id:'laptop',tip:'Code chạy rồi!',map:['.kkkkkkkkkk.','.kbbbbbbbbk.','.kbwwwbbbbk.','.kbbbbggbbk.','.kbbbbbbbbk.','.kkkkkkkkkk.','kkkkkkkkkkkk','kssssssssssk','kkkkkkkkkkkk']},
+ {id:'backpack',tip:'Sẵn sàng đến trường!',map:['..kkkkk..','.kpppppk.','kpppppppk','kpkkkkkpk','kpkyyykpk','kpkkkkkpk','kpppppppk','kpppppppk','.kkkkkkk.']},
+ {id:'notebook',tip:'Ghi chép +1',map:['kkkkkkkk','kgwwwwwk','kgwkkkwk','kgwwwwwk','kgwkkkwk','kgwwwwwk','kgwkkkwk','kkkkkkkk']},
+ {id:'paperA',tip:'Điểm A!',map:['kkkkkkk','kwwwwwk','kwwrwwk','kwrwrwk','kwrrrwk','kwrwrwk','kwwwwwk','kwkkkwk','kkkkkkk']},
+ {id:'clock',tip:'Còn 5 phút nữa!',map:['.kr...rk.','..kkkkk..','.kwwwwwk.','kwwwkwwwk','kwwwkkkwk','kwwwwwwwk','.kwwwwwk.','..kkkkk..','.k.....k.']},
+];
+// Cảnh nền
+export const TREE=['....GGG....','...GGGGG...','..GhhGGGG..','..GhhGGGG..','.GhhGGGGGG.','.GhhGGGGGG.','GhhhGGGGGGG','GhhhGGGGGGG','....nnn....','....nnn....','....nnn....','....nnn....','....nnn....'];
+export const MOON=['...yyy...','..yy.....','.yy......','.yy......','.yy......','.yy......','..yy.....','...yyy...'];
+export const LAMP=['..yyy..','.yyyyy.','..yyy..','...m...','...m...','...m...','...m...','...m...','...m...','...m...','...m...','...m...','...m...','...m...','...m...','...m...'];
+// Mèo: thân + 2 biến thể chân luân phiên (hiện A rồi B, mỗi 0.2s)
+export const CAT_BODY=['.........c..c.','c........cccc.','c........ccyc.','ccccccccccccc.','..ccccccccccc.','..cccccccc....','..cccccccc....'];
+export const CAT_LEGS_A=['...c....c.....','...c....c.....'];
+export const CAT_LEGS_B=['....c..c......','....c..c......'];
+```
