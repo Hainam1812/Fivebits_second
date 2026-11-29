@@ -458,7 +458,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
     <div className="space-y-6">
       {/* Top Header & Toggle */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl sm:text-3xl font-black font-heading text-[#F3EFE6] flex items-center gap-2">
             {viewMode === 'timetable' ? (
               <>
@@ -487,7 +487,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ defaultView }) => 
         </div>
 
         {/* View Mode Toggle: Map / List / Quản Lý Bài Tập / Timetable */}
-        <div className="campus-tabs flex flex-nowrap items-center gap-1.5 p-1.5 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] w-full min-w-0 overflow-x-auto">
+        <div className="campus-tabs flex flex-nowrap items-center gap-1.5 p-1.5 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] w-fit max-w-full min-w-0 overflow-x-auto">
           <button
             type="button"
             onClick={() => handleSetViewMode('map')}
