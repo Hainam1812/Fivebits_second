@@ -48,7 +48,7 @@ export const LandingPage: React.FC = () => {
             <br />
             <span>BECOME</span>
             <br />
-            <span className="text-[#E8C27A]">BETTER?</span>
+            <span className="welcome-title-accent text-[#E8C27A]">BETTER?</span>
           </Link>
         </h1>
 

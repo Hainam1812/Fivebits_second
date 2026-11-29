@@ -238,7 +238,7 @@ export const EventsPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-[8px] border-2 border-[#2DD4E6] bg-[#161B33] p-4 shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]">
+      <div className="event-schedule-banner flex flex-wrap items-center gap-3 rounded-[8px] border-2 border-[#2DD4E6] bg-[#161B33] p-4 shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]">
         <strong className="font-display text-[#2DD4E6] tracking-wide">{taskGroup} TASKS</strong>
         <span className="text-caption font-body text-[#9AA0BD]">{vietnamDateKey(now)} · Giờ Việt Nam</span>
       </div>

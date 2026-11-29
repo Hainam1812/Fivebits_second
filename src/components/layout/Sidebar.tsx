@@ -20,6 +20,7 @@ import { CharacterStage } from '../game/CharacterStage.js';
 import { useGame } from '../../store/GameContext.js';
 import { selectLevelProgress, selectStreak } from '../../store/selectors.js';
 import { isAsciiDisplay } from '../../domain/themeColors.js';
+import { ThemeSwitcher } from '../ui/ThemeSwitcher.js';
 
 export interface SidebarProps {
   isCollapsed?: boolean;
@@ -85,9 +86,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed = false, onToggleC
               to={item.to}
               end={item.exact}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-[8px] text-body transition-colors border-2 ${labelFontClass} ${
+                `sidebar-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-[8px] text-body transition-colors border-2 ${labelFontClass} ${
                   isActive
-                    ? 'bg-[#1F2650] text-[#F3EFE6] border-[#E8C27A] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]'
+                    ? 'is-active bg-[#1F2650] text-[#F3EFE6] border-[#E8C27A] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)]'
                     : 'text-[#9AA0BD] border-transparent hover:text-[#F3EFE6] hover:bg-[#1F2650]'
                 }`
               }
@@ -117,9 +118,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed = false, onToggleC
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2 rounded-[8px] text-caption font-bold border-2 transition-colors ${
+                `sidebar-nav-link flex items-center gap-3 px-3.5 py-2 rounded-[8px] text-caption font-bold border-2 transition-colors ${
                   isActive
-                    ? 'text-[#F3EFE6] bg-[#1F2650] border-[#E8C27A]'
+                    ? 'is-active text-[#F3EFE6] bg-[#1F2650] border-[#E8C27A]'
                     : 'text-[#9AA0BD] border-transparent hover:text-[#F3EFE6] hover:bg-[#1F2650]'
                 }`
               }
@@ -133,6 +134,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed = false, onToggleC
             </NavLink>
           );
         })}
+
+        {/* Theme Switcher at end of Thông Tin group, above bottom player card */}
+        <ThemeSwitcher variant="sidebar" />
       </nav>
 
       {/* Mini Player Profile Card at Bottom */}

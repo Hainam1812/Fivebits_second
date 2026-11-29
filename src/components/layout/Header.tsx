@@ -8,6 +8,7 @@ import { ShoppingBag, Flame, Share2, Award, Shirt, User, Menu, RotateCcw, PanelL
 import { ShareModal } from '../share/ShareModal.js';
 import { ResetDataModal } from '../ui/ResetDataModal.js';
 import { CharacterSelectModal } from '../game/CharacterSelectModal.js';
+import { ThemeSwitcher } from '../ui/ThemeSwitcher.js';
 
 export interface HeaderProps {
   isSidebarCollapsed?: boolean;
@@ -31,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ isSidebarCollapsed, onToggleSide
       <header className="sticky top-0 z-40 w-full bg-[#0A0E1B] border-b-[3px] border-[#070A15] px-4 sm:px-6 py-2.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           {/* Logo & Sidebar toggle */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
             {onToggleSidebar && isSidebarCollapsed && (
               <button
                 type="button"
@@ -44,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({ isSidebarCollapsed, onToggleSide
                 <span className="text-caption font-bold font-display">Menu</span>
               </button>
             )}
-            <Link to="/" className="flex items-center gap-2 select-none hover:opacity-90 transition-opacity">
+            <Link to="/" className="flex items-center gap-2 select-none hover:opacity-90 transition-opacity min-w-0">
               <Logo size="sm" showSlogan={false} />
             </Link>
           </div>
@@ -90,6 +91,9 @@ export const Header: React.FC<HeaderProps> = ({ isSidebarCollapsed, onToggleSide
             >
               <Share2 className="w-4 h-4" />
             </button>
+
+            {/* Theme Switcher (between Share and Avatar) */}
+            <ThemeSwitcher variant="header" />
 
             {/* User Avatar & Menu */}
             <div className="relative">

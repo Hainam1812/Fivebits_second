@@ -1,0 +1,125 @@
+# NHIỆM VỤ: Thêm chức năng ĐỔI GIAO DIỆN (Theme Switcher) với 2 theme: "Pixel" (hiện tại) và "Navy Classic" (giao diện xanh navy cũ)
+
+## 0. Nguyên tắc tối thượng (ĐỌC TRƯỚC KHI LÀM)
+Hai theme CHỈ KHÁC về trình bày: khung, nền, màu, font, bo góc, bóng, kiểu thanh tiến độ, lớp trang trí. Chức năng, dữ liệu, text, cấu trúc DOM, luồng thao tác, API và state ĐỀU GIỐNG HỆT nhau.
+KHÔNG được:
+- Tạo hai bộ component/trang riêng cho từng theme. Chỉ có MỘT bộ component, đổi giao diện bằng CSS variables + selector theo `data-theme`.
+- Viết bất kỳ logic nghiệp vụ nào phụ thuộc theme (`if (theme === ...)` trong store, API, tính XP/streak/level, giỏ hàng, quest, bản đồ). Component chỉ được đọc theme cho hiển thị thuần túy (ví dụ mount/unmount lớp trang trí).
+- Remount route/component hoặc reset state khi đổi theme. Đổi theme chỉ được đổi một thuộc tính trên `<html>`.
+- Đổi text, thứ tự khối, tên class/id/data-attribute mà JS hoặc test đang dùng; đổi hình ảnh/asset (avatar, sprite, icon gói quest, logo, ảnh bản đồ), dùng chung cho cả hai theme.
+- Sửa backend/DB (xem mục 6 về lưu lựa chọn).
+Nếu không chắc một thay đổi có ảnh hưởng chức năng → KHÔNG làm, ghi vào "Cần xác nhận".
+
+## 1. Hai theme
+- `pixel` = GIAO DIỆN HIỆN TẠI của web trong codebase (khung viền cứng + bóng đổ cứng, font pixel, vàng champagne, nền xanh đêm, thanh XP chia ô, lớp trang trí pixel). Lấy NGUYÊN các giá trị đang dùng trong code làm chuẩn. KHÔNG dùng giá trị từ nguồn khác. Đây là theme mặc định cho người dùng mới.
+- `navy` = GIAO DIỆN XANH NAVY TRƯỚC KHI RESTYLE sang pixel (giao diện ban đầu của web: nền navy tối, card bo tròn mềm viền mờ, nút gradient tím/teal, thanh XP gradient mượt, font sans cho thân bài và font pixel nhỏ cho nhãn số như LEVEL/STREAK/XP). Không có lớp trang trí pixel.
+
+### 1.1. Cách khôi phục theme navy (làm đúng thứ tự)
+1. Dùng git: `git log` / `git log --stat -- <file style>` để tìm commit ngay TRƯỚC khi bắt đầu restyle pixel. Tạo worktree riêng để xem bản cũ chạy: `git worktree add ../solo-old <commit>`.
+2. Trích từ bản cũ các giá trị thật: màu nền/panel/viền/chữ, gradient nút, bo góc, bóng, font-family, cỡ chữ nhãn, kiểu thanh tiến độ, kiểu tab, kiểu pill.
+3. Chỉ khi KHÔNG tìm được lịch sử git, dùng bộ giá trị ƯỚC LƯỢNG (suy ra từ ảnh chụp cũ, có thể lệch nhẹ; báo cáo rõ là đã dùng bản ước lượng):
+   nền `#0A0E27`, sidebar `#0B1030`, panel `#12183B`, viền `rgba(120,110,255,.25)`, chữ `#E8EAFF`, chữ phụ `#9AA3D0`, nút chính gradient `#7C3AED→#4F46E5`, nút phụ nhấn gradient `#06B6D4→#0EA5E9`, vàng số/XP `#FFB800`, bo góc card ~16px, nút ~12px, bóng mềm có blur, thanh tiến độ gradient mượt, nhãn số font pixel nhỏ, thân bài font sans hiện đại.
+4. Khi xong, so sánh trực quan theme `navy` với worktree bản cũ ở các trang chính (mục 9) và chỉnh cho khớp.
+Không xoá commit/lịch sử, không checkout đè lên nhánh đang làm.
+
+## 2. Quy trình bắt buộc
+1. KHẢO SÁT trước, chưa sửa: hệ thống style (Tailwind config / CSS variables / styled-components / SCSS / UI library), layout gốc, nơi nạp font, nơi mount lớp trang trí, các giá trị hard-code liên quan giao diện, component Header và Sidebar (để đặt công tắc ở mục 7).
+2. Báo cáo ngắn kế hoạch, rồi làm theo thứ tự (mỗi bước một commit): (a) tách token → (b) khai báo theme pixel từ code hiện tại → (c) khai báo theme navy từ lịch sử git → (d) cơ chế đổi + lưu → (e) component công tắc + 2 vị trí đặt → (f) test.
+3. Chạy lint/typecheck/build/test hiện có. Không làm hỏng test nào đang pass.
+
+## 3. Kiến trúc theme
+### 3.1. Một nguồn duy nhất
+- Thuộc tính `data-theme="pixel" | "navy"` trên `<html>`. Registry cấu hình: `THEMES = [{id:'pixel',label:'Pixel'},{id:'navy',label:'Navy Classic'}]` để sau này thêm theme chỉ cần thêm một mục và một khối token.
+- Mọi giá trị giao diện nằm trong khối `:root[data-theme='pixel']{...}` và `:root[data-theme='navy']{...}` (hoặc tương đương trong theme config đang dùng). Component chỉ dùng token, KHÔNG hard-code màu/bo góc/bóng/font.
+
+### 3.2. Bộ token ngữ nghĩa (mỗi theme PHẢI định nghĩa đủ cùng một bộ key)
+Màu: `--bg --bg-sidebar --panel --panel-2 --border-color --text --text-muted --text-faint --accent --accent-fg --success --info --special --warn --danger --lock` và các màu danh mục `--cat-health --cat-lifestyle --cat-code --cat-learning --cat-university --cat-productivity --cat-growth --cat-daily --cat-academic --cat-default` (theme navy dùng đúng cách tô màu danh mục của bản cũ; nếu bản cũ không phân màu theo danh mục thì map các biến này về cùng một màu).
+Hình khối: `--radius-xs --radius-sm --radius-md --radius-lg --radius-xl --border-w --border-w-sm --shadow-card --shadow-btn --btn-active-transform --card-hover-transform --focus-ring`.
+Nền & nút: `--page-bg` (gồm gradient/chấm), `--hero-bg`, `--btn-primary-bg --btn-primary-fg --btn-primary-border --btn-accent-bg --btn-accent-fg --btn-secondary-border`.
+Font: `--font-display --font-num --font-body --label-size --label-tracking --label-transform`.
+Tiến độ: `--bar-track --bar-fill --bar-mask --bar-radius` (pixel: chia ô bằng mask/repeating-gradient; navy: `none`, gradient mượt).
+Trang trí: `--decor-display` (pixel: `block`, navy: `none`).
+Thêm script/test kiểm tra: hai khối theme phải có CÙNG tập key; thiếu key nào thì fail.
+
+### 3.3. Phần khác biệt cấu trúc thể hiện (chỉ bằng CSS)
+Nếu một phần giao diện khác hẳn giữa hai theme (thanh XP chia ô vs mượt, tab pixel vs segmented, pill vuông vs tròn), xử lý bằng token và selector `[data-theme='…'] .class`. KHÔNG nhân đôi JSX; nếu thật sự cần hook, chỉ được THÊM class/attribute.
+
+## 4. Lớp trang trí (cảnh nền, vật nền, hiệu ứng hạt)
+- Chỉ thuộc theme `pixel`. Ở `navy`: KHÔNG mount (không chỉ ẩn bằng CSS) lớp nền, vật nền ngẫu nhiên, hạt nhấn và các listener `pointerdown` của chúng; không còn timer/animation chạy ngầm.
+- Đổi theme phải mount/unmount sạch (không rò listener, không phần tử mồ côi).
+- Nút/tuỳ chọn "Nền trang trí Bật/Tắt" hiện có: chỉ hiển thị và hoạt động ở theme `pixel`; giữ nguyên lựa chọn của người dùng khi chuyển qua lại.
+- Hiệu ứng "nhấn lún" của card chỉ áp dụng cho `pixel`; navy dùng hiệu ứng hover/active của bản cũ.
+
+## 5. Font
+- Pixel: giữ bộ font hiện tại. Navy: font của bản cũ (lấy từ git).
+- Tối ưu tải: chỉ tải bộ font của theme đang dùng ngay; bộ còn lại tải khi người dùng bấm đổi (hoặc `preload` khi hover/focus vào công tắc). Dùng `font-display:swap`; không gây layout shift lớn khi đổi.
+- Kiểm tra tiếng Việt có dấu ở mọi font của cả hai theme.
+
+## 6. Lưu lựa chọn & chống chớp (FOUC)
+- Khóa lưu: `localStorage['ui:theme']`. Mặc định `pixel` nếu chưa có hoặc giá trị không hợp lệ.
+- Thêm script inline NHỎ trong `<head>` (chạy đồng bộ trước khi vẽ) đặt `data-theme` từ localStorage:
+  ```html
+  <script>try{var t=localStorage.getItem('ui:theme');document.documentElement.dataset.theme=(t==='navy'||t==='pixel')?t:'pixel'}catch(e){document.documentElement.dataset.theme='pixel'}</script>
+  ```
+  (Nếu dự án dùng SSR/Next.js, đặt tương đương ở root layout + `suppressHydrationWarning` đúng chỗ; không gây hydration mismatch.)
+- Đồng bộ nhiều tab: lắng nghe sự kiện `storage` để cập nhật `data-theme`.
+- Cập nhật `<meta name="theme-color">` theo theme (nếu dự án có).
+- KHÔNG ghi theme lên backend/DB mặc định. Nếu dự án đã có nơi lưu tuỳ chọn người dùng ở server (settings API) thì ghi vào "Cần xác nhận" thay vì tự thêm.
+
+## 7. Công tắc đổi giao diện: 1 component, 2 vị trí đặt
+Tạo MỘT component `ThemeSwitcher` dùng chung (nhận prop `variant`: `'header' | 'sidebar'`; mọi vị trí đọc/ghi cùng một nguồn theme nên luôn đồng bộ tức thì).
+
+### 7.1. Vị trí 1: HEADER (góc trên bên phải)
+- Hàng nút bên phải header hiện có thứ tự: [pill streak] [giỏ hàng] [chia sẻ] [avatar]. Đặt công tắc vào GIỮA nút chia sẻ và avatar: [pill streak] [giỏ hàng] [chia sẻ] [CÔNG TẮC GIAO DIỆN] [avatar].
+- `variant='header'`: nút icon gọn, cùng kích thước, bo góc, viền và khoảng cách với các nút icon lân cận (dùng đúng style component nút icon hiện có, tự đổi theo theme). Hiển thị icon đại diện theme hiện tại (ví dụ icon bảng màu/palette); bấm mở popover nhỏ hoặc menu 2 lựa chọn "Pixel" và "Navy Classic" (có dấu tích ở lựa chọn đang dùng). Hoặc segmented 2 ô icon nếu đủ chỗ. Chọn cách nào cũng phải giữ chiều cao hàng header như cũ, không đẩy lệch avatar.
+- Popover: đóng khi bấm ra ngoài/Esc, trả focus về nút, không bị cắt bởi `overflow` của header, nằm trên các lớp khác tương tự dropdown hiện có.
+
+### 7.2. Vị trí 2: SIDEBAR (cuối nhóm "THÔNG TIN")
+- Trong nhóm "THÔNG TIN" hiện có các mục: Về Dự Án, Liên Hệ & FAQ. Đặt công tắc NGAY DƯỚI mục "Liên Hệ & FAQ" (là phần tử cuối của nhóm, nằm TRÊN thẻ người dùng "Aza / LV.1 / XP / streak" ở đáy sidebar; không đè lên thẻ đó).
+- `variant='sidebar'`: một hàng giống kiểu menu item (icon palette + nhãn "Giao diện" + giá trị hiện tại "Pixel"/"Navy Classic" ở bên phải, hoặc segmented 2 ô ngang bên dưới nhãn). Cùng chiều cao/padding/bo góc/hover với các menu item hiện có. KHÔNG phải là một route/link điều hướng (dùng `<button>`/radiogroup, không đổi URL, không active state của menu).
+- Sidebar thu gọn (collapsed): chỉ hiện icon palette (căn giữa như các icon menu khác); bấm mở popover 2 lựa chọn bên cạnh sidebar. Tooltip "Giao diện".
+- Khi sidebar có thanh cuộn: công tắc cuộn cùng nhóm "THÔNG TIN", không bị thẻ người dùng che.
+- Mobile/drawer: công tắc vẫn nằm đúng vị trí trong menu mở ra từ drawer; ở header mobile nếu thiếu chỗ thì ẩn bản header và chỉ giữ bản sidebar (ghi vào báo cáo), hoặc thu gọn thành icon.
+
+### 7.3. Hành vi chung
+- Cả hai vị trí luôn hiển thị cùng một lựa chọn; bấm ở vị trí nào thì vị trí kia cập nhật ngay (cùng một nguồn state/DOM, không đồng bộ bằng "gửi sự kiện" rời rạc).
+- Truy cập: `role="radiogroup"` (aria-label "Giao diện") + `role="radio"` + `aria-checked`, điều hướng phím mũi tên/Enter/Space, `:focus-visible` rõ ràng, tên đọc được bằng screen reader. Nếu dùng popover: `aria-haspopup`, `aria-expanded`.
+- Đổi theme là tức thời, không reload, không mất state, không mất vị trí cuộn, không đóng modal đang mở.
+- Chuyển cảnh tối đa 150–200ms chỉ cho `background-color/color/border-color`; tắt hoàn toàn khi `prefers-reduced-motion: reduce`.
+- Công tắc dùng đúng style component của theme đang hiển thị (tự đổi theo theme), không hard-code màu.
+- Đây là các thành phần giao diện DUY NHẤT được thêm vào layout; không thay đổi bố cục khác của header/sidebar.
+
+## 8. Đồng bộ chức năng giữa hai theme (YÊU CẦU CỐT LÕI)
+Vì chỉ có một bộ component và một nguồn state, mọi thao tác ở theme này phải còn nguyên ở theme kia. Kiểm tra bắt buộc:
+- Hoàn thành/bắt đầu quest ở `pixel` → chuyển `navy` → quest vẫn ở trạng thái đó, XP/level/streak/thanh tiến độ/đếm "x/7" đúng như vậy; và ngược lại.
+- Thêm nhiệm vụ mới, thêm/bỏ giỏ hàng ("Đã Trong Giỏ" vẫn disabled), mở khóa gói, chọn nhân vật, bộ lọc/tab/tìm kiếm đang chọn, vị trí trên bản đồ: đều giữ nguyên sau khi đổi theme.
+- Dữ liệu hiển thị (text, số liệu, danh sách, thứ tự) hoàn toàn giống nhau giữa hai theme, kể cả pill streak ở header và thẻ người dùng ở đáy sidebar.
+- Không có request mạng nào phát sinh chỉ vì đổi theme (kiểm tra devtools Network).
+- Viết test tự động: (1) unit: chuyển theme không thay đổi store; (2) e2e (Playwright/Cypress nếu dự án đã có): làm một thao tác quest, đổi theme bằng công tắc ở header rồi bằng công tắc ở sidebar, kiểm tra trạng thái và việc hai công tắc đồng bộ; (3) snapshot/visual hai theme ở các trang chính nếu hạ tầng cho phép. Nếu chưa có hạ tầng e2e, KHÔNG thêm thư viện lớn; viết checklist thủ công trong báo cáo.
+
+## 9. Các trang cần rà soát (cả hai theme)
+Landing/Hero, Tổng quan, Campus Map & TKB, Quests (Daily / Đang làm / Gói Quest / Lịch sử, tìm kiếm, bộ lọc), Events & Thi, Quest Packages, Nhân vật, Thành Tựu, Hồ Sơ, Về Dự Án, Liên Hệ & FAQ, giỏ hàng, modal, toast, dropdown, tooltip, trạng thái empty/loading/error, sidebar thu gọn/mở rộng, trạng thái hover/active/disabled/locked/focus.
+Ở mỗi theme: header (kể cả vị trí công tắc giữa nút chia sẻ và avatar), cuối nhóm "THÔNG TIN" trong sidebar (công tắc dưới "Liên Hệ & FAQ", trên thẻ người dùng) phải đẹp, đủ tương phản (WCAG AA ≥ 4.5:1 chữ nhỏ), không vỡ layout ở 360 / 768 / 1280px, không cuộn ngang.
+
+## 10. Việc KHÔNG làm
+- Không thêm/đổi/xoá hình ảnh, icon có sẵn, sprite, avatar, logo, ảnh gói quest (icon palette cho công tắc dùng thư viện icon đang có, không thêm thư viện icon mới).
+- Không thêm thư viện (chỉ khai báo font nếu thiếu); không sửa backend/DB/cấu hình build ngoài việc nạp font.
+- Không refactor logic, không đổi tên component/props/route/store key, không đổi text hiện có, không đổi layout/thứ tự khối ngoài việc chèn 2 công tắc.
+- Không xoá style/theme cũ để "dọn dẹp" khi chưa chắc; không "tiện tay" sửa lỗi khác (chỉ ghi báo cáo).
+
+## 11. Checklist nghiệm thu (tự kiểm tra, báo cáo từng dòng)
+- [ ] Công tắc nằm đúng: (1) header, giữa nút chia sẻ và avatar; (2) sidebar, cuối nhóm "THÔNG TIN" ngay dưới "Liên Hệ & FAQ" và trên thẻ người dùng. Hai nơi luôn hiển thị cùng lựa chọn.
+- [ ] Sidebar thu gọn và mobile: công tắc vẫn dùng được, không che/đè thẻ người dùng, không làm lệch avatar.
+- [ ] Đổi qua lại hai theme không mất state, không reload, không remount route, không request mạng.
+- [ ] Mọi chức năng hoạt động giống hệt ở cả hai theme; thao tác ở theme này hiện đúng ở theme kia.
+- [ ] Theme `pixel` giống y giao diện hiện tại (so với ảnh chụp trước khi sửa); theme `navy` khớp bản trước restyle (so với worktree/ảnh cũ).
+- [ ] Hai khối theme có cùng tập token (script kiểm tra pass); không còn màu/bo góc/bóng/font hard-code trong component.
+- [ ] Lớp trang trí chỉ tồn tại ở `pixel`; sang `navy` thì gỡ sạch (listener, timer, DOM).
+- [ ] Không chớp sai giao diện khi tải lại (FOUC); lựa chọn được nhớ; đồng bộ giữa các tab.
+- [ ] Công tắc truy cập tốt (bàn phím, ARIA, focus-visible, Esc đóng popover); `prefers-reduced-motion` tắt chuyển cảnh.
+- [ ] Tiếng Việt có dấu đúng ở mọi font; đạt AA; không cuộn ngang ở 360/768/1280px.
+- [ ] `git diff --stat` không có file ảnh/asset; không có thay đổi trong logic/store/API.
+- [ ] Build, lint, typecheck, test đều pass.
+
+## 12. Báo cáo cuối
+(1) Danh sách file thêm/sửa và lý do, (2) commit/nguồn dùng để khôi phục theme navy (hoặc nêu rõ đã dùng bản ước lượng), (3) ảnh chụp/mô tả hai theme ở Tổng quan, Quests, Quest Packages, Campus Map, kèm ảnh vị trí 2 công tắc, (4) mục "Cần xác nhận" (lưu theme lên server, cách xử lý header mobile nếu thiếu chỗ), (5) lỗi khác phát hiện nhưng KHÔNG tự sửa.

@@ -9,13 +9,15 @@
     <meta property="og:description" content="Web app to-do RPG dành cho sinh viên đại học. READY TO BECOME BETTER? Biến việc học và thói quen thành nhiệm vụ, nhận XP, thăng hạng và giữ streak." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0C1020" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <!-- Google Fonts: Midnight & Champagne Soft Pixel (Pixelify Sans, Press Start 2P, Nunito + Be Vietnam Pro fallback) -->
+    <!-- Google Fonts: Base Vietnamese sans + tiny pixel numerals; Pixelify Sans loaded conditionally for pixel theme -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script>try{var t=localStorage.getItem('ui:theme');var th=(t==='navy'||t==='pixel')?t:'pixel';document.documentElement.dataset.theme=th;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=th==='navy'?'#0A0E27':'#0C1020';if(th==='pixel'){var l=document.createElement('link');l.id='theme-font-pixelify';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&display=swap';document.head.appendChild(l);}}catch(e){document.documentElement.dataset.theme='pixel'}</script>
   </head>
-  <body class="bg-[#0C1020] text-[#F3EFE6] min-h-screen selection:bg-[#E8C27A] selection:text-[#070A15]">
+  <body class="min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
