@@ -361,13 +361,13 @@ html.light .decor-moon {
 }
 
 /* Subtle translucency on mobile bottom nav so the pixel hills/ground beneath remain gently visible */
-html:not([data-decor="off"]) .mobile-bottom-nav {
+html[data-theme="pixel"]:not([data-decor="off"]) .mobile-bottom-nav {
   background: color-mix(in srgb, var(--bg-sidebar) 82%, transparent);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
 }
 
-html:not([data-decor="off"]) .mobile-bottom-nav a[aria-current="page"] {
+html[data-theme="pixel"]:not([data-decor="off"]) .mobile-bottom-nav a[aria-current="page"] {
   background: color-mix(in srgb, var(--panel-2) 84%, transparent);
 }
 
@@ -502,14 +502,14 @@ html:not([data-decor="off"]) .mobile-bottom-nav a[aria-current="page"] {
 }
 
 /* Section 6.3: Active press ("nhấn lún") on clickable cards only when decor is enabled */
-html:not([data-decor="off"]) .ui-card[data-surface="interactive"]:not([aria-disabled="true"]):not(:disabled):not(:has(button:active, a:active, input:active, select:active)):active,
-html:not([data-decor="off"]) .quest-card:not([data-status="locked"]):not([aria-disabled="true"]):not(:has(button:active, a:active)):active,
-html:not([data-decor="off"]) .packages-page .ui-card:not([aria-disabled="true"]):not(:has(button:active, a:active)):active,
-html:not([data-decor="off"]) .welcome-character:not([aria-disabled="true"]):active,
-html:not([data-decor="off"]) .welcome-preview-row:not(:has(button:active, a:active)):active,
-html:not([data-decor="off"]) .bento-card:not([aria-disabled="true"]):active,
-html:not([data-decor="off"]) .overview-quest-row:not(:has(button:active, a:active, summary:active)):active,
-html:not([data-decor="off"]) .skin-card:not(:disabled):not([aria-disabled="true"]):active {
+html[data-theme="pixel"]:not([data-decor="off"]) .ui-card[data-surface="interactive"]:not([aria-disabled="true"]):not(:disabled):not(:has(button:active, a:active, input:active, select:active)):active,
+html[data-theme="pixel"]:not([data-decor="off"]) .quest-card:not([data-status="locked"]):not([aria-disabled="true"]):not(:has(button:active, a:active)):active,
+html[data-theme="pixel"]:not([data-decor="off"]) .packages-page .ui-card:not([aria-disabled="true"]):not(:has(button:active, a:active)):active,
+html[data-theme="pixel"]:not([data-decor="off"]) .welcome-character:not([aria-disabled="true"]):active,
+html[data-theme="pixel"]:not([data-decor="off"]) .welcome-preview-row:not(:has(button:active, a:active)):active,
+html[data-theme="pixel"]:not([data-decor="off"]) .bento-card:not([aria-disabled="true"]):active,
+html[data-theme="pixel"]:not([data-decor="off"]) .overview-quest-row:not(:has(button:active, a:active, summary:active)):active,
+html[data-theme="pixel"]:not([data-decor="off"]) .skin-card:not(:disabled):not([aria-disabled="true"]):active {
   transform: translateY(3px);
   transition-duration: 0.08s;
 }
@@ -531,14 +531,14 @@ html:not([data-decor="off"]) .skin-card:not(:disabled):not([aria-disabled="true"
   .decor-particles {
     display: none !important;
   }
-  html:not([data-decor="off"]) .ui-card[data-surface="interactive"]:active,
-  html:not([data-decor="off"]) .quest-card:active,
-  html:not([data-decor="off"]) .packages-page .ui-card:active,
-  html:not([data-decor="off"]) .welcome-character:active,
-  html:not([data-decor="off"]) .welcome-preview-row:active,
-  html:not([data-decor="off"]) .bento-card:active,
-  html:not([data-decor="off"]) .overview-quest-row:active,
-  html:not([data-decor="off"]) .skin-card:active {
+  html[data-theme="pixel"]:not([data-decor="off"]) .ui-card[data-surface="interactive"]:active,
+  html[data-theme="pixel"]:not([data-decor="off"]) .quest-card:active,
+  html[data-theme="pixel"]:not([data-decor="off"]) .packages-page .ui-card:active,
+  html[data-theme="pixel"]:not([data-decor="off"]) .welcome-character:active,
+  html[data-theme="pixel"]:not([data-decor="off"]) .welcome-preview-row:active,
+  html[data-theme="pixel"]:not([data-decor="off"]) .bento-card:active,
+  html[data-theme="pixel"]:not([data-decor="off"]) .overview-quest-row:active,
+  html[data-theme="pixel"]:not([data-decor="off"]) .skin-card:active {
     transform: none !important;
   }
 }

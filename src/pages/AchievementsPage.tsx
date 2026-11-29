@@ -66,6 +66,7 @@ export const AchievementsPage: React.FC = () => {
       <div className="achievement-tabs flex items-center gap-2 p-1.5 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] max-w-fit">
         <button
           type="button"
+          aria-pressed={activeTab === 'achievements'}
           onClick={() => setActiveTab('achievements')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-[6px] border-2 font-heading font-bold text-caption sm:text-body transition-colors cursor-pointer ${
             activeTab === 'achievements'
@@ -88,6 +89,7 @@ export const AchievementsPage: React.FC = () => {
 
         <button
           type="button"
+          aria-pressed={activeTab === 'rewards'}
           onClick={() => setActiveTab('rewards')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-[6px] border-2 font-heading font-bold text-caption sm:text-body transition-colors cursor-pointer ${
             activeTab === 'rewards'
@@ -114,9 +116,10 @@ export const AchievementsPage: React.FC = () => {
         <>
           {/* Filter Row */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 p-1 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-caption font-body">
+            <div className="achievement-status-filter flex items-center gap-1.5 p-1 rounded-[8px] bg-[#0A0E1B] border-2 border-[#070A15] shadow-[2px_3px_0_0_rgba(0,0,0,0.35)] text-caption font-body">
               <button
                 type="button"
+                aria-pressed={filterStatus === 'all'}
                 onClick={() => setFilterStatus('all')}
                 className={`px-3 py-1.5 rounded-[6px] border-2 font-bold transition-colors cursor-pointer ${
                   filterStatus === 'all'
@@ -128,6 +131,7 @@ export const AchievementsPage: React.FC = () => {
               </button>
               <button
                 type="button"
+                aria-pressed={filterStatus === 'unlocked'}
                 onClick={() => setFilterStatus('unlocked')}
                 className={`px-3 py-1.5 rounded-[6px] border-2 font-bold transition-colors cursor-pointer ${
                   filterStatus === 'unlocked'
@@ -139,6 +143,7 @@ export const AchievementsPage: React.FC = () => {
               </button>
               <button
                 type="button"
+                aria-pressed={filterStatus === 'locked'}
                 onClick={() => setFilterStatus('locked')}
                 className={`px-3 py-1.5 rounded-[6px] border-2 font-bold transition-colors cursor-pointer ${
                   filterStatus === 'locked'

@@ -118,11 +118,21 @@ export const QuestCard: React.FC<QuestCardProps> = ({
   const titleFontClass = isAsciiDisplay(name) ? 'font-display' : 'font-heading';
   const sourceFontClass = sourceLabel && isAsciiDisplay(sourceLabel) ? 'font-display' : 'font-body';
 
+  const updateMouseSpot = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isCompleted || isLocked) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--quest-mouse-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--quest-mouse-y', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <Card
       variant={isCompleted ? 'surface' : isBoss ? 'gold' : 'interactive'}
       category={category}
       data-status={status}
+      data-daily-tag={sourceLabel === 'Daily' ? 'true' : undefined}
+      onMouseEnter={updateMouseSpot}
+      onMouseMove={updateMouseSpot}
       className={`quest-card overflow-hidden p-5 transition-transform duration-150 ${
         isCompleted ? 'opacity-80' : ''
       }`}

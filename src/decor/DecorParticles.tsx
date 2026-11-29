@@ -21,6 +21,7 @@ interface DecorParticlesProps {
 export const DecorParticles: React.FC<DecorParticlesProps> = ({ enabled, reducedMotion }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const lastBurstRef = useRef<number>(0);
+  const timersRef = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     if (!enabled || reducedMotion) return;
@@ -64,18 +65,22 @@ export const DecorParticles: React.FC<DecorParticlesProps> = ({ enabled, reduced
 
       container.appendChild(frag);
 
-      window.setTimeout(() => {
+      const tid = window.setTimeout(() => {
+        timersRef.current.delete(tid);
         for (const el of created) {
           if (el.parentNode === container) {
             container.removeChild(el);
           }
         }
       }, 600);
+      timersRef.current.add(tid);
     };
 
     document.addEventListener('pointerdown', handlePointerDown, { passive: true });
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown);
+      timersRef.current.forEach(id => window.clearTimeout(id));
+      timersRef.current.clear();
       if (containerRef.current) {
         containerRef.current.textContent = '';
       }

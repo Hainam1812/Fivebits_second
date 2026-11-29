@@ -214,3 +214,82 @@ test('switching themes updates theme storage/DOM without altering game store or 
     }
   }
 });
+
+test('ThemeSwitcher contains zero hardcoded theme hex colors or pixel shadow/radius literals', () => {
+  const switcherPath = path.resolve(process.cwd(), 'src/components/ui/ThemeSwitcher.tsx');
+  const src = fs.readFileSync(switcherPath, 'utf8');
+
+  assert.equal(/#[0-9A-Fa-f]{3,8}/.test(src), false, 'ThemeSwitcher must not hardcode hex colors');
+  assert.equal(/shadow-\[/.test(src), false, 'ThemeSwitcher must not hardcode shadow literals');
+  assert.equal(/rounded-\[/.test(src), false, 'ThemeSwitcher must not hardcode radius literals');
+  assert.equal(/pointerdown/.test(src), true, 'ThemeSwitcher popover should close on outside pointerdown');
+});
+
+test('decor.css and DecorRoot gate pixel-only decor, translucency, and active-press FX strictly to pixel theme', () => {
+  const decorCss = fs.readFileSync(path.resolve(process.cwd(), 'src/decor/decor.css'), 'utf8');
+  const decorRoot = fs.readFileSync(path.resolve(process.cwd(), 'src/decor/DecorRoot.tsx'), 'utf8');
+
+  assert.equal(
+    /html:not\(\[data-decor="off"\]\)/.test(decorCss),
+    false,
+    'decor.css must scope html:not([data-decor="off"]) rules to html[data-theme="pixel"]'
+  );
+  assert.equal(
+    /html\[data-theme="pixel"\]:not\(\[data-decor="off"\]\)/.test(decorCss),
+    true,
+    'decor.css should scope pixel card active press & bottom-nav translucency to data-theme="pixel"'
+  );
+  assert.match(decorRoot, /theme !== 'pixel'/);
+});
+
+test('initThemeSync synchronizes theme across tabs via window storage event', async () => {
+  const store = new Map<string, string>([[THEME_STORAGE_KEY, 'pixel']]);
+  const storageHandlers: Array<(event: { key: string | null }) => void> = [];
+  const metaTag = { content: '#0C1020' };
+
+  const prevWindow = (globalThis as Record<string, unknown>).window;
+  const prevDocument = (globalThis as Record<string, unknown>).document;
+
+  (globalThis as Record<string, unknown>).window = {
+    localStorage: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => store.set(k, v),
+      removeItem: (k: string) => store.delete(k),
+    },
+    addEventListener: (type: string, cb: (event: { key: string | null }) => void) => {
+      if (type === 'storage') storageHandlers.push(cb);
+    },
+  };
+
+  (globalThis as Record<string, unknown>).document = {
+    documentElement: { dataset: {} as Record<string, string> },
+    querySelector: (selector: string) => (selector === 'meta[name="theme-color"]' ? metaTag : null),
+    getElementById: () => ({ id: 'theme-font-pixelify' }),
+    createElement: () => ({ id: '', rel: '', href: '' }),
+    head: { appendChild: () => {} },
+  };
+
+  try {
+    const mod = await import(`../theme/theme.ts?syncTest=${Date.now()}`);
+    mod.initThemeSync();
+    assert.equal((globalThis as Record<string, any>).document.documentElement.dataset.theme, 'pixel');
+    assert.equal(storageHandlers.length, 1);
+
+    // Simulate another tab switching to navy
+    store.set(THEME_STORAGE_KEY, 'navy');
+    storageHandlers[0]({ key: THEME_STORAGE_KEY });
+    assert.equal((globalThis as Record<string, any>).document.documentElement.dataset.theme, 'navy');
+    assert.equal(metaTag.content, '#0A0E27');
+  } finally {
+    if (prevWindow === undefined) {
+      delete (globalThis as Record<string, unknown>).window;
+    } else {
+      (globalThis as Record<string, unknown>).window = prevWindow;
+    }
+    if (prevDocument === undefined) {
+      delete (globalThis as Record<string, unknown>).document;
+    } else {
+      (globalThis as Record<string, unknown>).document = prevDocument;
+    }
+  }
+});

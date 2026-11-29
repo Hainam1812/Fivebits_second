@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { BRAND } from '../config/brand.js';
 import { Button } from '../components/ui/Button.js';
 import { Card } from '../components/ui/Card.js';
+import { HomeCarousel } from '../components/home/HomeCarousel.js';
 import { DAILY_QUESTS } from '../data/dailyQuests.js';
 import { QUEST_PACKAGES } from '../data/questPackages.js';
 import charactersData from '../data/characters.json' with { type: 'json' };
@@ -34,6 +35,9 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div ref={pageRef} className="welcome-page">
+      {/* Intro Image Carousel */}
+      <HomeCarousel />
+
       {/* Hero Section */}
       <section className="welcome-hero">
         <div className="welcome-copy">
