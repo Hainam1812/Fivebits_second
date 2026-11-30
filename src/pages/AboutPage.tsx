@@ -93,23 +93,33 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div data-about-reveal className="about-team-avatars">
-          {TEAM_MEMBERS.map(member => (
-            <div key={member.id} className="about-team-member">
-              <div className="about-member-circle">
-                {member.avatarUrl && !brokenAvatars[member.id] ? (
-                  <img
-                    src={member.avatarUrl}
-                    alt="SV K26 TNT1"
-                    className="w-full h-full object-cover"
-                    onError={() => setBrokenAvatars(prev => ({ ...prev, [member.id]: true }))}
-                  />
-                ) : (
-                  <User className="w-8 h-8 text-[#9AA0BD]" aria-hidden="true" />
-                )}
+          {TEAM_MEMBERS.map(member => {
+            const baseUrl = (import.meta.env?.BASE_URL || './').replace(/\/$/, '');
+            const avatarSrc = member.avatarUrl
+              ? (member.avatarUrl.startsWith('http')
+                ? member.avatarUrl
+                : `${baseUrl}${member.avatarUrl.startsWith('/') ? '' : '/'}${member.avatarUrl}`)
+              : undefined;
+
+            return (
+              <div key={member.id} className="about-team-member">
+                <div className="about-member-circle">
+                  {avatarSrc && !brokenAvatars[member.id] ? (
+                    <img
+                      src={avatarSrc}
+                      alt={member.name}
+                      referrerPolicy="no-referrer"
+                      className="about-member-img"
+                      onError={() => setBrokenAvatars(prev => ({ ...prev, [member.id]: true }))}
+                    />
+                  ) : (
+                    <User className="w-8 h-8 text-[#9AA0BD]" aria-hidden="true" />
+                  )}
+                </div>
+                <span className="about-member-label">{member.name}</span>
               </div>
-              <span className="about-member-label">SV K26 TNT1</span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

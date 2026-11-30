@@ -1902,18 +1902,29 @@ main p {
   text-align: center;
 }
 
-/* Preserved circular team avatar per Section 6 ("trừ avatar tròn sẵn có") */
+/* Square team avatar frame with zero white border & centered cover fit */
 .about-member-circle {
   width: 80px;
   height: 80px;
-  border-radius: 9999px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
   overflow: hidden;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 3px solid var(--ink);
   background: var(--panel-2);
   box-shadow: var(--shadow-hard-sm);
+}
+
+.about-member-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.03);
 }
 
 .about-member-label {
