@@ -253,6 +253,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Focus Mode closing transition squares match Pixel solid black tiles */
+[data-theme='navy'] .focus-grid-tile,
+[data-theme='navy'] .focus-reduced-veil {
+  background: #070A15;
+}
+
 /* Scrollbar */
 [data-theme='navy'] html,
 [data-theme='navy'] body,
@@ -507,63 +513,179 @@
   color: #E2E8F0;
 }
 
-[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]):hover {
-  border-color: color-mix(in srgb, var(--frame-color, #38BDF8) 88%, #ffffff 12%);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+/* ==========================================================================
+   NAVY CLASSIC — QUESTS PAGE (PAGE BG, UNLOCKED CATEGORY CARDS, HOVER GLOW)
+   Strictly scoped under [data-theme='navy'] .quests-page.
+   Preserves Daily Quest ([data-daily-tag="true"]) & Locked ([data-status="locked"]) rules.
+   ========================================================================== */
+
+[data-theme='navy'] body:has(.quests-page),
+[data-theme='navy'] .app-shell:has(.quests-page) {
+  background-color: #0C1426;
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.08), transparent 45%),
+    linear-gradient(90deg, #0C1426 0%, #151638 100%);
 }
 
-/* Daily-tagged quest card frame in Quests page (Navy Classic only - always softly glowing + warm gentle cursor spotlight) */
+[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) {
+  --q-accent: #6366F1;
+  --q-tint: #232A52;
+  --frame-color: var(--q-accent);
+  border: 2px solid var(--q-accent);
+  border-radius: 20px;
+  background: linear-gradient(155deg, var(--q-tint) 0%, #1E2232 45%, #16192B 100%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--q-accent) 25%, transparent),
+    0 0 16px color-mix(in srgb, var(--q-accent) 22%, transparent),
+    0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category="health"]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) {
+  --q-accent: #F5A524;
+  --q-tint: #3F3A39;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category="lifestyle"]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) {
+  --q-accent: #FF7F6B;
+  --q-tint: #46384B;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category="code"]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) {
+  --q-accent: #3B82F6;
+  --q-tint: #22407A;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category="learning"]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) {
+  --q-accent: #8B5CF6;
+  --q-tint: #2E2B63;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category="university"]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]),
+[data-theme='navy'] .quests-page .quest-card[data-category="academic"]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) {
+  --q-accent: #06B6D4;
+  --q-tint: #15405C;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category="productivity"]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) {
+  --q-accent: #F43F5E;
+  --q-tint: #46304F;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category="growth"]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) {
+  --q-accent: #D868F0;
+  --q-tint: #3F2C63;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]):hover,
+[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]):focus-within {
+  border-color: color-mix(in srgb, var(--q-accent) 92%, #ffffff 8%);
+  box-shadow:
+    0 0 0 1px var(--q-accent),
+    0 0 26px color-mix(in srgb, var(--q-accent) 50%, transparent),
+    0 12px 34px color-mix(in srgb, var(--q-accent) 25%, transparent),
+    0 10px 26px rgba(0, 0, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]),
+  [data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]):hover,
+  [data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]):focus-within {
+    transform: none;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) h4 {
+  color: #F3F4F8;
+  font-weight: 800;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) .quest-card-body p {
+  color: #C8D0D9;
+  line-height: 1.6;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) .quest-actions {
+  border-top-width: 1px;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Keep locked cards dark, sunken, and free of hover glow */
+[data-theme='navy'] .quests-page .quest-card[data-status="locked"]:hover,
+[data-theme='navy'] .quests-page .quest-card[data-status="locked"]:focus-within {
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: var(--shadow-card);
+  transform: none;
+}
+
+/* Daily-tagged quest card frame in Quests page (Navy Classic only - bright, softly blended, subtle reflection with pale-mint frame) */
 [data-theme='navy'] .quests-page .quest-card[data-daily-tag="true"]:not([data-status="completed"]):not([data-status="locked"]) {
   background:
-    radial-gradient(ellipse 85% 75% at 12% 10%, rgba(16, 218, 148, 0.12) 0%, rgba(20, 184, 166, 0.04) 46%, rgba(11, 18, 40, 0.96) 78%),
-    #0B1228;
-  border-color: rgba(20, 228, 152, 0.85);
+    radial-gradient(ellipse 92% 80% at 12% 8%, rgba(45, 245, 182, 0.16) 0%, rgba(34, 211, 190, 0.07) 44%, transparent 78%),
+    radial-gradient(ellipse 75% 65% at 88% 92%, rgba(34, 211, 238, 0.065) 0%, rgba(16, 185, 129, 0.025) 48%, transparent 76%),
+    linear-gradient(128deg, rgba(209, 250, 229, 0.055) 0%, rgba(52, 245, 185, 0.03) 28%, rgba(18, 34, 68, 0.20) 60%, rgba(45, 212, 191, 0.045) 100%),
+    linear-gradient(160deg, #13254A 0%, #0E1A36 65%, #0D1732 100%);
+  border-width: 1.5px;
+  border-color: rgba(134, 247, 208, 0.62);
   box-shadow:
-    0 0 0 0.5px rgba(20, 228, 152, 0.42),
-    0 0 18px rgba(16, 220, 148, 0.20),
-    0 10px 26px rgba(0, 0, 0, 0.34),
-    inset 0 0 18px rgba(16, 220, 148, 0.09);
+    0 0 0 1px rgba(134, 247, 208, 0.12),
+    0 0 22px rgba(32, 242, 178, 0.14),
+    0 12px 30px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(220, 252, 237, 0.16),
+    inset 0 0 24px rgba(45, 245, 182, 0.09);
 }
 
 [data-theme='navy'] .quests-page .quest-card[data-daily-tag="true"]:not([data-status="completed"]):not([data-status="locked"])::after {
   background: radial-gradient(
-    240px circle at var(--quest-mouse-x, 50%) var(--quest-mouse-y, 50%),
-    rgba(52, 211, 153, 0.14) 0%,
-    rgba(45, 212, 191, 0.07) 44%,
-    rgba(251, 191, 36, 0.025) 68%,
-    transparent 82%
+    260px circle at var(--quest-mouse-x, 50%) var(--quest-mouse-y, 50%),
+    rgba(134, 247, 208, 0.12) 0%,
+    rgba(45, 225, 196, 0.065) 42%,
+    rgba(56, 189, 248, 0.025) 68%,
+    transparent 84%
   );
   transition: opacity 0.28s ease;
 }
 
 [data-theme='navy'] .quests-page .quest-card[data-daily-tag="true"]:not([data-status="completed"]):not([data-status="locked"])::before {
+  padding: 2.25px;
   background: radial-gradient(
-    200px circle at var(--quest-mouse-x, 50%) var(--quest-mouse-y, 50%),
-    rgba(110, 231, 183, 0.72) 0%,
-    rgba(52, 211, 153, 0.38) 42%,
+    220px circle at var(--quest-mouse-x, 50%) var(--quest-mouse-y, 50%),
+    rgba(220, 252, 237, 0.45) 0%,
+    rgba(110, 231, 183, 0.28) 42%,
     transparent 76%
   );
   transition: opacity 0.28s ease;
 }
 
 [data-theme='navy'] .quests-page .quest-card[data-daily-tag="true"]:not([data-status="completed"]):not([data-status="locked"]):hover {
-  border-color: rgba(52, 235, 168, 0.92);
+  border-color: rgba(167, 250, 221, 0.78);
   box-shadow:
-    0 0 0 0.5px rgba(52, 235, 168, 0.50),
-    0 0 22px rgba(20, 224, 152, 0.25),
-    0 12px 28px rgba(0, 0, 0, 0.38),
-    inset 0 0 20px rgba(34, 211, 154, 0.11);
+    0 0 0 1px rgba(167, 250, 221, 0.18),
+    0 0 28px rgba(45, 248, 188, 0.19),
+    0 14px 34px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(236, 253, 245, 0.21),
+    inset 0 0 28px rgba(52, 245, 185, 0.12);
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-daily-tag="true"]:not([data-status="completed"]):not([data-status="locked"]) .quest-card-body p {
+  color: #B4C0E4;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-daily-tag="true"]:not([data-status="completed"]):not([data-status="locked"]) .quest-actions {
+  border-top-color: rgba(134, 247, 208, 0.16);
 }
 
 [data-theme='navy'] .quests-page .quest-card[data-daily-tag="true"]:not([data-status="completed"]):not([data-status="locked"]) .quest-source-badge {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: rgba(20, 232, 155, 0.55) !important;
-  color: #34F5A8 !important;
+  background: rgba(52, 245, 185, 0.16);
+  border-color: rgba(134, 247, 208, 0.56) !important;
+  color: #6EE7B7 !important;
 }
 
 [data-theme='navy'] .quests-page .quest-card[data-daily-tag="true"]:not([data-status="completed"]):not([data-status="locked"]) .quest-source-badge > span:first-child {
-  background-color: #34F5A8 !important;
-  box-shadow: 0 0 8px rgba(52, 245, 168, 0.7);
+  background-color: #6EE7B7 !important;
+  box-shadow: 0 0 6px rgba(110, 231, 183, 0.45);
 }
 
 /* QuestCard Pills, Badges & Action Buttons (matches 00:32 - 00:48) */
@@ -671,6 +793,179 @@
   background: #131A36;
   border-color: rgba(148, 163, 184, 0.2);
   color: var(--text);
+}
+
+/* ==========================================================================
+   NAVY CLASSIC — QUESTS PAGE CHIPS, BADGES, BUTTONS & GROUP HEADERS
+   ========================================================================== */
+
+/* Package chip & dot on unlocked non-daily cards */
+[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) .quest-source-badge {
+  background: color-mix(in srgb, var(--q-accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--q-accent) 70%, transparent) !important;
+  border-radius: 999px;
+  color: var(--q-accent) !important;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-category]:not([data-daily-tag="true"]):not([data-status="completed"]):not([data-status="locked"]) .quest-source-badge > span:first-child {
+  border-radius: 9999px;
+  background-color: var(--q-accent) !important;
+}
+
+/* Category label on unlocked cards */
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) .quest-source-badge + span {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #BAA7F0 !important;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Difficulty & BOSS badges on unlocked cards */
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) span.font-display.bg-\[\#070A15\].border-\[\#34D3A0\] {
+  background: #0F3A33;
+  border: 1px solid #1E9E73;
+  color: #5DCA9A;
+}
+
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) span.font-display.bg-\[\#070A15\].border-\[\#62B6F7\] {
+  background: #1A2A55;
+  border: 1px solid #3B63B8;
+  color: #7DA4D9;
+}
+
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) span.font-display.bg-\[\#070A15\].border-\[\#FF8C6B\] {
+  background: #4A1F2E;
+  border: 1px solid #B8456A;
+  color: #F0809E;
+}
+
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) span.font-display.bg-\[\#070A15\].border-\[\#E8C27A\] {
+  background: rgba(232, 160, 30, 0.12);
+  border: 1px solid #E8A01E;
+  color: #F5C451;
+}
+
+/* +N XP pill on unlocked cards */
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) .border-\[\#8F6F2C\].text-\[\#E8C27A\] {
+  background: #2A0F5C;
+  border: 1px solid #5B2FB8;
+  color: #DDD0FE;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+/* "Chưa bắt đầu" status badge on unlocked cards */
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) span.bg-\[\#1F2650\].border-\[\#070A15\] {
+  background: #1E2638;
+  border: 1px solid #3A4560;
+  color: #D7DAEC;
+}
+
+/* "Đang khóa" badge & lock banner on locked cards */
+[data-theme='navy'] .quests-page .quest-card[data-status="locked"] span.bg-\[\#070A15\].border-\[\#8E93AD\] {
+  background: #3A0F26;
+  border: 1px solid #D03562;
+  color: #F0507E;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-status="locked"] .text-\[\#FF8C6B\].border-\[\#FF8C6B\] {
+  background: rgba(80, 15, 40, 0.7);
+  border: 1px solid rgba(208, 53, 98, 0.35);
+  border-radius: 10px;
+  color: #F0809E;
+}
+
+/* "Chi tiết" & "Bắt đầu" buttons on unlocked cards */
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) .quest-actions > button[data-variant="secondary"]:first-child {
+  background: transparent;
+  border-color: transparent;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+[data-theme='navy'] .quests-page .quest-card:not([data-status="completed"]):not([data-status="locked"]) .quest-actions > button[data-variant="secondary"]:first-child:hover:not(:disabled) {
+  background: transparent;
+  border-color: transparent;
+  color: #C4B5FD;
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-status="todo"] .quest-actions > .ui-button[data-variant="primary"] {
+  background: linear-gradient(135deg, #14D8B0 0%, #0FB3E9 100%);
+  color: #071020;
+  font-weight: 800;
+  border: 1px solid rgba(45, 212, 191, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(20, 216, 176, 0.40);
+}
+
+[data-theme='navy'] .quests-page .quest-card[data-status="todo"] .quest-actions > .ui-button[data-variant="primary"]:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px rgba(15, 179, 233, 0.55);
+}
+
+/* Package Group Headers ("Gym Rat · 0/6" + fading line) */
+[data-theme='navy'] .quests-page .quest-group-header {
+  --q-accent: #6366F1;
+  background: linear-gradient(90deg, #0C1426 0%, #151638 100%);
+  border-bottom: none;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header[data-category="health"] {
+  --q-accent: #F5A524;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header[data-category="lifestyle"] {
+  --q-accent: #FF7F6B;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header[data-category="code"] {
+  --q-accent: #3B82F6;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header[data-category="learning"] {
+  --q-accent: #8B5CF6;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header[data-category="university"],
+[data-theme='navy'] .quests-page .quest-group-header[data-category="academic"] {
+  --q-accent: #06B6D4;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header[data-category="productivity"] {
+  --q-accent: #F43F5E;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header[data-category="growth"] {
+  --q-accent: #D868F0;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header[data-category="daily"] {
+  --q-accent: #E8C27A;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header h2 {
+  color: var(--q-accent) !important;
+  font-weight: 800;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header h2 > span:first-child {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--q-accent) !important;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header h2 > span:last-child {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+[data-theme='navy'] .quests-page .quest-group-header > span:last-child {
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--q-accent) 55%, transparent), transparent) !important;
+  opacity: 1 !important;
 }
 
 /* Buttons */
@@ -1749,3 +2044,1146 @@
 [data-theme='navy'] .pixel-dot-bg {
   background-image: none;
 }
+
+/* ==========================================================================
+   NAVY CLASSIC — QUEST PACKAGES CARDS
+   Strictly scoped under [data-theme='navy'] .packages-page
+   ========================================================================== */
+
+[data-theme='navy'] body:has(.packages-page),
+[data-theme='navy'] .app-shell:has(.packages-page) {
+  background-color: #0A0F22;
+  background-image: radial-gradient(circle at 18% 8%, rgba(99, 102, 241, 0.08), transparent 45%);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] {
+  --qp-accent: #6366F1;
+  --qp-tint: #232A52;
+  border: 2px solid var(--qp-accent);
+  border-radius: 20px;
+  background: linear-gradient(155deg, var(--qp-tint) 0%, #141A3C 85%, #131938 100%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--qp-accent) 25%, transparent),
+    0 0 18px color-mix(in srgb, var(--qp-accent) 22%, transparent),
+    0 10px 28px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="health"] {
+  --qp-accent: #F5A524;
+  --qp-tint: #3D3A3C;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="lifestyle"] {
+  --qp-accent: #FF7F6B;
+  --qp-tint: #46384B;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="code"] {
+  --qp-accent: #3B82F6;
+  --qp-tint: #22407A;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="learning"] {
+  --qp-accent: #8B5CF6;
+  --qp-tint: #2E2B63;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="university"] {
+  --qp-accent: #06B6D4;
+  --qp-tint: #15405C;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="productivity"] {
+  --qp-accent: #F43F5E;
+  --qp-tint: #46304F;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="growth"] {
+  --qp-accent: #D868F0;
+  --qp-tint: #3F2C63;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category]:hover,
+[data-theme='navy'] .packages-page .ui-card[data-category]:focus-within {
+  box-shadow:
+    0 0 0 1px var(--qp-accent),
+    0 0 28px color-mix(in srgb, var(--qp-accent) 50%, transparent),
+    0 12px 36px color-mix(in srgb, var(--qp-accent) 25%, transparent),
+    0 10px 28px rgba(0, 0, 0, 0.35);
+  border-color: color-mix(in srgb, var(--qp-accent) 88%, #ffffff 12%);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='navy'] .packages-page .ui-card[data-category],
+  [data-theme='navy'] .packages-page .ui-card[data-category]:hover,
+  [data-theme='navy'] .packages-page .ui-card[data-category]:focus-within {
+    transform: none;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+}
+
+/* Icon frame & sprite sizing inside Quest Package cards */
+[data-theme='navy'] .packages-page .ui-card[data-category] .w-28.h-28 {
+  width: 144px;
+  height: 144px;
+  padding: 12px;
+  border-radius: 22px;
+  background-color: #0A0F24;
+  border: 1.5px solid #2A3563;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category]:hover .w-28.h-28,
+[data-theme='navy'] .packages-page .ui-card[data-category]:focus-within .w-28.h-28 {
+  border-color: color-mix(in srgb, var(--qp-accent) 55%, #2A3563);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] .w-28.h-28 img {
+  image-rendering: pixelated;
+  transform-origin: center;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="health"] .w-28.h-28 img {
+  transform: scale(1.82);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="lifestyle"] .w-28.h-28 img {
+  transform: scale(1.8);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="code"] .w-28.h-28 img {
+  transform: scale(1.72);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="learning"] .w-28.h-28 img {
+  transform: scale(1.12);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="university"] .w-28.h-28 img {
+  transform: scale(0.95);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="productivity"] .w-28.h-28 img {
+  transform: scale(1.6);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category="growth"] .w-28.h-28 img {
+  transform: scale(1.75);
+}
+
+/* Typography, meta row & dividers */
+[data-theme='navy'] .packages-page .ui-card[data-category] span.font-display.uppercase {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #C4B5FD !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0;
+  line-height: 1.4;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] > div:first-child > div:first-child > span:last-child,
+[data-theme='navy'] .packages-page .ui-card[data-category] > div:first-child > div:first-child > span:last-child .font-num,
+[data-theme='navy'] .packages-page .ui-card[data-category] > div:first-child > div:first-child > span:last-child .font-body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFB020;
+  line-height: 1.3;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] h3 {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #C9CDE3;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] .border-t-2.border-\[\#070A15\] {
+  border-top-width: 1px;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] .border-t-2.border-\[\#070A15\] > span:first-child,
+[data-theme='navy'] .packages-page .ui-card[data-category] .border-t-2.border-\[\#070A15\] > span:first-child .font-num {
+  color: #D7DAEC;
+  font-weight: 500;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] .border-t-2.border-\[\#070A15\] > span.text-\[\#E8C27A\],
+[data-theme='navy'] .packages-page .ui-card[data-category] .border-t-2.border-\[\#070A15\] > span.text-\[\#E8C27A\] .font-num {
+  color: #C4B5FD;
+  font-weight: 600;
+}
+
+/* Action buttons */
+[data-theme='navy'] .packages-page .ui-card[data-category] .ui-button[data-variant="secondary"] {
+  background: #121A3A;
+  border: 1px solid #2B3563;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] .ui-button[data-variant="secondary"]:hover:not(:disabled) {
+  background: #18224A;
+  border-color: #4A5599;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] .ui-button[data-variant="secondary"]:disabled {
+  background: rgba(18, 26, 58, 0.65) !important;
+  border-color: rgba(43, 53, 99, 0.7) !important;
+  color: #9AA3D0 !important;
+  border-radius: 12px;
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] .ui-button[data-variant="primary"] {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(129, 102, 246, 0.45);
+}
+
+[data-theme='navy'] .packages-page .ui-card[data-category] .ui-button[data-variant="primary"]:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.6);
+}
+
+/* ==========================================================================
+   LUCKY WHEEL (VÒNG QUAY MAY MẮN · LV.30) — DUAL THEME (.rw-*)
+   Pixel (Midnight & Champagne) base + [data-theme='navy'] overrides
+   ========================================================================== */
+
+[data-theme='navy'] .rw-pixel-only {
+  display: none;
+}
+
+:root:not([data-theme='navy']) .rw-navy-only {
+  display: none;
+}
+
+/* Card banner SVG (both themes) */
+.rw-card-thumb {
+  background: #0C1020;
+}
+
+.rw-banner-bg {
+  fill: #0C1020;
+}
+
+.rw-banner-star {
+  fill: #E8C27A;
+  opacity: 0.65;
+}
+
+.rw-banner-rim {
+  fill: #E8C27A;
+  stroke: #070A15;
+  stroke-width: 3;
+}
+
+.rw-banner-inner-ring {
+  stroke: #070A15;
+  stroke-width: 2;
+}
+
+.rw-banner-hub {
+  fill: #FF8C6B;
+  stroke: #070A15;
+  stroke-width: 2.5;
+}
+
+.rw-banner-pointer {
+  fill: #FF8C6B;
+  stroke: #070A15;
+  stroke-width: 2;
+}
+
+.rw-banner-title {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  fill: #E8C27A;
+}
+
+.rw-card-kicker {
+  color: #E8C27A;
+}
+
+/* Modal overlay & dialog shell (Pixel base) */
+.rw-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  background: rgba(7, 10, 21, 0.78);
+}
+
+.rw-modal-container {
+  width: min(92vw, 420px);
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #161B33;
+  background-image: radial-gradient(color-mix(in srgb, #9AA0BD 22%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+  border: 3px solid #070A15;
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 #070A15;
+  color: #F3EFE6;
+  font-family: var(--font-body);
+}
+
+.rw-modal-container:focus {
+  outline: none;
+}
+
+@media (min-width: 641px) {
+  .rw-modal-container {
+    width: 100%;
+    max-width: 500px;
+  }
+}
+
+.rw-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #0A0E1B;
+  border-bottom: 2px solid #070A15;
+  flex-shrink: 0;
+}
+
+.rw-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rw-title-icon {
+  color: #E8C27A;
+}
+
+.rw-modal-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #F3EFE6;
+}
+
+.rw-close-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 2px solid #070A15;
+  background: #161B33;
+  color: #9AA0BD;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.rw-close-btn:hover:not(:disabled) {
+  color: #F3EFE6;
+  border-color: #E8C27A;
+  background: #1F2650;
+}
+
+.rw-close-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rw-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Status bar */
+.rw-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #1F2650;
+  border: 2px solid #070A15;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #F3EFE6;
+}
+
+.rw-status-text {
+  min-width: 0;
+}
+
+.rw-bonus-note {
+  color: #E8C27A;
+  font-weight: 800;
+}
+
+.rw-status-chip {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #E8C27A;
+  color: #070A15;
+  border: 2px solid #070A15;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Wheel stage */
+.rw-wheel-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 4px;
+}
+
+.rw-wheel-box {
+  position: relative;
+  width: clamp(240px, 78vw, 340px);
+  height: clamp(240px, 78vw, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.28s ease;
+}
+
+.rw-wheel-box.is-reduced-fading {
+  opacity: 0.35;
+}
+
+@media (min-width: 641px) {
+  .rw-wheel-box {
+    width: 356px;
+    height: 356px;
+  }
+}
+
+.rw-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 34px;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 50% 6px;
+}
+
+@keyframes rwPixelNeedleTick {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  45% { transform: translateX(-50%) rotate(-12deg); }
+  80% { transform: translateX(-50%) rotate(5deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+.rw-pointer.is-spinning {
+  animation: rwPixelNeedleTick 0.34s steps(3) infinite;
+}
+
+.rw-wheel-spinner {
+  width: 100%;
+  height: 100%;
+  transition: transform 4500ms cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  will-change: transform;
+  filter: drop-shadow(4px 4px 0 #070A15);
+}
+
+.rw-wheel-spinner.is-reduced {
+  transition: transform 280ms ease-out;
+}
+
+.rw-wheel-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rw-rim-ink {
+  fill: #070A15;
+}
+
+.rw-rim-outer {
+  fill: #E8C27A;
+}
+
+.rw-rim-inner-border {
+  fill: none;
+  stroke: #070A15;
+  stroke-width: 3;
+}
+
+.rw-slice-light {
+  fill: #F6E3B0;
+}
+
+.rw-slice-dark {
+  fill: #E8C27A;
+}
+
+.rw-slice-divider {
+  stroke: #070A15;
+  stroke-width: 2.2;
+}
+
+.rw-slice-ring {
+  stroke: #070A15;
+  stroke-width: 2.5;
+}
+
+.rw-rim-dot {
+  fill: #F3EFE6;
+}
+
+.rw-center-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  width: 62px;
+  height: 70px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Primary spin button & result panel */
+.rw-outcome-region {
+  min-width: 0;
+}
+
+.rw-spin-action-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.rw-spin-btn {
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #E8C27A;
+  color: #070A15;
+  border: 3px solid #070A15;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #070A15;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.rw-spin-btn:hover:not(:disabled) {
+  background: #f0cf8e;
+}
+
+.rw-spin-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.rw-spin-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.rw-result-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 16px;
+  background: #1F2650;
+  border: 2px solid #070A15;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #070A15;
+}
+
+.rw-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@keyframes rwPixelSparkle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.8);
+  }
+}
+
+.rw-sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #E8C27A;
+  animation: rwPixelSparkle 1.3s steps(5) forwards;
+}
+
+.rw-s1 { left: 16%; top: 42%; background: #E8C27A; animation-delay: 0.05s; }
+.rw-s2 { left: 28%; top: 28%; background: #F3EFE6; animation-delay: 0.18s; }
+.rw-s3 { left: 72%; top: 30%; background: #E8C27A; animation-delay: 0.1s; }
+.rw-s4 { left: 82%; top: 48%; background: #F3EFE6; animation-delay: 0.25s; }
+.rw-s5 { left: 22%; top: 64%; background: #F3EFE6; animation-delay: 0.3s; }
+.rw-s6 { left: 76%; top: 68%; background: #E8C27A; animation-delay: 0.22s; }
+
+.rw-result-thumb {
+  width: 148px;
+  height: 112px;
+  border-radius: 8px;
+  background: #0C1020;
+  border: 3px solid #070A15;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.rw-prize-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}
+
+.rw-wheel-prize-sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(1.5px 1.5px 0 rgba(7, 10, 21, 0.32));
+}
+
+.rw-extra-spin-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #E8C27A;
+}
+
+.rw-extra-spin-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rw-extra-spin-art.is-sm .rw-extra-spin-num {
+  font-size: 1.15rem;
+}
+
+.rw-extra-spin-sub {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #F3EFE6;
+}
+
+.rw-prize-svg-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.rw-result-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #E8C27A;
+}
+
+.rw-result-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #F3EFE6;
+  max-width: 38ch;
+}
+
+.rw-result-actions {
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* Prize showcase grid inside modal */
+.rw-prize-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 2px solid #070A15;
+}
+
+.rw-prize-list-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #E8C27A;
+}
+
+.rw-prize-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 520px) {
+  .rw-prize-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rw-prize-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: #0A0E1B;
+  border: 2px solid #070A15;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.rw-prize-item-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  background: #0C1020;
+  border: 2px solid #070A15;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.rw-prize-item-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #F3EFE6;
+}
+
+/* Modal footer */
+.rw-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  background: #0A0E1B;
+  border-top: 2px solid #070A15;
+  flex-shrink: 0;
+}
+
+.rw-close-footer-btn {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #1F2650;
+  border: 2px solid #E8C27A;
+  color: #F3EFE6;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.rw-close-footer-btn:hover:not(:disabled) {
+  background: #273063;
+}
+
+.rw-close-footer-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-pointer.is-spinning {
+    animation: none;
+  }
+  .rw-sparkle {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   NAVY CLASSIC OVERRIDES FOR LUCKY WHEEL (.rw-*)
+   ========================================================================== */
+
+[data-theme='navy'] .rw-reward-card {
+  border: 1.5px solid #F5A524 !important;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #3F3A39 0%, #1E2232 45%, #16192B 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(245, 165, 36, 0.25),
+    0 0 18px rgba(245, 165, 36, 0.2),
+    0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='navy'] .rw-reward-card:hover {
+  border-color: #F7C928 !important;
+  box-shadow:
+    0 0 0 1px #F5A524,
+    0 0 26px rgba(245, 165, 36, 0.38),
+    0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='navy'] .rw-card-thumb {
+  border: 1px solid #2A3563;
+  border-radius: 12px;
+  background: #0A0F24;
+}
+
+[data-theme='navy'] .rw-banner-bg {
+  fill: #0A0F24;
+}
+
+[data-theme='navy'] .rw-banner-star {
+  fill: #FFE98F;
+  opacity: 0.72;
+}
+
+[data-theme='navy'] .rw-banner-rim {
+  fill: #FFD84D;
+  stroke: none;
+}
+
+[data-theme='navy'] .rw-banner-inner-ring {
+  stroke: rgba(27, 31, 74, 0.22);
+  stroke-width: 1.2;
+}
+
+[data-theme='navy'] .rw-banner-hub {
+  fill: #F57C1F;
+  stroke: #FFE98F;
+  stroke-width: 1.8;
+}
+
+[data-theme='navy'] .rw-banner-pointer {
+  fill: #F57C1F;
+  stroke: #FFE98F;
+  stroke-width: 1.5;
+}
+
+[data-theme='navy'] .rw-banner-title {
+  fill: #F7C928;
+}
+
+[data-theme='navy'] .rw-lv-badge {
+  background: #0B1128;
+  border: 1px solid #F5A524;
+  color: #F7C928;
+  border-radius: 9999px;
+}
+
+[data-theme='navy'] .rw-card-perk-chip {
+  background: #0B1128;
+  border: 1px solid rgba(45, 212, 230, 0.45);
+  color: #2DD4E6;
+  border-radius: 9999px;
+}
+
+[data-theme='navy'] .rw-card-kicker {
+  color: #F5A524;
+}
+
+[data-theme='navy'] .rw-card-title {
+  color: #FFFFFF;
+}
+
+[data-theme='navy'] .rw-card-detail-btn {
+  background: #121A3A !important;
+  border: 1px solid #2B3563 !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme='navy'] .rw-card-detail-btn:hover:not(:disabled) {
+  background: #18224A !important;
+  border-color: #4A5599 !important;
+}
+
+[data-theme='navy'] .rw-card-spin-btn {
+  background: linear-gradient(135deg, #FFE14D 0%, #F6B21A 100%) !important;
+  border: 1px solid rgba(255, 233, 143, 0.65) !important;
+  border-radius: 12px !important;
+  color: #1A1200 !important;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(246, 178, 26, 0.35);
+}
+
+[data-theme='navy'] .rw-card-spin-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+[data-theme='navy'] .rw-modal-overlay {
+  background: rgba(5, 8, 20, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+[data-theme='navy'] .rw-modal-container {
+  background: linear-gradient(180deg, #0F1530 0%, #0B1128 100%);
+  border: 1px solid #2A3563;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  font-family: 'Plus Jakarta Sans', var(--font-body);
+}
+
+[data-theme='navy'] .rw-modal-header,
+[data-theme='navy'] .rw-modal-footer {
+  background: rgba(11, 17, 40, 0.85);
+  border-color: #2A3563;
+  border-width: 1px;
+}
+
+[data-theme='navy'] .rw-title-icon {
+  color: #F7C928;
+}
+
+[data-theme='navy'] .rw-modal-title {
+  font-family: 'Plus Jakarta Sans', var(--font-body);
+  color: #FFFFFF;
+}
+
+[data-theme='navy'] .rw-close-btn {
+  background: #121A3A;
+  border: 1px solid #2B3563;
+  border-radius: 12px;
+  color: #9AA3D0;
+}
+
+[data-theme='navy'] .rw-close-btn:hover:not(:disabled) {
+  color: #FFFFFF;
+  border-color: #F7C928;
+}
+
+[data-theme='navy'] .rw-status-bar {
+  background: #141B3C;
+  border: 1px solid #2B3563;
+  border-radius: 12px;
+  color: #E6E9F5;
+}
+
+[data-theme='navy'] .rw-bonus-note {
+  color: #F7C928;
+}
+
+[data-theme='navy'] .rw-status-chip {
+  background: rgba(247, 201, 40, 0.14);
+  border: 1px solid rgba(247, 201, 40, 0.42);
+  color: #F7C928;
+  border-radius: 9999px;
+}
+
+[data-theme='navy'] .rw-pointer.is-spinning {
+  animation: none;
+}
+
+[data-theme='navy'] .rw-wheel-spinner {
+  filter: drop-shadow(0 0 24px rgba(247, 201, 40, 0.35));
+}
+
+[data-theme='navy'] .rw-rim-ink,
+[data-theme='navy'] .rw-rim-outer {
+  fill: #FFD84D;
+}
+
+[data-theme='navy'] .rw-rim-inner-border {
+  stroke: rgba(245, 158, 11, 0.45);
+  stroke-width: 2;
+}
+
+[data-theme='navy'] .rw-slice-light {
+  fill: #FFE98F;
+}
+
+[data-theme='navy'] .rw-slice-dark {
+  fill: #F7C928;
+}
+
+[data-theme='navy'] .rw-slice-divider {
+  stroke: rgba(27, 31, 74, 0.22);
+  stroke-width: 1.5;
+}
+
+[data-theme='navy'] .rw-slice-ring {
+  stroke: rgba(27, 31, 74, 0.18);
+  stroke-width: 1.5;
+}
+
+[data-theme='navy'] .rw-rim-dot {
+  fill: #FFFFFF;
+}
+
+[data-theme='navy'] .rw-center-hub {
+  filter: drop-shadow(0 4px 12px rgba(245, 124, 31, 0.5));
+}
+
+[data-theme='navy'] .rw-wheel-prize-sprite {
+  filter: drop-shadow(0 2px 5px rgba(10, 15, 36, 0.28));
+}
+
+[data-theme='navy'] .rw-spin-btn {
+  background: linear-gradient(135deg, #FFE14D 0%, #F6B21A 100%);
+  color: #1A1200;
+  font-weight: 800;
+  border: 1px solid rgba(255, 233, 143, 0.7);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(246, 178, 26, 0.45);
+}
+
+[data-theme='navy'] .rw-spin-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FFE14D 0%, #F6B21A 100%);
+  filter: brightness(1.06);
+}
+
+[data-theme='navy'] .rw-spin-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 4px 14px rgba(246, 178, 26, 0.35);
+}
+
+[data-theme='navy'] .rw-spin-btn:disabled {
+  filter: brightness(0.65);
+  box-shadow: none;
+  opacity: 0.9;
+}
+
+[data-theme='navy'] .rw-result-panel {
+  background: rgba(16, 23, 54, 0.92);
+  border: 1px solid #2A3563;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='navy'] .rw-sparkle {
+  border-radius: 9999px;
+  background: #F7C928;
+}
+
+[data-theme='navy'] .rw-result-thumb {
+  background: #0A0F24;
+  border: 1.5px solid #2A3563;
+  border-radius: 22px;
+  box-shadow: 0 0 28px rgba(247, 201, 40, 0.35);
+}
+
+[data-theme='navy'] .rw-result-title {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+[data-theme='navy'] .rw-result-desc {
+  color: #CBD5E1;
+}
+
+[data-theme='navy'] .rw-prize-list-section {
+  border-top: 1px solid #2A3563;
+}
+
+[data-theme='navy'] .rw-prize-list-header {
+  color: #F7C928;
+}
+
+[data-theme='navy'] .rw-prize-item {
+  background: #121A3A;
+  border: 1px solid #2B3563;
+  border-radius: 12px;
+}
+
+[data-theme='navy'] .rw-prize-item-thumb {
+  background: #0A0F24;
+  border: 1px solid #2A3563;
+  border-radius: 10px;
+}
+
+[data-theme='navy'] .rw-prize-item-name {
+  color: #E6E9F5;
+}
+
+[data-theme='navy'] .rw-close-footer-btn {
+  background: #121A3A;
+  border: 1px solid #2B3563;
+  border-radius: 12px;
+  color: #FFFFFF;
+}
+
+[data-theme='navy'] .rw-close-footer-btn:hover:not(:disabled) {
+  background: #18224A;
+  border-color: #4A5599;
+}
+

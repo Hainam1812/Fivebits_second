@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <linearGradient id="bgPs5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111C3D"/>
+      <stop offset="100%" stop-color="#090F24"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" rx="14" fill="url(#bgPs5)"/>
+  <path d="M72 28 Q84 26 90 128 L66 128 Q64 56 72 28 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="86" y="34" width="16" height="92" rx="3" fill="#0F172A"/>
+  <line x1="86" y1="36" x2="86" y2="124" stroke="#38BDF8" stroke-width="2.5"/>
+  <path d="M100 30 Q114 28 118 128 L98 128 Q96 58 100 30 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <ellipse cx="92" cy="130" rx="34" ry="6" fill="#020617" stroke="#334155" stroke-width="1"/>
+  <path d="M132 104 Q138 88 156 88 L178 88 Q196 88 202 104 L208 124 Q208 134 196 132 L186 118 L148 118 L138 132 Q126 134 126 124 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="155" y="92" width="24" height="16" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+  <circle cx="144" cy="102" r="4" fill="#334155"/>
+  <circle cx="190" cy="102" r="4" fill="#334155"/>
+</svg>

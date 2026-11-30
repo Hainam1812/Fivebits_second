@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <linearGradient id="bgMilo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E2E24"/>
+      <stop offset="100%" stop-color="#081A17"/>
+    </linearGradient>
+    <linearGradient id="boxMilo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" rx="14" fill="url(#bgMilo)"/>
+  <polygon points="62,48 160,34 190,48 92,62" fill="#22C55E" stroke="#86EFAC" stroke-width="1.5"/>
+  <polygon points="62,48 92,62 92,126 62,110" fill="#15803D" stroke="#86EFAC" stroke-width="1.5"/>
+  <polygon points="92,62 190,48 190,112 92,126" fill="url(#boxMilo)" stroke="#86EFAC" stroke-width="1.5"/>
+  <rect x="110" y="72" width="60" height="26" rx="4" fill="#FEF08A" transform="skewY(-8)"/>
+  <text x="141" y="91" font-family="system-ui, sans-serif" font-weight="900" font-size="14" fill="#14532D" text-anchor="middle" transform="skewY(-8)">MILO</text>
+</svg>

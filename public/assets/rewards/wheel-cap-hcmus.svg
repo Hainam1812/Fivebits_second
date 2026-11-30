@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <linearGradient id="bgCap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142144"/>
+      <stop offset="100%" stop-color="#0B1328"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" rx="14" fill="url(#bgCap)"/>
+  <path d="M62 94 C62 50 158 50 158 94 L158 104 L62 104 Z" fill="#1E40AF" stroke="#60A5FA" stroke-width="2"/>
+  <path d="M132 100 Q176 96 192 110 Q168 118 118 112 Z" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
+  <circle cx="110" cy="54" r="4" fill="#FBBF24"/>
+  <text x="110" y="88" font-family="system-ui, sans-serif" font-weight="800" font-size="12" fill="#F8FAFC" text-anchor="middle" letter-spacing="1">HCMUS</text>
+</svg>

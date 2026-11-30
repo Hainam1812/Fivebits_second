@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { LEVEL_REWARDS, LevelRewardDef } from '../../data/levelRewards.js';
+import { WHEEL_UNLOCK_LEVEL } from '../../data/wheelPrizes.js';
 import { Card } from '../ui/Card.js';
 import { Button } from '../ui/Button.js';
 import { LevelRewardModal } from './LevelRewardModal.js';
-import { Gift, Lock, CheckCircle2, Gamepad2, Sparkles, ChevronRight, Award } from 'lucide-react';
+import { LuckyWheelCardBanner, LuckyWheelModal } from './LuckyWheelModal.js';
+import { Gift, Lock, CheckCircle2, Gamepad2, Sparkles, Award, RotateCw } from 'lucide-react';
 
 interface LevelRewardsSectionProps {
   currentLevel: number;
@@ -13,6 +15,8 @@ const STORAGE_KEY_CLAIMED = 'solo_levelling_claimed_rewards';
 
 export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ currentLevel }) => {
   const [selectedReward, setSelectedReward] = useState<LevelRewardDef | null>(null);
+  const [wheelModalOpen, setWheelModalOpen] = useState(false);
+  const [wheelOpenTarget, setWheelOpenTarget] = useState<'wheel' | 'prizes'>('wheel');
   const [claimedRewardIds, setClaimedRewardIds] = useState<string[]>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY_CLAIMED);
@@ -41,6 +45,13 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
 
   // Đếm số gói đã mở khóa
   const unlockedRewardsCount = LEVEL_REWARDS.filter(r => safeLevel >= r.requiredLevel).length;
+  const isWheelUnlocked = safeLevel >= WHEEL_UNLOCK_LEVEL;
+  const wheelRemainingLevels = Math.max(0, WHEEL_UNLOCK_LEVEL - safeLevel);
+
+  const openWheelModal = (target: 'wheel' | 'prizes') => {
+    setWheelOpenTarget(target);
+    setWheelModalOpen(true);
+  };
 
   const baseUrl = (import.meta.env?.BASE_URL || './').replace(/\/$/, '');
 
@@ -200,6 +211,84 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
             </Card>
           );
         })}
+
+        {/* Thẻ Đặc Quyền LV.30: Vòng Quay May Mắn */}
+        <Card
+          variant={isWheelUnlocked ? 'gold' : 'surface'}
+          className="lr-reward-card rw-reward-card p-4 sm:p-5 flex flex-col justify-between space-y-4 transition-transform duration-150 hover:-translate-y-0.5"
+        >
+          <div className="space-y-3">
+            {/* Banner SVG vòng quay thu nhỏ trên nền tối có sao */}
+            <div className="lr-card-thumb rw-card-thumb relative aspect-[16/9] w-full rounded-[8px] overflow-hidden bg-[#1F2650] border-2 border-[#070A15]">
+              <LuckyWheelCardBanner />
+
+              {/* Huy hiệu LV.30 */}
+              <div className="absolute top-2 left-2 z-10">
+                <span className="rw-lv-badge px-2 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#E8C27A] text-[#E8C27A] text-caption font-bold font-num inline-block">
+                  LV.30
+                </span>
+              </div>
+
+              {/* Chip Đặc quyền LV.30 */}
+              <div className="absolute bottom-2 right-2 z-10">
+                <span className="rw-card-perk-chip px-2 py-0.5 rounded-[4px] bg-[#070A15] border-2 border-[#070A15] text-[#E8C27A] text-caption font-bold flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span>Đặc quyền LV.30</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Nhãn nhỏ & Trạng thái */}
+            <div>
+              <div className="flex items-center justify-between gap-1 mb-1">
+                <span className="rw-card-kicker text-caption font-bold uppercase font-display tracking-wider">
+                  ĐẶC QUYỀN LV.30
+                </span>
+                {isWheelUnlocked ? (
+                  <span className="text-caption font-bold text-[#E8C27A] flex items-center gap-1 font-body">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#34D3A0]" />
+                    <span>Đã mở khóa</span>
+                  </span>
+                ) : (
+                  <span className="text-caption font-semibold text-[#9AA0BD] flex items-center gap-1">
+                    <Lock className="w-3.5 h-3.5 text-[#8E93AD]" />
+                    <span>Còn {wheelRemainingLevels} cấp nữa</span>
+                  </span>
+                )}
+              </div>
+
+              <h3 className="rw-card-title font-bold font-heading text-base text-[#E8C27A]">
+                Vòng Quay May Mắn
+              </h3>
+
+              <p className="text-caption text-[#9AA0BD] mt-1 break-normal leading-relaxed">
+                Cột mốc tối thượng dành cho Thợ Săn đạt LV.30! Quay ngay để có cơ hội trúng PS5, Tai nghe Sony, 500K tiền mặt, Thùng sữa Milo, Áo khoa, Mũ khoa hoặc Gấu bông khoa.
+              </p>
+            </div>
+          </div>
+
+          {/* Hai nút hành động */}
+          <div className="pt-3 border-t-2 border-[#070A15] grid grid-cols-2 gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => openWheelModal('prizes')}
+              className="rw-card-detail-btn font-body font-bold text-caption flex items-center justify-center cursor-pointer min-h-[44px] sm:min-h-[38px] px-2"
+            >
+              <span>chi tiết &gt;</span>
+            </Button>
+
+            <Button
+              variant="gold"
+              size="sm"
+              onClick={() => openWheelModal('wheel')}
+              className="rw-card-spin-btn font-body font-bold text-caption flex items-center justify-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[38px] px-2"
+              icon={<RotateCw className="w-3.5 h-3.5 shrink-0" />}
+            >
+              <span>{isWheelUnlocked ? 'Quay Ngay' : 'Quay Thử'}</span>
+            </Button>
+          </div>
+        </Card>
       </div>
 
       {/* Popup / Modal Chi Tiết Phần Thưởng */}
@@ -211,7 +300,14 @@ export const LevelRewardsSection: React.FC<LevelRewardsSectionProps> = ({ curren
         isClaimed={selectedReward ? claimedRewardIds.includes(selectedReward.id) : false}
         onClaim={handleClaim}
       />
+
+      {/* Popup / Modal Vòng Quay May Mắn LV.30 */}
+      <LuckyWheelModal
+        isOpen={wheelModalOpen}
+        onClose={() => setWheelModalOpen(false)}
+        currentLevel={safeLevel}
+        openTarget={wheelOpenTarget}
+      />
     </div>
   );
 };
-
